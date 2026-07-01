@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aistartupengine.local/schemas/performance_review_narrative_output.schema.json",
+  "title": "PerformanceReviewNarrativeOutput",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "agent_id",
+    "mode",
+    "worker_reference",
+    "evidence_ids",
+    "executive_summary",
+    "strengths",
+    "development_areas",
+    "smart_goals",
+    "missing_information",
+    "risk_flags",
+    "requires_human_review",
+    "review_status"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "performance_review_narrative_output.v1"
+    },
+    "agent_id": {
+      "type": "string",
+      "const": "HG-HCM-009"
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["demo", "pilot", "production"]
+    },
+    "worker_reference": {
+      "type": "string",
+      "description": "Opaque worker or assignment reference. Do not expose sensitive identifiers."
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {"type": "string"},
+      "minItems": 1
+    },
+    "executive_summary": {
+      "type": "string",
+      "maxLength": 1200
+    },
+    "strengths": {
+      "type": "array",
+      "items": {"type": "string"},
+      "minItems": 1,
+      "maxItems": 6
+    },
+    "development_areas": {
+      "type": "array",
+      "items": {"type": "string"},
+      "minItems": 1,
+      "maxItems": 6
+    },
+    "smart_goals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["goal", "measure", "timeframe", "evidence_id"],
+        "properties": {
+          "goal": {"type": "string"},
+          "measure": {"type": "string"},
+          "timeframe": {"type": "string"},
+          "evidence_id": {"type": "string"}
+        }
+      },
+      "minItems": 1,
+      "maxItems": 4
+    },
+    "missing_information": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "risk_flags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "missing_rating",
+          "conflicting_evidence",
+          "sensitive_data_detected",
+          "authorization_unclear",
+          "policy_review_required"
+        ]
+      }
+    },
+    "requires_human_review": {
+      "type": "boolean",
+      "const": true
+    },
+    "review_status": {
+      "type": "string",
+      "enum": ["draft", "manager_review", "hr_review", "approved", "rejected"]
+    }
+  }
+}
+

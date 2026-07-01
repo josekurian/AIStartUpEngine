@@ -1,0 +1,307 @@
+openapi: 3.1.0
+info:
+  title: HybridGenAI Hub Read-Only Actions
+  version: 0.1.0
+  description: >
+    Draft GPT Actions schema for read-only and draft-only access through
+    AIOraclePlatformHub. This schema is for architecture review and must not be
+    connected to live customer systems until authentication, tenant isolation,
+    audit logging, and approval gates are implemented.
+servers:
+  - url: https://api.hybridgenai.example.com
+    description: Placeholder production URL. Replace only after deployment approval.
+security:
+  - bearerAuth: []
+tags:
+  - name: Catalog
+    description: Read approved agent catalog and readiness information.
+  - name: Assessment
+    description: Create draft-only assessment and backlog packets.
+  - name: Evidence
+    description: Read approved evidence package summaries.
+paths:
+  /v1/agents/catalog:
+    get:
+      tags: [Catalog]
+      operationId: listAgentCatalog
+      summary: List approved agent catalog entries
+      description: >
+        Returns approved or draft agent catalog entries visible to the caller.
+        This action is read-only and must not expose tenant-restricted data.
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+        - name: domain
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [finance, hcm, healthcare, procurement, rag, migration, oci, oic, all]
+      responses:
+        "200":
+          description: Agent catalog response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AgentCatalogResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /v1/agents/{agent_id}/readiness:
+    get:
+      tags: [Catalog]
+      operationId: getAgentReadiness
+      summary: Get readiness details for one agent candidate
+      description: Returns readiness gaps, required approvals, eval status, and next actions.
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+        - name: agent_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Readiness response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AgentReadinessResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /v1/assessments/agent-backlog:draft:
+    post:
+      tags: [Assessment]
+      operationId: draftAgentOpportunityBacklog
+      summary: Draft an agent opportunity backlog
+      description: >
+        Creates a draft-only backlog from approved discovery inputs. The output
+        is not customer-facing until reviewed by a human.
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DraftBacklogRequest"
+      responses:
+        "200":
+          description: Draft backlog response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DraftBacklogResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /v1/evidence/packages/{package_id}/summary:
+    get:
+      tags: [Evidence]
+      operationId: getEvidencePackageSummary
+      summary: Get an approved evidence package summary
+      description: Returns only approved summary metadata and source references.
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+        - name: package_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Evidence package summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EvidencePackageSummary"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    TenantId:
+      name: tenantId
+      in: query
+      required: true
+      description: Tenant or workspace scope for authorization and audit.
+      schema:
+        type: string
+        minLength: 3
+  responses:
+    BadRequest:
+      description: Invalid request
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    Unauthorized:
+      description: Missing or invalid authentication
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    Forbidden:
+      description: Caller is not authorized for this tenant or action
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    NotFound:
+      description: Requested resource was not found or is not visible
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+  schemas:
+    Error:
+      type: object
+      additionalProperties: false
+      required: [error_code, message, trace_id]
+      properties:
+        error_code:
+          type: string
+        message:
+          type: string
+        trace_id:
+          type: string
+    AgentCatalogResponse:
+      type: object
+      additionalProperties: false
+      required: [schema_version, agents, trace_id]
+      properties:
+        schema_version:
+          const: agent_catalog.v1
+        agents:
+          type: array
+          items:
+            $ref: "#/components/schemas/AgentCatalogEntry"
+        trace_id:
+          type: string
+    AgentCatalogEntry:
+      type: object
+      additionalProperties: false
+      required: [agent_id, name, domain, stage, risk_tier, owner]
+      properties:
+        agent_id:
+          type: string
+        name:
+          type: string
+        domain:
+          type: string
+        stage:
+          type: string
+          enum: [draft, prototype, demo, pilot, production]
+        risk_tier:
+          type: string
+          enum: [LOW, MEDIUM, HIGH, CRITICAL]
+        owner:
+          type: string
+    AgentReadinessResponse:
+      type: object
+      additionalProperties: false
+      required: [schema_version, agent_id, readiness_status, gaps, approval_requirements, eval_status, trace_id]
+      properties:
+        schema_version:
+          const: agent_readiness.v1
+        agent_id:
+          type: string
+        readiness_status:
+          type: string
+          enum: [not_started, in_progress, blocked, ready_for_review, approved]
+        gaps:
+          type: array
+          items:
+            type: string
+        approval_requirements:
+          type: array
+          items:
+            type: string
+        eval_status:
+          type: string
+        trace_id:
+          type: string
+    DraftBacklogRequest:
+      type: object
+      additionalProperties: false
+      required: [business_context, oracle_products, workflow_pain_points, data_classification]
+      properties:
+        business_context:
+          type: string
+        oracle_products:
+          type: array
+          items:
+            type: string
+        workflow_pain_points:
+          type: array
+          items:
+            type: string
+        data_classification:
+          type: string
+          enum: [public, internal, confidential, regulated]
+    DraftBacklogResponse:
+      type: object
+      additionalProperties: false
+      required: [schema_version, status, backlog_items, requires_human_review, trace_id]
+      properties:
+        schema_version:
+          const: draft_backlog.v1
+        status:
+          type: string
+          enum: [draft]
+        backlog_items:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [title, domain, rationale, risk_tier, next_step]
+            properties:
+              title:
+                type: string
+              domain:
+                type: string
+              rationale:
+                type: string
+              risk_tier:
+                type: string
+                enum: [LOW, MEDIUM, HIGH, CRITICAL]
+              next_step:
+                type: string
+        requires_human_review:
+          const: true
+        trace_id:
+          type: string
+    EvidencePackageSummary:
+      type: object
+      additionalProperties: false
+      required: [schema_version, package_id, title, source_refs, approved_for_external_use, trace_id]
+      properties:
+        schema_version:
+          const: evidence_package_summary.v1
+        package_id:
+          type: string
+        title:
+          type: string
+        source_refs:
+          type: array
+          items:
+            type: string
+        approved_for_external_use:
+          type: boolean
+        trace_id:
+          type: string

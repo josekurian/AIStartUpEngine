@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aistartupengine.local/schemas/kb_article_author_output.schema.json",
+  "title": "KnowledgeBaseArticleAuthorOutput",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "agent_id",
+    "mode",
+    "cluster_id",
+    "source_service_request_ids",
+    "title",
+    "problem",
+    "solution_steps",
+    "related_products",
+    "tags",
+    "dedup_report",
+    "risk_flags",
+    "missing_information",
+    "requires_human_review",
+    "review_status"
+  ],
+  "properties": {
+    "schema_version": {"type": "string", "const": "kb_article_author_output.v1"},
+    "agent_id": {"type": "string", "const": "HG-CX-010"},
+    "mode": {"type": "string", "enum": ["demo", "pilot", "production"]},
+    "cluster_id": {"type": "string"},
+    "source_service_request_ids": {
+      "type": "array",
+      "items": {"type": "string"},
+      "minItems": 1
+    },
+    "title": {"type": "string", "maxLength": 120},
+    "problem": {"type": "string", "maxLength": 1500},
+    "solution_steps": {
+      "type": "array",
+      "items": {"type": "string"},
+      "minItems": 3,
+      "maxItems": 12
+    },
+    "related_products": {
+      "type": "array",
+      "items": {"type": "string"},
+      "minItems": 1
+    },
+    "tags": {
+      "type": "array",
+      "items": {"type": "string"},
+      "minItems": 2,
+      "maxItems": 12
+    },
+    "dedup_report": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["checked_existing_kb", "possible_duplicate", "similar_article_titles", "recommendation"],
+      "properties": {
+        "checked_existing_kb": {"type": "boolean"},
+        "possible_duplicate": {"type": "boolean"},
+        "similar_article_titles": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "recommendation": {
+          "type": "string",
+          "enum": ["publish_new", "merge_with_existing", "reject_duplicate", "needs_km_review"]
+        }
+      }
+    },
+    "risk_flags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "possible_duplicate",
+          "regulated_content",
+          "legal_review_required",
+          "missing_resolution",
+          "sensitive_customer_data",
+          "unsupported_product_claim",
+          "authorization_unclear"
+        ]
+      }
+    },
+    "missing_information": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "requires_human_review": {"type": "boolean", "const": true},
+    "review_status": {
+      "type": "string",
+      "enum": ["draft", "km_review", "legal_review", "approved", "rejected"]
+    }
+  }
+}
+

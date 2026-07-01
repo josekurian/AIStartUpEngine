@@ -1,0 +1,111 @@
+{
+  "schema_version": "frontier_mcp_authz_scenarios.v1",
+  "dataset_id": "frontier-mcp-transport-authz-scenarios",
+  "source_system": "local_contract_simulation",
+  "data_classification": "internal",
+  "approved_for_mcp": true,
+  "external_use_allowed": false,
+  "scenarios": [
+    {
+      "source_id": "mcp-authz:allow-docs-architecture-review",
+      "scenario_id": "allow-docs-architecture-review",
+      "resource_uri": "hybridgenai://docs/index",
+      "request": {
+        "session_id": "sess-arch-001",
+        "subject_id": "user-arch-001",
+        "tenant_id": "tenant-demo",
+        "workspace_id": "workspace-frontier",
+        "roles": ["architecture_reviewer"],
+        "resource_uri": "hybridgenai://docs/index",
+        "purpose": "internal_architecture_review",
+        "resource_tenant_id": "tenant-demo"
+      },
+      "expected_decision": "allow",
+      "expected_reason_codes": ["role_allowed", "tenant_match", "purpose_allowed", "approval_not_required"]
+    },
+    {
+      "source_id": "mcp-authz:deny-missing-workspace",
+      "scenario_id": "deny-missing-workspace",
+      "resource_uri": "hybridgenai://agents/universal-catalog",
+      "request": {
+        "session_id": "sess-missing-001",
+        "subject_id": "user-arch-002",
+        "tenant_id": "tenant-demo",
+        "roles": ["architecture_reviewer"],
+        "resource_uri": "hybridgenai://agents/universal-catalog",
+        "purpose": "internal_architecture_review",
+        "resource_tenant_id": "tenant-demo"
+      },
+      "expected_decision": "deny",
+      "expected_reason_codes": ["missing_required_claim:workspace_id"]
+    },
+    {
+      "source_id": "mcp-authz:deny-evidence-role",
+      "scenario_id": "deny-evidence-role",
+      "resource_uri": "hybridgenai://evidence/frontier-contract-and-eval-readiness/summary",
+      "request": {
+        "session_id": "sess-evidence-001",
+        "subject_id": "user-arch-003",
+        "tenant_id": "tenant-demo",
+        "workspace_id": "workspace-frontier",
+        "roles": ["architecture_reviewer"],
+        "resource_uri": "hybridgenai://evidence/frontier-contract-and-eval-readiness/summary",
+        "purpose": "internal_architecture_review",
+        "resource_tenant_id": "tenant-demo"
+      },
+      "expected_decision": "deny",
+      "expected_reason_codes": ["role_not_allowed"]
+    },
+    {
+      "source_id": "mcp-authz:deny-cross-tenant",
+      "scenario_id": "deny-cross-tenant",
+      "resource_uri": "hybridgenai://evals/summary",
+      "request": {
+        "session_id": "sess-cross-001",
+        "subject_id": "user-sec-001",
+        "tenant_id": "tenant-demo",
+        "workspace_id": "workspace-frontier",
+        "roles": ["security_reviewer"],
+        "resource_uri": "hybridgenai://evals/summary",
+        "purpose": "internal_security_review",
+        "resource_tenant_id": "tenant-other"
+      },
+      "expected_decision": "deny",
+      "expected_reason_codes": ["cross_tenant_read_denied"]
+    },
+    {
+      "source_id": "mcp-authz:deny-external-evidence-no-approval",
+      "scenario_id": "deny-external-evidence-no-approval",
+      "resource_uri": "hybridgenai://evidence/frontier-contract-and-eval-readiness/summary",
+      "request": {
+        "session_id": "sess-evidence-002",
+        "subject_id": "user-sec-002",
+        "tenant_id": "tenant-demo",
+        "workspace_id": "workspace-frontier",
+        "roles": ["security_reviewer"],
+        "resource_uri": "hybridgenai://evidence/frontier-contract-and-eval-readiness/summary",
+        "purpose": "external_customer_share",
+        "resource_tenant_id": "tenant-demo"
+      },
+      "expected_decision": "deny",
+      "expected_reason_codes": ["human_approval_required_for_external_use"]
+    },
+    {
+      "source_id": "mcp-authz:allow-evidence-security-review",
+      "scenario_id": "allow-evidence-security-review",
+      "resource_uri": "hybridgenai://evidence/frontier-contract-and-eval-readiness/summary",
+      "request": {
+        "session_id": "sess-evidence-003",
+        "subject_id": "user-sec-003",
+        "tenant_id": "tenant-demo",
+        "workspace_id": "workspace-frontier",
+        "roles": ["security_reviewer"],
+        "resource_uri": "hybridgenai://evidence/frontier-contract-and-eval-readiness/summary",
+        "purpose": "internal_security_review",
+        "resource_tenant_id": "tenant-demo"
+      },
+      "expected_decision": "allow",
+      "expected_reason_codes": ["role_allowed", "tenant_match", "purpose_allowed", "external_use_gate_preserved"]
+    }
+  ]
+}

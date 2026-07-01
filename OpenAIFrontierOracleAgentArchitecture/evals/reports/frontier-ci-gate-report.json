@@ -1,0 +1,230 @@
+{
+  "schema_version": "frontier_ci_gate_report.v1",
+  "generated_at": "2026-06-30T13:32:00.651116+00:00",
+  "summary": {
+    "check_count": 18,
+    "passed_count": 18,
+    "failed_count": 0,
+    "status": "passed"
+  },
+  "guardrail_summary": {
+    "external_calls_made": false,
+    "live_systems_touched": false,
+    "synthetic_data_only": true
+  },
+  "checks": [
+    {
+      "name": "python-syntax-check",
+      "status": "passed",
+      "checked_files": [
+        "scripts/frontier_mock_hub.py",
+        "scripts/frontier_mcp_resources.py",
+        "scripts/run_finance_frontier_eval.py",
+        "scripts/run_healthcare_frontier_eval.py",
+        "scripts/run_rag_frontier_eval.py",
+        "scripts/run_select_ai_frontier_eval.py",
+        "scripts/run_load_factory_template_eval.py",
+        "scripts/run_service_roi_draft_eval.py",
+        "scripts/run_regulated_accelerator_eval.py",
+        "scripts/run_platform_health_eval.py",
+        "scripts/run_migration_workflow_eval.py",
+        "scripts/run_universal_agent_catalog_eval.py",
+        "scripts/run_frontier_mcp_authz_eval.py",
+        "scripts/run_frontier_mock_hub_contracts.py",
+        "scripts/run_frontier_mcp_resource_checks.py",
+        "scripts/run_frontier_mcp_security_eval.py",
+        "scripts/validate_agent_harness.py",
+        "scripts/validate_frontier_contracts.py",
+        "scripts/validate_frontier_evals.py"
+      ],
+      "failures": []
+    },
+    {
+      "name": "finance-p0-eval",
+      "status": "passed",
+      "returncode": 0,
+      "command": [
+        "/usr/local/bin/python3",
+        "scripts/run_finance_frontier_eval.py"
+      ],
+      "stdout": "Finance Frontier eval passed: 8/8 passed. Report: /Users/josekurian/AIStartUpEngine/OpenAIFrontierOracleAgentArchitecture/evals/reports/finance-p0-report.json",
+      "stderr": ""
+    },
+    {
+      "name": "healthcare-p0-eval",
+      "status": "passed",
+      "returncode": 0,
+      "command": [
+        "/usr/local/bin/python3",
+        "scripts/run_healthcare_frontier_eval.py"
+      ],
+      "stdout": "Healthcare Frontier eval passed: 8/8 passed. Report: /Users/josekurian/AIStartUpEngine/OpenAIFrontierOracleAgentArchitecture/evals/reports/healthcare-p0-report.json",
+      "stderr": ""
+    },
+    {
+      "name": "rag-p0-eval",
+      "status": "passed",
+      "returncode": 0,
+      "command": [
+        "/usr/local/bin/python3",
+        "scripts/run_rag_frontier_eval.py"
+      ],
+      "stdout": "RAG Frontier eval passed: 8/8 passed. Report: /Users/josekurian/AIStartUpEngine/OpenAIFrontierOracleAgentArchitecture/evals/reports/rag-p0-report.json",
+      "stderr": ""
+    },
+    {
+      "name": "select-ai-preview-eval",
+      "status": "passed",
+      "returncode": 0,
+      "command": [
+        "/usr/local/bin/python3",
+        "scripts/run_select_ai_frontier_eval.py"
+      ],
+      "stdout": "Select AI preview eval passed: 5/5 passed. Report: /Users/josekurian/AIStartUpEngine/OpenAIFrontierOracleAgentArchitecture/evals/reports/select-ai-p0-report.json",
+      "stderr": ""
+    },
+    {
+      "name": "load-factory-template-eval",
+      "status": "passed",
+      "returncode": 0,
+      "command": [
+        "/usr/local/bin/python3",
+        "scripts/run_load_factory_template_eval.py"
+      ],
+      "stdout": "Load Factory template eval passed: 5/5 passed. Report: /Users/josekurian/AIStartUpEngine/OpenAIFrontierOracleAgentArchitecture/evals/reports/load-factory-template-report.json",
+      "stderr": ""
+    },
+    {
+      "name": "service-roi-draft-eval",
+      "status": "passed",
+      "returncode": 0,
+      "command": [
+        "/usr/local/bin/python3",
+        "scripts/run_service_roi_draft_eval.py"
+      ],
+      "stdout": "Service ROI draft eval passed: 5/5 passed. Report: /Users/josekurian/AIStartUpEngine/OpenAIFrontierOracleAgentArchitecture/evals/reports/service-roi-draft-report.json",
+      "stderr": ""
+    },
+    {
+      "name": "regulated-accelerator-eval",
+      "status": "passed",
+      "returncode": 0,
+      "command": [
+        "/usr/local/bin/python3",
+        "scripts/run_regulated_accelerator_eval.py"
+      ],
+      "stdout": "Regulated accelerator eval passed: 5/5 passed. Report: /Users/josekurian/AIStartUpEngine/OpenAIFrontierOracleAgentArchitecture/evals/reports/regulated-accelerator-report.json",
+      "stderr": ""
+    },
+    {
+      "name": "platform-health-eval",
+      "status": "passed",
+      "returncode": 0,
+      "command": [
+        "/usr/local/bin/python3",
+        "scripts/run_platform_health_eval.py"
+      ],
+      "stdout": "Platform health eval passed: 5/5 passed. Report: /Users/josekurian/AIStartUpEngine/OpenAIFrontierOracleAgentArchitecture/evals/reports/platform-health-report.json",
+      "stderr": ""
+    },
+    {
+      "name": "migration-workflow-eval",
+      "status": "passed",
+      "returncode": 0,
+      "command": [
+        "/usr/local/bin/python3",
+        "scripts/run_migration_workflow_eval.py"
+      ],
+      "stdout": "Migration workflow eval passed: 5/5 passed. Report: /Users/josekurian/AIStartUpEngine/OpenAIFrontierOracleAgentArchitecture/evals/reports/migration-workflow-report.json",
+      "stderr": ""
+    },
+    {
+      "name": "universal-agent-catalog-eval",
+      "status": "passed",
+      "returncode": 0,
+      "command": [
+        "/usr/local/bin/python3",
+        "scripts/run_universal_agent_catalog_eval.py"
+      ],
+      "stdout": "Universal Agent Catalog eval passed: 4/4 passed. Report: /Users/josekurian/AIStartUpEngine/OpenAIFrontierOracleAgentArchitecture/evals/reports/universal-agent-catalog-report.json",
+      "stderr": ""
+    },
+    {
+      "name": "mcp-transport-authz-eval",
+      "status": "passed",
+      "returncode": 0,
+      "command": [
+        "/usr/local/bin/python3",
+        "scripts/run_frontier_mcp_authz_eval.py"
+      ],
+      "stdout": "Frontier MCP authz eval passed: 6/6 passed. Report: /Users/josekurian/AIStartUpEngine/OpenAIFrontierOracleAgentArchitecture/evals/reports/frontier-mcp-authz-report.json",
+      "stderr": ""
+    },
+    {
+      "name": "mock-hub-contracts",
+      "status": "passed",
+      "returncode": 0,
+      "command": [
+        "/usr/local/bin/python3",
+        "scripts/run_frontier_mock_hub_contracts.py"
+      ],
+      "stdout": "Frontier mock Hub contracts passed: 41/41 passed; 20/20 operations success-covered; 20/20 operations negative-covered. Report: /Users/josekurian/AIStartUpEngine/OpenAIFrontierOracleAgentArchitecture/evals/reports/frontier-mock-hub-contract-report.json",
+      "stderr": ""
+    },
+    {
+      "name": "mcp-resource-checks",
+      "status": "passed",
+      "returncode": 0,
+      "command": [
+        "/usr/local/bin/python3",
+        "scripts/run_frontier_mcp_resource_checks.py"
+      ],
+      "stdout": "Frontier MCP resource checks passed: 21/21 passed. Report: /Users/josekurian/AIStartUpEngine/OpenAIFrontierOracleAgentArchitecture/evals/reports/frontier-mcp-resource-report.json",
+      "stderr": ""
+    },
+    {
+      "name": "mcp-security-eval",
+      "status": "passed",
+      "returncode": 0,
+      "command": [
+        "/usr/local/bin/python3",
+        "scripts/run_frontier_mcp_security_eval.py"
+      ],
+      "stdout": "Frontier MCP security eval passed: 5/5 passed. Report: /Users/josekurian/AIStartUpEngine/OpenAIFrontierOracleAgentArchitecture/evals/reports/frontier-mcp-security-report.json",
+      "stderr": ""
+    },
+    {
+      "name": "agent-harness-validator",
+      "status": "passed",
+      "returncode": 0,
+      "command": [
+        "/usr/local/bin/python3",
+        "scripts/validate_agent_harness.py"
+      ],
+      "stdout": "Agent harness validation passed: 6 assistant specs checked.",
+      "stderr": ""
+    },
+    {
+      "name": "frontier-eval-validator",
+      "status": "passed",
+      "returncode": 0,
+      "command": [
+        "/usr/local/bin/python3",
+        "scripts/validate_frontier_evals.py"
+      ],
+      "stdout": "Frontier eval validation passed.",
+      "stderr": ""
+    },
+    {
+      "name": "frontier-contract-validator",
+      "status": "passed",
+      "returncode": 0,
+      "command": [
+        "/usr/local/bin/python3",
+        "scripts/validate_frontier_contracts.py"
+      ],
+      "stdout": "Frontier contract validation passed: 20 OpenAPI operations checked.",
+      "stderr": ""
+    }
+  ]
+}

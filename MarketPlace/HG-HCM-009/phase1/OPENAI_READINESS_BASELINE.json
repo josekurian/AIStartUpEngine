@@ -1,0 +1,30 @@
+{
+  "agent_id": "HG-HCM-009",
+  "schema_version": "openai_oracle_readiness.v1",
+  "categories": [
+    "security",
+    "functionality",
+    "performance",
+    "human_oversight",
+    "observability",
+    "evaluation",
+    "deployment",
+    "support"
+  ],
+  "checkpoints": [
+    {"id": 1, "category": "security", "checkpoint": "Role and tenant authorization checked before retrieval", "status": "implemented", "evidence": "../phase2/RBAC_MATRIX.json"},
+    {"id": 2, "category": "security", "checkpoint": "Worker scope limited to authorized manager or HR responsibility", "status": "implemented", "evidence": "../phase2/RBAC_MATRIX.json"},
+    {"id": 3, "category": "security", "checkpoint": "Sensitive HR data excluded or redacted", "status": "implemented", "evidence": "../phase2/TDD.json"},
+    {"id": 4, "category": "security", "checkpoint": "Oracle credentials remain outside OpenAI surfaces", "status": "implemented", "evidence": "../deployment/REQUIREMENTS.json"},
+    {"id": 5, "category": "functionality", "checkpoint": "Narrative uses only supplied evidence", "status": "implemented", "evidence": "../testing/TEST_PLAN.json"},
+    {"id": 6, "category": "functionality", "checkpoint": "Missing ratings are reported, not fabricated", "status": "implemented", "evidence": "../testing/fixtures/expected_narrative_shape.json"},
+    {"id": 7, "category": "functionality", "checkpoint": "SMART goals are linked to evidence", "status": "implemented", "evidence": "../schemas/performance_review_narrative_output.schema.json"},
+    {"id": 8, "category": "performance", "checkpoint": "Pilot latency target and load assumptions documented", "status": "implemented", "evidence": "../phase4/PERF_BASELINE.json"},
+    {"id": 9, "category": "human_oversight", "checkpoint": "Manager review required before publication", "status": "implemented", "evidence": "../phase2/REVIEWER_WORKFLOW.md"},
+    {"id": 10, "category": "observability", "checkpoint": "Trace review checklist defined", "status": "implemented", "evidence": "../phase4/TRACE_REVIEW_CHECKLIST.md"},
+    {"id": 11, "category": "evaluation", "checkpoint": "Happy path and negative eval plan defined", "status": "implemented", "evidence": "../evals/openai_eval_plan.md"},
+    {"id": 12, "category": "deployment", "checkpoint": "Demo, pilot, and production modes separated", "status": "implemented", "evidence": "../deployment/REQUIREMENTS.json"},
+    {"id": 13, "category": "support", "checkpoint": "Pilot support and upgrade path documented", "status": "implemented", "evidence": "../phase6/UPGRADE_PATH.md"}
+  ]
+}
+

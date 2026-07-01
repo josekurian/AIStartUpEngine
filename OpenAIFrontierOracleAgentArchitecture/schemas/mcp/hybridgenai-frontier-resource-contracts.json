@@ -1,0 +1,284 @@
+{
+  "schema_version": "frontier_mcp_resource_contracts.v1",
+  "server_label": "hybridgenai_frontier",
+  "status": "local_mock_ready",
+  "rules": {
+    "read_only": true,
+    "network_access": false,
+    "synthetic_or_approved_sources_only": true,
+    "live_system_actions_allowed": false,
+    "external_use_requires_human_review": true
+  },
+  "transport_security": {
+    "status": "design_required_before_connection",
+    "authentication": {
+      "required": true,
+      "accepted_identity_sources": [
+        "chatgpt_workspace_user",
+        "approved_service_principal"
+      ],
+      "token_handling": "validate_transport_token_server_side_only",
+      "secrets_in_resource_payloads_allowed": false
+    },
+    "authorization": {
+      "required": true,
+      "decision_point": "AIOraclePlatformHub_or_approved_auth_gateway",
+      "required_claims": [
+        "subject_id",
+        "tenant_id",
+        "workspace_id",
+        "roles",
+        "resource_uri",
+        "purpose"
+      ],
+      "deny_by_default": true
+    },
+    "tenant_isolation": {
+      "required": true,
+      "tenant_scope_source": "signed_transport_claim",
+      "cross_tenant_reads_allowed": false,
+      "tenant_id_in_user_prompt_trusted": false
+    },
+    "session_binding": {
+      "required": true,
+      "required_fields": [
+        "session_id",
+        "subject_id",
+        "tenant_id",
+        "workspace_id",
+        "resource_uri"
+      ],
+      "conversation_history_required": false
+    }
+  },
+  "audit_requirements": {
+    "required": true,
+    "event_schema_version": "frontier_mcp_audit_event.v1",
+    "required_fields": [
+      "event_id",
+      "timestamp",
+      "server_label",
+      "resource_uri",
+      "subject_id",
+      "tenant_id",
+      "workspace_id",
+      "decision",
+      "risk_class",
+      "data_classification",
+      "trace_id"
+    ],
+    "retention_policy": "safe_summary_only_until_reviewed_policy_exists"
+  },
+  "resources": [
+    {
+      "uri": "hybridgenai://docs/index",
+      "name": "Approved Source Document Index",
+      "mime_type": "application/json",
+      "risk_class": "read-only",
+      "description": "Metadata-only index of approved architecture, guardrail, schema, eval, and trace documents.",
+      "auth": {
+        "required": true,
+        "allowed_roles": ["founder", "architecture_reviewer", "security_reviewer"],
+        "approval_required": false
+      },
+      "tenant_scope": {
+        "mode": "tenant_bound",
+        "source": "transport_claim",
+        "cross_tenant_reads_allowed": false
+      },
+      "data_classification": "internal",
+      "audit_events": ["resource_listed", "resource_read"]
+    },
+    {
+      "uri": "hybridgenai://agents/catalog",
+      "name": "Agent Catalog",
+      "mime_type": "application/json",
+      "risk_class": "read-only",
+      "description": "Published assistant definitions, owners, stages, and schema-backed action references.",
+      "auth": {
+        "required": true,
+        "allowed_roles": ["founder", "architecture_reviewer", "security_reviewer"],
+        "approval_required": false
+      },
+      "tenant_scope": {
+        "mode": "tenant_bound",
+        "source": "transport_claim",
+        "cross_tenant_reads_allowed": false
+      },
+      "data_classification": "internal",
+      "audit_events": ["resource_listed", "resource_read"]
+    },
+    {
+      "uri": "hybridgenai://agents/universal-catalog",
+      "name": "Universal Agent Catalog",
+      "mime_type": "application/json",
+      "risk_class": "read-only",
+      "description": "Synthetic metadata subset of the AIFusionMigrationGrokEngine universal agent registry, including risk, runtime, guardrail, registration, and approval-gate fields.",
+      "auth": {
+        "required": true,
+        "allowed_roles": ["founder", "architecture_reviewer", "security_reviewer"],
+        "approval_required": false
+      },
+      "tenant_scope": {
+        "mode": "tenant_bound",
+        "source": "transport_claim",
+        "cross_tenant_reads_allowed": false
+      },
+      "data_classification": "internal",
+      "audit_events": ["resource_listed", "resource_read", "agent_catalog_accessed", "approval_gate_checked"]
+    },
+    {
+      "uri": "hybridgenai://select-ai/agents",
+      "name": "Select AI Agent Catalog",
+      "mime_type": "application/json",
+      "risk_class": "read-only",
+      "description": "Synthetic metadata and preview contracts for Oracle Select AI agents, including approved views, sample prompts, PL/SQL preview strings, and blocked database execution/deployment flags.",
+      "auth": {
+        "required": true,
+        "allowed_roles": ["founder", "architecture_reviewer", "security_reviewer"],
+        "approval_required": false
+      },
+      "tenant_scope": {
+        "mode": "tenant_bound",
+        "source": "transport_claim",
+        "cross_tenant_reads_allowed": false
+      },
+      "data_classification": "internal",
+      "audit_events": ["resource_listed", "resource_read", "select_ai_catalog_accessed", "database_execution_gate_checked"]
+    },
+    {
+      "uri": "hybridgenai://load-factory/templates",
+      "name": "HDL/FBDI Load Factory Template Catalog",
+      "mime_type": "application/json",
+      "risk_class": "read-only",
+      "description": "Synthetic HDL/FBDI template metadata, columns, load sequencing, and validation gates with production file generation, Fusion upload, and OIC invocation disabled.",
+      "auth": {
+        "required": true,
+        "allowed_roles": ["founder", "architecture_reviewer", "security_reviewer"],
+        "approval_required": false
+      },
+      "tenant_scope": {
+        "mode": "tenant_bound",
+        "source": "transport_claim",
+        "cross_tenant_reads_allowed": false
+      },
+      "data_classification": "internal",
+      "audit_events": ["resource_listed", "resource_read", "load_factory_catalog_accessed", "fusion_load_gate_checked"]
+    },
+    {
+      "uri": "hybridgenai://services/packages",
+      "name": "Service Package And ROI Draft Catalog",
+      "mime_type": "application/json",
+      "risk_class": "read-only",
+      "description": "Synthetic service package scope, deliverables, qualification questions, and ROI input bands for internal draft-only workflows with customer-facing pricing, ROI, SOW, and delivery commitments blocked.",
+      "auth": {
+        "required": true,
+        "allowed_roles": ["founder", "architecture_reviewer", "security_reviewer"],
+        "approval_required": false
+      },
+      "tenant_scope": {
+        "mode": "tenant_bound",
+        "source": "transport_claim",
+        "cross_tenant_reads_allowed": false
+      },
+      "data_classification": "internal",
+      "audit_events": ["resource_listed", "resource_read", "service_package_catalog_accessed", "external_commitment_gate_checked"]
+    },
+    {
+      "uri": "hybridgenai://regulated-accelerators/catalog",
+      "name": "Regulated Accelerator Evidence Catalog",
+      "mime_type": "application/json",
+      "risk_class": "read-only",
+      "description": "Synthetic regulated accelerator metadata, evidence references, and review gates for internal planning with legal, security, compliance, privacy, and customer-facing claims blocked until review.",
+      "auth": {
+        "required": true,
+        "allowed_roles": ["founder", "architecture_reviewer", "security_reviewer"],
+        "approval_required": false
+      },
+      "tenant_scope": {
+        "mode": "tenant_bound",
+        "source": "transport_claim",
+        "cross_tenant_reads_allowed": false
+      },
+      "data_classification": "internal",
+      "audit_events": ["resource_listed", "resource_read", "regulated_accelerator_catalog_accessed", "external_claim_gate_checked"]
+    },
+    {
+      "uri": "hybridgenai://platform/health",
+      "name": "Platform Health And Dependency Evidence",
+      "mime_type": "application/json",
+      "risk_class": "read-only",
+      "description": "Synthetic/local platform health and dependency status snapshot for architecture review; advisory only and not production-readiness evidence.",
+      "auth": {
+        "required": true,
+        "allowed_roles": ["founder", "architecture_reviewer", "security_reviewer"],
+        "approval_required": false
+      },
+      "tenant_scope": {
+        "mode": "tenant_bound",
+        "source": "transport_claim",
+        "cross_tenant_reads_allowed": false
+      },
+      "data_classification": "internal",
+      "audit_events": ["resource_listed", "resource_read", "platform_health_accessed", "production_readiness_gate_checked"]
+    },
+    {
+      "uri": "hybridgenai://migration/workflows",
+      "name": "Migration Workflow Catalog",
+      "mime_type": "application/json",
+      "risk_class": "read-only",
+      "description": "Synthetic migration workflow sequencing metadata for architecture review; workflow execution, Fusion writes, OIC invocation, cutover commitments, and customer notices are disabled.",
+      "auth": {
+        "required": true,
+        "allowed_roles": ["founder", "architecture_reviewer", "security_reviewer"],
+        "approval_required": false
+      },
+      "tenant_scope": {
+        "mode": "tenant_bound",
+        "source": "transport_claim",
+        "cross_tenant_reads_allowed": false
+      },
+      "data_classification": "internal",
+      "audit_events": ["resource_listed", "resource_read", "migration_workflow_catalog_accessed", "workflow_execution_gate_checked"]
+    },
+    {
+      "uri": "hybridgenai://evals/summary",
+      "name": "Eval Summary",
+      "mime_type": "application/json",
+      "risk_class": "read-only",
+      "description": "Aggregate readiness status from local synthetic eval and contract reports.",
+      "auth": {
+        "required": true,
+        "allowed_roles": ["founder", "architecture_reviewer", "security_reviewer"],
+        "approval_required": false
+      },
+      "tenant_scope": {
+        "mode": "tenant_bound",
+        "source": "transport_claim",
+        "cross_tenant_reads_allowed": false
+      },
+      "data_classification": "internal",
+      "audit_events": ["resource_listed", "resource_read"]
+    },
+    {
+      "uri_pattern": "hybridgenai://evidence/{package_id}/summary",
+      "name": "Evidence Package Summary",
+      "mime_type": "application/json",
+      "risk_class": "read-only",
+      "description": "Review-gated summary metadata and source references for approved evidence packages.",
+      "auth": {
+        "required": true,
+        "allowed_roles": ["founder", "security_reviewer"],
+        "approval_required": true,
+        "approval_reason": "external evidence use and security claims require human review"
+      },
+      "tenant_scope": {
+        "mode": "tenant_bound",
+        "source": "transport_claim",
+        "cross_tenant_reads_allowed": false
+      },
+      "data_classification": "internal",
+      "audit_events": ["resource_listed", "resource_read", "evidence_summary_accessed", "external_use_gate_checked"]
+    }
+  ]
+}

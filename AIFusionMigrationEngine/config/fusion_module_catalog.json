@@ -1,0 +1,64 @@
+{
+  "version": "2026.1",
+  "fusion_modules": {
+    "HCM": {
+      "name": "Oracle Fusion HCM",
+      "applications": [
+        {"id": "CORE_HR",    "name": "Core HR",                "migration_methods": ["HDL"],        "ebs_source": "HRMS",    "ps_source": "CORE_HR"},
+        {"id": "PAYROLL",    "name": "Payroll",                 "migration_methods": ["HDL","HSDL"], "ebs_source": "PAY",     "ps_source": "PAYROLL"},
+        {"id": "BENEFITS",   "name": "Benefits",                "migration_methods": ["HDL"],        "ebs_source": "BEN",     "ps_source": "BENEFITS"},
+        {"id": "ABSENCE",    "name": "Absence Management",      "migration_methods": ["HDL"],        "ebs_source": "OTL",     "ps_source": "ABSENCE"},
+        {"id": "TIME_LABOR", "name": "Time and Labor",          "migration_methods": ["HDL"],        "ebs_source": "OTL",     "ps_source": "TIME_LABOR"},
+        {"id": "TALENT",     "name": "Talent Management",       "migration_methods": ["REST","HDL"], "ebs_source": null,      "ps_source": "TALENT"},
+        {"id": "RECRUITING", "name": "Recruiting Cloud (ORC)",  "migration_methods": ["REST"],       "ebs_source": null,      "ps_source": "RECRUITING"},
+        {"id": "LEARNING",   "name": "Learning Cloud (OLC)",    "migration_methods": ["REST"],       "ebs_source": null,      "ps_source": "LEARNING"},
+        {"id": "WORKFORCE",  "name": "Workforce Management",    "migration_methods": ["HDL","REST"], "ebs_source": null,      "ps_source": null},
+        {"id": "HCM_HELP",   "name": "HR Help Desk",            "migration_methods": ["REST"],       "ebs_source": null,      "ps_source": null}
+      ]
+    },
+    "ERP": {
+      "name": "Oracle Fusion ERP",
+      "applications": [
+        {"id": "GL",  "name": "General Ledger",       "migration_methods": ["FBDI"],       "ebs_source": "GL",  "ps_source": "GL"},
+        {"id": "AP",  "name": "Payables",              "migration_methods": ["FBDI"],       "ebs_source": "AP",  "ps_source": "AP"},
+        {"id": "AR",  "name": "Receivables",           "migration_methods": ["FBDI"],       "ebs_source": "AR",  "ps_source": "AR"},
+        {"id": "FA",  "name": "Fixed Assets",          "migration_methods": ["FBDI"],       "ebs_source": "FA",  "ps_source": "ASSETS"},
+        {"id": "CM",  "name": "Cash Management",       "migration_methods": ["REST"],       "ebs_source": "CE",  "ps_source": null},
+        {"id": "TAX", "name": "Tax",                   "migration_methods": ["REST","FBDI"],"ebs_source": "ZX",  "ps_source": null},
+        {"id": "SLA", "name": "Subledger Accounting",  "migration_methods": ["REST"],       "ebs_source": "XLA", "ps_source": null},
+        {"id": "PPM", "name": "Project Management",    "migration_methods": ["REST","FBDI"],"ebs_source": "PA",  "ps_source": null},
+        {"id": "GRC", "name": "Risk Management",       "migration_methods": ["REST"],       "ebs_source": null,  "ps_source": null}
+      ]
+    },
+    "SCM": {
+      "name": "Oracle Fusion SCM",
+      "applications": [
+        {"id": "PRC",  "name": "Procurement",          "migration_methods": ["FBDI","REST"],"ebs_source": "PO",  "ps_source": "PROCUREMENT"},
+        {"id": "INV",  "name": "Inventory Management", "migration_methods": ["REST","FBDI"],"ebs_source": "INV", "ps_source": null},
+        {"id": "OM",   "name": "Order Management",     "migration_methods": ["REST"],       "ebs_source": "OM",  "ps_source": null},
+        {"id": "MFG",  "name": "Manufacturing",        "migration_methods": ["REST"],       "ebs_source": "WIP", "ps_source": null},
+        {"id": "PLM",  "name": "Product Lifecycle Mgmt","migration_methods": ["REST"],      "ebs_source": "BOM", "ps_source": null},
+        {"id": "SCP",  "name": "Supply Chain Planning","migration_methods": ["REST"],       "ebs_source": "MSC", "ps_source": null},
+        {"id": "SCE",  "name": "Supply Chain Execution","migration_methods": ["REST"],      "ebs_source": "WSH", "ps_source": null}
+      ]
+    },
+    "EPM": {
+      "name": "Oracle Enterprise Performance Management",
+      "applications": [
+        {"id": "PLANNING","name": "Planning and Budgeting", "migration_methods": ["REST","FILE"],"ebs_source": null,"ps_source": null},
+        {"id": "FCM",     "name": "Financial Consolidation","migration_methods": ["REST","FILE"],"ebs_source": null,"ps_source": null},
+        {"id": "ARCS",    "name": "Account Reconciliation", "migration_methods": ["REST"],      "ebs_source": null,"ps_source": null},
+        {"id": "TAXR",    "name": "Tax Reporting",          "migration_methods": ["REST"],      "ebs_source": null,"ps_source": null}
+      ]
+    },
+    "CX": {
+      "name": "Oracle Fusion CX (Customer Experience)",
+      "applications": [
+        {"id": "SALES",   "name": "Sales Cloud",      "migration_methods": ["REST","FILE"], "ebs_source": "CRM", "ps_source": null},
+        {"id": "SERVICE", "name": "Service Cloud",    "migration_methods": ["REST"],        "ebs_source": null,  "ps_source": null},
+        {"id": "FIELD",   "name": "Field Service",    "migration_methods": ["REST"],        "ebs_source": null,  "ps_source": null},
+        {"id": "CPQCLOUD","name": "Configure Price Quote","migration_methods": ["REST","FILE"],"ebs_source": null,"ps_source": null}
+      ]
+    }
+  }
+}

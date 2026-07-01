@@ -1,0 +1,5 @@
+06 HybridGenAI Security Overview
+HybridGenAI Security Overview
+Security Principles:- Least privilege access- Encryption- Monitoring- Secure development
+Controls:- Identity management- MFA- Logging- Vulnerability management- AI safety controls
+AI Security:- Prompt injection protection- Data leakage prevention- Human review workflows

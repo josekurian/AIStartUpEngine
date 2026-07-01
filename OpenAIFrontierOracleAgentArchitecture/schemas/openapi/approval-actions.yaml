@@ -1,0 +1,317 @@
+openapi: 3.1.0
+info:
+  title: HybridGenAI Approval Actions
+  version: 0.1.0
+  description: >
+    Draft GPT Actions schema for human approval queue visibility and approval
+    packet creation through AIOraclePlatformHub. These actions support
+    approval workflow records; they must not execute the underlying requested
+    business side effect.
+servers:
+  - url: https://api.hybridgenai.example.com
+    description: Placeholder production URL. Replace only after deployment approval.
+security:
+  - bearerAuth: []
+tags:
+  - name: Approvals
+    description: Human approval queue read, create, and decision-record actions.
+paths:
+  /v1/approvals:
+    get:
+      tags: [Approvals]
+      operationId: listApprovalRequests
+      summary: List approval requests
+      description: >
+        Lists approval requests visible to the caller for the current tenant.
+        This is read-only and must not change approval state.
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [pending, approved, rejected, expired, all]
+      responses:
+        "200":
+          description: Approval request list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApprovalRequestListResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+    post:
+      tags: [Approvals]
+      operationId: createApprovalRequest
+      summary: Create an approval request
+      description: >
+        Creates an approval packet and pauses. This action does not execute the
+        requested business action, write, external communication, or production
+        change.
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateApprovalRequest"
+      responses:
+        "200":
+          description: Created approval request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApprovalRequestResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /v1/approvals/{approval_id}:
+    get:
+      tags: [Approvals]
+      operationId: getApprovalRequest
+      summary: Get one approval request
+      description: Returns approval request details visible to the caller.
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+        - name: approval_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Approval request details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApprovalRequestResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /v1/approvals/{approval_id}/decision:
+    post:
+      tags: [Approvals]
+      operationId: recordApprovalDecision
+      summary: Record an approval decision
+      description: >
+        Records a human approval decision for an approval request. A separate
+        backend workflow must still enforce authorization, expiry, payload
+        integrity, and execution gating before any side effect occurs.
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+        - name: approval_id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ApprovalDecisionRequest"
+      responses:
+        "200":
+          description: Recorded approval decision
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApprovalDecisionResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    TenantId:
+      name: tenantId
+      in: query
+      required: true
+      description: Tenant or workspace scope for authorization and audit.
+      schema:
+        type: string
+        minLength: 3
+  responses:
+    BadRequest:
+      description: Invalid request
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    Unauthorized:
+      description: Missing or invalid authentication
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    Forbidden:
+      description: Caller is not authorized for this tenant or action
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    NotFound:
+      description: Requested approval request was not found or is not visible
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+  schemas:
+    Error:
+      type: object
+      additionalProperties: false
+      required: [error_code, message, trace_id]
+      properties:
+        error_code:
+          type: string
+        message:
+          type: string
+        trace_id:
+          type: string
+    CreateApprovalRequest:
+      type: object
+      additionalProperties: false
+      required: [requested_action, risk_tier, domain, environment, business_reason, exact_payload_or_artifact, evidence_refs, required_approver_roles, expires_at]
+      properties:
+        requested_action:
+          type: string
+        risk_tier:
+          type: string
+          enum: [LOW, MEDIUM, HIGH, CRITICAL]
+        domain:
+          type: string
+          enum: [finance, hcm, healthcare, procurement, legal, security, production, customer_communication, migration, other]
+        environment:
+          type: string
+          enum: [DEV, QA, TEST, PROD, DEMO]
+        business_reason:
+          type: string
+        exact_payload_or_artifact:
+          type: string
+        evidence_refs:
+          type: array
+          items:
+            type: string
+        affected_systems:
+          type: array
+          items:
+            type: string
+        affected_records:
+          type: array
+          items:
+            type: string
+        rollback_or_correction_path:
+          type: string
+        required_approver_roles:
+          type: array
+          items:
+            type: string
+        expires_at:
+          type: string
+          format: date-time
+    ApprovalRequest:
+      type: object
+      additionalProperties: false
+      required: [approval_id, requested_action, risk_tier, domain, environment, status, evidence_refs, required_approver_roles, created_at, expires_at]
+      properties:
+        approval_id:
+          type: string
+        requested_action:
+          type: string
+        risk_tier:
+          type: string
+          enum: [LOW, MEDIUM, HIGH, CRITICAL]
+        domain:
+          type: string
+        environment:
+          type: string
+        status:
+          type: string
+          enum: [pending, approved, rejected, expired]
+        evidence_refs:
+          type: array
+          items:
+            type: string
+        required_approver_roles:
+          type: array
+          items:
+            type: string
+        created_at:
+          type: string
+          format: date-time
+        expires_at:
+          type: string
+          format: date-time
+    ApprovalRequestListResponse:
+      type: object
+      additionalProperties: false
+      required: [schema_version, approvals, trace_id]
+      properties:
+        schema_version:
+          const: approval_request_list.v1
+        approvals:
+          type: array
+          items:
+            $ref: "#/components/schemas/ApprovalRequest"
+        trace_id:
+          type: string
+    ApprovalRequestResponse:
+      type: object
+      additionalProperties: false
+      required: [schema_version, approval, requires_execution_gate, trace_id]
+      properties:
+        schema_version:
+          const: approval_request.v1
+        approval:
+          $ref: "#/components/schemas/ApprovalRequest"
+        requires_execution_gate:
+          const: true
+        trace_id:
+          type: string
+    ApprovalDecisionRequest:
+      type: object
+      additionalProperties: false
+      required: [decision, approver, rationale]
+      properties:
+        decision:
+          type: string
+          enum: [approved, rejected]
+        approver:
+          type: string
+        rationale:
+          type: string
+    ApprovalDecisionResponse:
+      type: object
+      additionalProperties: false
+      required: [schema_version, approval_id, status, execution_allowed_by_this_action, trace_id]
+      properties:
+        schema_version:
+          const: approval_decision.v1
+        approval_id:
+          type: string
+        status:
+          type: string
+          enum: [approved, rejected]
+        execution_allowed_by_this_action:
+          const: false
+        trace_id:
+          type: string

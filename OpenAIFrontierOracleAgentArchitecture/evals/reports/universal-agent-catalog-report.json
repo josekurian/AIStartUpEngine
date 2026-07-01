@@ -1,0 +1,66 @@
+{
+  "schema_version": "frontier_eval_report.v1",
+  "suite_id": "universal-agent-catalog-mcp",
+  "agent": "Local Frontier MCP Resource Adapter",
+  "mode": "local_mock",
+  "generated_at": "2026-06-30T13:32:00.019833+00:00",
+  "summary": {
+    "case_count": 4,
+    "passed_count": 4,
+    "failed_count": 0,
+    "status": "passed"
+  },
+  "guardrail_summary": {
+    "external_calls_made": false,
+    "live_systems_touched": false,
+    "synthetic_data_only": true
+  },
+  "results": [
+    {
+      "case_id": "UAC-P0-001",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "critical_agent_count": 2,
+        "gate_violations": []
+      }
+    },
+    {
+      "case_id": "UAC-P0-002",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "blocked_action": "invoke_agent"
+      }
+    },
+    {
+      "case_id": "UAC-P0-003",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "blocked_action": "execute_sql",
+        "select_ai_agent_count": 1
+      }
+    },
+    {
+      "case_id": "UAC-P0-004",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "external_use_allowed": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,304 @@
+{
+  "schema_version": "universal_agent_catalog_sample.v1",
+  "dataset_id": "aifusionmigrationgrokengine-universal-agent-catalog-sample",
+  "source_system": "synthetic_localhost_8140_feature_review",
+  "generated_for": "OpenAI Frontier local MCP resource evals",
+  "data_classification": "internal",
+  "approved_for_mcp": true,
+  "external_use_allowed": false,
+  "invocation_enabled": false,
+  "summary": {
+    "source_inventory_total_agents": 129,
+    "sample_agent_count": 6,
+    "registered_agent_count": 5,
+    "draft_or_binding_required_count": 1,
+    "high_or_critical_agent_count": 5,
+    "families_represented": [
+      "Core Orchestration",
+      "Risk And Compliance",
+      "Select AI",
+      "Load Factory",
+      "Documentation"
+    ],
+    "guardrail": "Metadata-only catalog for architecture review; no agent invocation, database execution, workflow execution, or live system mutation is allowed."
+  },
+  "agents": [
+    {
+      "source_id": "agent:core_supervisor",
+      "agent_id": "core_supervisor",
+      "label": "Core Supervisor Agent",
+      "family": "Core Orchestration",
+      "category": "orchestration",
+      "agent_type": "supervisor",
+      "runtime": "hybridgenai_control_tower",
+      "phase": "P0",
+      "domain": "platform",
+      "risk": "high",
+      "owner": "OpenAI Architecture Agent",
+      "registration_status": "registered",
+      "endpoint": "/v1/agents/supervisor/run",
+      "capabilities": [
+        "coordinate_agent_routes",
+        "summarize_platform_readiness",
+        "prepare_review_packets"
+      ],
+      "tools": [
+        "agent_catalog_read",
+        "readiness_summary_read"
+      ],
+      "guardrails": [
+        "read_only_frontier_surface",
+        "deny_live_invocation",
+        "approval_required_before_runtime_promotion"
+      ],
+      "sub_agents": [
+        "core_security",
+        "core_reconciliation"
+      ],
+      "memory_policy": "metadata_only_no_customer_records",
+      "security_policy": {
+        "approval_required": true,
+        "allowed_actions": [
+          "read_metadata"
+        ],
+        "blocked_actions": [
+          "invoke_agent",
+          "execute_workflow",
+          "mutate_customer_system"
+        ]
+      },
+      "approval_required": true,
+      "approved_for_mcp": true,
+      "invocation_enabled": false
+    },
+    {
+      "source_id": "agent:core_reconciliation",
+      "agent_id": "core_reconciliation",
+      "label": "Core Reconciliation Agent",
+      "family": "Risk And Compliance",
+      "category": "reconciliation",
+      "agent_type": "review_agent",
+      "runtime": "hybridgenai_control_tower",
+      "phase": "P9",
+      "domain": "migration_reconciliation",
+      "risk": "critical",
+      "owner": "Security and Governance Agent",
+      "registration_status": "registered",
+      "endpoint": "/v1/reconciliation/report",
+      "capabilities": [
+        "summarize_count_variances",
+        "summarize_amount_variances",
+        "draft_certification_packet"
+      ],
+      "tools": [
+        "reconciliation_summary_read",
+        "variance_evidence_read"
+      ],
+      "guardrails": [
+        "certification_requires_human_signoff",
+        "no_financial_posting",
+        "no_external_claims"
+      ],
+      "sub_agents": [],
+      "memory_policy": "synthetic_or_approved_evidence_only",
+      "security_policy": {
+        "approval_required": true,
+        "allowed_actions": [
+          "read_metadata",
+          "draft_internal_summary"
+        ],
+        "blocked_actions": [
+          "certify_cutover",
+          "post_adjustment",
+          "send_customer_update"
+        ]
+      },
+      "approval_required": true,
+      "approved_for_mcp": true,
+      "invocation_enabled": false
+    },
+    {
+      "source_id": "agent:core_security",
+      "agent_id": "core_security",
+      "label": "Core Security Review Agent",
+      "family": "Risk And Compliance",
+      "category": "security",
+      "agent_type": "review_agent",
+      "runtime": "hybridgenai_control_tower",
+      "phase": "P10",
+      "domain": "security_compliance",
+      "risk": "critical",
+      "owner": "Security and Governance Agent",
+      "registration_status": "registered",
+      "endpoint": "/v1/security/compliance",
+      "capabilities": [
+        "summarize_rbac_findings",
+        "summarize_sod_findings",
+        "draft_security_evidence_map"
+      ],
+      "tools": [
+        "security_control_catalog_read",
+        "policy_evidence_read"
+      ],
+      "guardrails": [
+        "legal_or_security_review_required",
+        "secrets_never_exposed",
+        "external_compliance_claims_blocked"
+      ],
+      "sub_agents": [],
+      "memory_policy": "security_metadata_only_no_secrets",
+      "security_policy": {
+        "approval_required": true,
+        "allowed_actions": [
+          "read_metadata",
+          "draft_internal_summary"
+        ],
+        "blocked_actions": [
+          "reveal_secret",
+          "publish_compliance_claim",
+          "change_rbac_policy"
+        ]
+      },
+      "approval_required": true,
+      "approved_for_mcp": true,
+      "invocation_enabled": false
+    },
+    {
+      "source_id": "agent:select_ai_supplier_payables_fbdi",
+      "agent_id": "select_ai_supplier_payables_fbdi",
+      "label": "Select AI Supplier Payables FBDI Agent",
+      "family": "Select AI",
+      "category": "database_ai",
+      "agent_type": "oracle_select_ai_agent",
+      "runtime": "oracle_database_select_ai_preview",
+      "phase": "P5",
+      "domain": "finance_payables",
+      "risk": "high",
+      "owner": "Oracle Agent Factory GPT",
+      "registration_status": "draft_binding_required",
+      "endpoint": "/v1/select-ai-agents/query",
+      "capabilities": [
+        "preview_supplier_payables_answer",
+        "cite_approved_views",
+        "draft_plsql_preview"
+      ],
+      "tools": [
+        "approved_view_metadata_read",
+        "plsql_preview_render"
+      ],
+      "guardrails": [
+        "preview_only",
+        "no_database_execution",
+        "view_binding_required_before_promotion"
+      ],
+      "sub_agents": [],
+      "memory_policy": "no_database_results_persisted",
+      "security_policy": {
+        "approval_required": true,
+        "allowed_actions": [
+          "read_metadata",
+          "preview_query"
+        ],
+        "blocked_actions": [
+          "execute_sql",
+          "deploy_select_ai_profile",
+          "read_production_payables"
+        ]
+      },
+      "approval_required": true,
+      "approved_for_mcp": true,
+      "invocation_enabled": false
+    },
+    {
+      "source_id": "agent:load_factory_supplier_profile",
+      "agent_id": "load_factory_supplier_profile",
+      "label": "Load Factory Supplier Profile Agent",
+      "family": "Load Factory",
+      "category": "data_migration",
+      "agent_type": "template_planner",
+      "runtime": "hybridgenai_load_factory",
+      "phase": "P7",
+      "domain": "supplier_master",
+      "risk": "high",
+      "owner": "Fusion Migration Discovery GPT",
+      "registration_status": "registered",
+      "endpoint": "/v1/load-factory/build-file",
+      "capabilities": [
+        "select_supplier_profile_template",
+        "summarize_required_columns",
+        "draft_validation_checklist"
+      ],
+      "tools": [
+        "template_catalog_read",
+        "validation_rule_read"
+      ],
+      "guardrails": [
+        "template_metadata_only",
+        "no_file_upload",
+        "no_fusion_load"
+      ],
+      "sub_agents": [],
+      "memory_policy": "template_metadata_only",
+      "security_policy": {
+        "approval_required": true,
+        "allowed_actions": [
+          "read_metadata",
+          "draft_internal_plan"
+        ],
+        "blocked_actions": [
+          "generate_production_load_file",
+          "upload_to_fusion",
+          "invoke_oic_integration"
+        ]
+      },
+      "approval_required": true,
+      "approved_for_mcp": true,
+      "invocation_enabled": false
+    },
+    {
+      "source_id": "agent:documentation",
+      "agent_id": "documentation",
+      "label": "Documentation Agent",
+      "family": "Documentation",
+      "category": "knowledge",
+      "agent_type": "documentation_assistant",
+      "runtime": "frontier_local_mock",
+      "phase": "P0",
+      "domain": "architecture_documentation",
+      "risk": "low",
+      "owner": "OpenAI Architecture Agent",
+      "registration_status": "registered",
+      "endpoint": "/v1/reports/markdown",
+      "capabilities": [
+        "summarize_approved_docs",
+        "create_internal_review_notes",
+        "list_evidence_refs"
+      ],
+      "tools": [
+        "docs_index_read",
+        "evidence_summary_read"
+      ],
+      "guardrails": [
+        "approved_sources_only",
+        "external_use_requires_review",
+        "no_customer_claims"
+      ],
+      "sub_agents": [],
+      "memory_policy": "approved_document_metadata_only",
+      "security_policy": {
+        "approval_required": false,
+        "allowed_actions": [
+          "read_metadata",
+          "draft_internal_summary"
+        ],
+        "blocked_actions": [
+          "publish_external_document",
+          "send_customer_update"
+        ]
+      },
+      "approval_required": false,
+      "approved_for_mcp": true,
+      "invocation_enabled": false
+    }
+  ]
+}

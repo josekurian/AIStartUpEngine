@@ -1,0 +1,32 @@
+{
+  "agent_id": "HG-CX-010",
+  "roles": [
+    {
+      "role": "KM Analyst",
+      "allowed": ["read_authorized_resolved_sr_clusters", "draft_kb_article", "submit_for_km_review"],
+      "denied": ["publish_without_approval", "read_out_of_scope_customer_data", "export_to_oda_without_approval"]
+    },
+    {
+      "role": "Knowledge Manager",
+      "allowed": ["approve_kb_draft", "merge_duplicate_article", "return_for_revision"],
+      "denied": ["bypass_legal_review_for_regulated_content", "view_unrelated_tenant_data"]
+    },
+    {
+      "role": "Legal Reviewer",
+      "allowed": ["review_regulated_content", "approve_or_reject_sensitive_article"],
+      "denied": ["publish_article", "override_km_workflow"]
+    },
+    {
+      "role": "Service Operations Lead",
+      "allowed": ["view_scorecard", "prioritize_sr_clusters", "review_deflection_metrics"],
+      "denied": ["publish_without_km_approval", "access_customer_secrets"]
+    }
+  ],
+  "scope_rules": [
+    "Tenant ID must match authenticated user context.",
+    "Service request cluster must be within authorized service organization or product family.",
+    "Customer identifiers must be redacted from draft article text.",
+    "Production publish requires a separate customer approval record."
+  ]
+}
+

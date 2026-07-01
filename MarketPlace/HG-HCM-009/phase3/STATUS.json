@@ -1,0 +1,10 @@
+{
+  "agent_id": "HG-HCM-009",
+  "phase": 3,
+  "name": "Agent Build and Unit Tests",
+  "status": "implemented_as_package_contract",
+  "implemented_on": "2026-06-29",
+  "note": "Runtime code integration is intentionally deferred to the Hub/Agents SDK implementation workstream. Package contracts, fixtures, and acceptance checks are implemented here.",
+  "deliverables": ["BUILD_SPEC.json", "../testing/fixtures/sample_evaluations.json", "../testing/fixtures/expected_narrative_shape.json"]
+}
+

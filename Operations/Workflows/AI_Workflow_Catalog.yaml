@@ -1,0 +1,423 @@
+version: 1
+status_date: "2026-06-20"
+company: "Hybrid Cloud Services LLC / HybridGenAI"
+operating_principle: "AI agents prepare, analyze, draft, route, and monitor; humans approve external commitments and high-risk actions."
+
+approval_classes:
+  low:
+    examples:
+      - internal summaries
+      - meeting preparation
+      - task classification
+    human_required_before_external_action: false
+  medium:
+    examples:
+      - customer email drafts
+      - public content drafts
+      - partner profile drafts
+      - target account lists
+    human_required_before_external_action: true
+  high:
+    examples:
+      - pricing
+      - SOW drafts
+      - legal terms
+      - security questionnaire responses
+      - customer-specific architecture
+    human_required_before_external_action: true
+  restricted:
+    examples:
+      - contract signature
+      - invoice or payment approval
+      - live customer system change
+      - production deployment
+      - hiring offer
+    human_required_before_external_action: true
+    agent_execution_allowed: false
+
+agents:
+  chief_of_staff:
+    name: "Chief of Staff Agent"
+    mission: "Convert strategy and open work into daily and weekly execution plans."
+    human_gate: "Founder approval for priorities, spending, and customer-impacting decisions."
+  email_drafting_approval:
+    name: "Email Drafting and Approval Agent"
+    mission: "Draft and package emails for human approval before external send."
+    human_gate: "Every external email requires approval."
+  web_research:
+    name: "Web Research Agent"
+    mission: "Collect source-backed public facts and separate facts from assumptions."
+    human_gate: "Claims require approval before external use."
+  market_research:
+    name: "Market Research Agent"
+    mission: "Analyze ICP, buyer pain, competitors, pricing, and market direction."
+    human_gate: "Founder approves positioning, ICP, offer, and pricing changes."
+  sales_development:
+    name: "Sales Development Agent"
+    mission: "Build target-account research and outreach drafts."
+    human_gate: "Sales lead approves outreach."
+  proposal_sow:
+    name: "Proposal and SOW Agent"
+    mission: "Draft proposals, SOWs, assumptions, pricing support, and acceptance criteria."
+    human_gate: "Founder/legal/technical review before customer share."
+  customer_discovery:
+    name: "Customer Discovery Agent"
+    mission: "Prepare discovery, summarize calls, score opportunities, and recommend next steps."
+    human_gate: "Human validates customer facts and approves follow-up."
+  demo_solution_architect:
+    name: "Demo and Solution Architect Agent"
+    mission: "Maintain demo scripts, solution outlines, integration maps, and acceptance tests."
+    human_gate: "Technical lead approves feasibility and customer-specific architecture."
+  product_roadmap:
+    name: "Product Roadmap Agent"
+    mission: "Convert repeated market and delivery signals into roadmap and backlog updates."
+    human_gate: "Founder/product owner approves roadmap changes."
+  finance_roi:
+    name: "Finance and ROI Agent"
+    mission: "Estimate ROI, pricing, runway, budgets, and deal economics."
+    human_gate: "Founder approves pricing and spend."
+  legal_compliance:
+    name: "Legal and Compliance Intake Agent"
+    mission: "Prepare legal review packets and red-flag summaries."
+    human_gate: "Attorney/founder approves all legal terms."
+  security_governance:
+    name: "Security and Governance Agent"
+    mission: "Review AI risk, data controls, access, audit, approvals, and security responses."
+    human_gate: "Security owner approves responses."
+  partner_program:
+    name: "Partner Program Agent"
+    mission: "Manage Oracle, OpenAI, NVIDIA, and cloud partner readiness."
+    human_gate: "Founder approves submissions."
+  content_thought_leadership:
+    name: "Content and Thought Leadership Agent"
+    mission: "Draft public content, case-study-safe narratives, posts, and articles."
+    human_gate: "Human approves publishing."
+  recruiting_vendor:
+    name: "Recruiting and Vendor Agent"
+    mission: "Draft role specs, contractor scorecards, vendor comparisons, and onboarding plans."
+    human_gate: "Founder approves hiring and vendor spend."
+  knowledge_steward:
+    name: "Knowledge Steward Agent"
+    mission: "Keep startup documents organized, indexed, linked, and current."
+    human_gate: "Human approves archive and delete decisions."
+  evaluation_qa_sub_agent:
+    name: "Evaluation and QA Sub-Agent"
+    mission: "Review agent outputs, workflow quality, prompt changes, and release readiness against scorecards."
+    human_gate: "Founder or workflow owner approves activation decisions."
+  tool_safety_sub_agent:
+    name: "Tool Safety Sub-Agent"
+    mission: "Review MCP, connector, assistant, and write-capable tool behavior before activation."
+    human_gate: "Security owner approves write-capable or sensitive tool access."
+  claims_review_sub_agent:
+    name: "Claims Review Sub-Agent"
+    mission: "Check public, sales, partner, and proposal claims for source support and external-use approval."
+    human_gate: "Founder approves claims before external use."
+  migration_architecture:
+    name: "Migration Architecture Agent"
+    mission: "Design EBS/PeopleSoft to Fusion migration slices, module dependencies, and hub-first integration boundaries."
+    human_gate: "Technical lead approves customer-specific architecture, cutover design, and production assumptions."
+  migration_data_sync:
+    name: "Migration Data Sync Agent"
+    mission: "Prepare extraction, mapping, artifact generation, reconciliation, and rerun plans for migration waves."
+    human_gate: "Data owner approves customer data use, mappings, and load-ready artifacts."
+  production_monitoring:
+    name: "Production Monitoring Agent"
+    mission: "Define readiness, health, audit, exception, and rollback monitoring for migration workflows."
+    human_gate: "Operations owner approves production observability and incident-response readiness."
+  ebs_fusion_parallel_run:
+    name: "EBS/Fusion Parallel Run Agent"
+    mission: "Coordinate source-to-target counts, balances, business checks, exception queues, and sign-off records."
+    human_gate: "Business owner approves reconciliation sign-off and cutover readiness."
+  cost_optimization:
+    name: "Cost Optimization Agent"
+    mission: "Keep migration analysis on approved local routes first and document any hosted-model fallback need."
+    human_gate: "Founder approves hosted-provider fallback, spend changes, or pricing commitments."
+
+workflows:
+  - id: daily_startup_command_center
+    name: "Daily Startup Command Center"
+    approval_class: low
+    primary_agents:
+      - chief_of_staff
+      - knowledge_steward
+    input_sources:
+      - "Operations/Startup_Execution_Checklist.md"
+      - "BusinessPlan/Oracle_AI_Automation_Startup_Implementation_Plan.md"
+    outputs:
+      - daily_execution_plan
+      - pending_approval_queue
+      - blocker_list
+      - end_of_day_summary
+    human_approval: "Founder approves same-day priorities and any spending or customer-impacting decision."
+
+  - id: email_drafting_and_approval
+    name: "Email Drafting and Approval"
+    approval_class: medium
+    primary_agents:
+      - email_drafting_approval
+      - sales_development
+    input_sources:
+      - "Sales/Website_Copy.md"
+      - "BusinessPlan/Oracle_AI_Automation_Startup_Implementation_Plan.md"
+    outputs:
+      - email_draft
+      - subject_line_options
+      - approval_record
+      - follow_up_reminder
+    human_approval: "Required before every external send."
+
+  - id: web_research
+    name: "Web Research"
+    approval_class: medium
+    primary_agents:
+      - web_research
+      - knowledge_steward
+    input_sources:
+      - public_web_sources
+      - official_company_sources
+      - analyst_or_market_sources
+    outputs:
+      - research_brief
+      - source_table
+      - confidence_rating
+      - external_use_approval_checklist
+    human_approval: "Required before using claims externally."
+
+  - id: market_research_positioning
+    name: "Market Research and Positioning"
+    approval_class: high
+    primary_agents:
+      - market_research
+      - sales_development
+      - finance_roi
+      - product_roadmap
+    input_sources:
+      - "BusinessPlan/Oracle_AI_Automation_Startup_Implementation_Plan.md"
+      - "Sales/Oracle_AI_Automation_GTM.md"
+      - web_research_briefs
+      - discovery_call_notes
+    outputs:
+      - icp_brief
+      - competitor_matrix
+      - market_assumptions_log
+      - messaging_recommendations
+    human_approval: "Required before changing ICP, offers, pricing, website messaging, or public positioning."
+
+  - id: target_account_research_outreach
+    name: "Target Account Research and Outreach"
+    approval_class: medium
+    primary_agents:
+      - sales_development
+      - web_research
+      - email_drafting_approval
+    input_sources:
+      - target_industries
+      - buyer_titles
+      - account_qualification_criteria
+    outputs:
+      - target_account_list
+      - account_research_brief
+      - outreach_draft
+      - follow_up_sequence
+    human_approval: "Required before outreach is sent."
+
+  - id: customer_discovery_assessment
+    name: "Customer Discovery and Assessment"
+    approval_class: high
+    primary_agents:
+      - customer_discovery
+      - market_research
+      - proposal_sow
+      - security_governance
+    input_sources:
+      - "Sales/Oracle_AI_Automation_Assessment.md"
+      - account_research
+      - prior_notes
+    outputs:
+      - discovery_agenda
+      - call_summary
+      - opportunity_score
+      - assessment_recommendation
+      - follow_up_draft
+    human_approval: "Required before sending recap, pricing, assessment scope, or timeline."
+
+  - id: proposal_sow_approval_package
+    name: "Proposal, SOW, and Approval Package"
+    approval_class: high
+    primary_agents:
+      - proposal_sow
+      - finance_roi
+      - legal_compliance
+      - security_governance
+      - demo_solution_architect
+    input_sources:
+      - discovery_notes
+      - roi_estimate
+      - "Docs/HybridGenAI_Startup_Document_Package/"
+      - "Security/AI_Security_And_Governance_Baseline.md"
+    outputs:
+      - proposal_draft
+      - sow_draft
+      - roi_summary
+      - approval_packet
+      - risk_assumption_register
+    human_approval: "Required before sharing externally."
+
+  - id: demo_solution_architecture
+    name: "Demo and Solution Architecture"
+    approval_class: high
+    primary_agents:
+      - demo_solution_architect
+      - product_roadmap
+      - security_governance
+    input_sources:
+      - "Architecture/Oracle_Finance_Agent_Demo_Spec.md"
+      - "Architecture/Oracle_AI_Agent_Reference_Architecture.md"
+      - customer_discovery_notes
+    outputs:
+      - demo_script
+      - architecture_outline
+      - readiness_checklist
+      - post_demo_notes
+      - product_backlog_inputs
+    human_approval: "Required before showing customer-specific architecture or using customer data."
+
+  - id: security_legal_governance_review
+    name: "Security, Legal, and Governance Review"
+    approval_class: high
+    primary_agents:
+      - security_governance
+      - legal_compliance
+      - knowledge_steward
+    input_sources:
+      - "Security/AI_Security_And_Governance_Baseline.md"
+      - legal_templates
+      - customer_security_questionnaire
+      - proposed_architecture
+    outputs:
+      - security_questionnaire_draft
+      - risk_register_update
+      - control_checklist
+      - legal_review_packet
+    human_approval: "Required before any legal, compliance, security, or privacy response is sent externally."
+
+  - id: oracle_migration_assessment_parallel_run
+    name: "Oracle Migration Assessment and Parallel Run"
+    approval_class: high
+    primary_agents:
+      - migration_architecture
+      - migration_data_sync
+      - ebs_fusion_parallel_run
+      - security_governance
+      - evaluation_qa_sub_agent
+    conditional_sub_agents:
+      - production_monitoring
+      - cost_optimization
+      - legal_compliance
+      - knowledge_steward
+    input_sources:
+      - "AIFusionMigrationEngine/README.md"
+      - "AIFusionMigrationEngine/config/fusion_module_catalog.json"
+      - "Operations/SharedServices/AI_Automation_Environment_And_Shared_Services.md"
+      - "Security/AI_Security_And_Governance_Baseline.md"
+      - customer_approved_source_inventory
+      - approved_migration_scope
+    outputs:
+      - migration_assessment_report
+      - field_mapping_gap_log
+      - fbdi_hdl_artifact_package
+      - validation_and_reconciliation_report
+      - cutover_readiness_checklist
+      - approval_record
+    human_approval: "Required before using customer data externally, generating load-ready artifacts from customer data, enabling hosted fallback, starting live Fusion loads, accepting reconciliation, or performing cutover. Live customer system changes remain restricted and agent execution is not allowed."
+
+  - id: partner_program_readiness
+    name: "Partner Program Readiness"
+    approval_class: medium
+    primary_agents:
+      - partner_program
+      - content_thought_leadership
+      - security_governance
+      - demo_solution_architect
+    input_sources:
+      - "PartnerProgram/Oracle_Partner_Readiness.md"
+      - solution_briefs
+      - website_copy
+      - demo_scope
+      - security_baseline
+    outputs:
+      - partner_readiness_checklist
+      - partner_profile_draft
+      - submission_packet
+      - status_tracker
+    human_approval: "Required before any partner profile, claim, or application is submitted."
+
+  - id: content_thought_leadership
+    name: "Content and Thought Leadership"
+    approval_class: medium
+    primary_agents:
+      - content_thought_leadership
+      - market_research
+      - security_governance
+    input_sources:
+      - approved_positioning
+      - market_research_briefs
+      - customer_safe_lessons
+    outputs:
+      - content_calendar
+      - draft_posts
+      - claim_source_checklist
+      - publishing_approval_record
+    human_approval: "Required before publishing."
+
+  - id: product_roadmap_backlog
+    name: "Product Roadmap and Backlog"
+    approval_class: high
+    primary_agents:
+      - product_roadmap
+      - demo_solution_architect
+      - customer_discovery
+      - finance_roi
+    input_sources:
+      - "ProductRoadmap/HybridGenAI_Platform_Roadmap.md"
+      - sales_notes
+      - demo_questions
+      - delivery_blockers
+      - support_requests
+    outputs:
+      - backlog_update
+      - roadmap_recommendation
+      - release_note_draft
+      - decision_log
+    human_approval: "Required before roadmap commitments are shared externally or engineering work is prioritized."
+
+  - id: agent_workflow_assistant_optimization
+    name: "Agent, Workflow, and Assistant Optimization"
+    approval_class: high
+    primary_agents:
+      - chief_of_staff
+      - knowledge_steward
+      - product_roadmap
+      - security_governance
+      - evaluation_qa_sub_agent
+    conditional_sub_agents:
+      - tool_safety_sub_agent
+      - claims_review_sub_agent
+      - legal_compliance
+      - finance_roi
+    input_sources:
+      - "Operations/OptimizationTuning/README.md"
+      - "Operations/OptimizationTuning/Optimization_Runbook.md"
+      - active_workflow_outputs
+      - failure_logs
+      - approval_queue
+      - customer_feedback
+      - cost_notes
+      - manual_rework_patterns
+    outputs:
+      - optimization_tuning_packet
+      - updated_agent_or_workflow_definition
+      - required_sub_agent_or_assistant_recommendation
+      - evaluation_scorecard
+      - approval_record
+    human_approval: "Required before activating new production agents, write-capable tools, model/provider changes, approval-policy changes, customer-facing output changes, or external actions."

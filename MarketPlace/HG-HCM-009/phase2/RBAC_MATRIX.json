@@ -1,0 +1,26 @@
+{
+  "agent_id": "HG-HCM-009",
+  "roles": [
+    {
+      "role": "Line Manager",
+      "allowed": ["read_direct_report_performance_documents", "draft_review_narrative", "approve_own_team_narrative"],
+      "denied": ["read_out_of_hierarchy_worker", "publish_without_review", "view_prohibited_sensitive_data"]
+    },
+    {
+      "role": "HR Business Partner",
+      "allowed": ["read_assigned_population_documents", "review_policy_risk", "return_for_manager_revision"],
+      "denied": ["publish_without_manager_approval", "view_unrelated_tenant_data"]
+    },
+    {
+      "role": "Talent Management Administrator",
+      "allowed": ["configure_demo_template", "review_package_evidence", "manage_sandbox_workflow"],
+      "denied": ["override_human_approval", "use_production_credentials_in_demo_mode"]
+    }
+  ],
+  "scope_rules": [
+    "Tenant ID must match the authenticated user context.",
+    "Worker reference must be inside manager hierarchy or assigned HR population.",
+    "Production data access requires a separate customer data approval record."
+  ]
+}
+

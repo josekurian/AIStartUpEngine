@@ -1,0 +1,33 @@
+{
+  "agent_id": "HG-CX-010",
+  "document": "Technical Design",
+  "version": "1.0-openai",
+  "openai_runtime": {
+    "primary_surface": "Agents SDK",
+    "generation_api": "Responses API",
+    "state_policy": "Use approved session continuity only for demo or pilot; set store=false for sensitive customer support data unless retention is approved.",
+    "structured_output": "../schemas/kb_article_author_output.schema.json",
+    "tracing": "Required for demo and pilot runs"
+  },
+  "agent_components": [
+    {"name": "IntakeAgent", "responsibility": "Validate request, mode, role, tenant, and SR cluster scope."},
+    {"name": "SRClusterAgent", "responsibility": "Summarize resolved SR patterns from authorized evidence."},
+    {"name": "DedupAgent", "responsibility": "Compare against existing KB titles and content signals."},
+    {"name": "KBDrafterAgent", "responsibility": "Draft structured article packet from evidence only."},
+    {"name": "ReviewGate", "responsibility": "Pause for KM approval and legal review when required."}
+  ],
+  "tools": {
+    "read_only": ["oracle.cx.service_request.cluster_resolved", "oracle.cx.knowledge_article.search_existing", "hybridgenai.policy.km_guidance.search"],
+    "draft_only": ["openai.cx.sr_cluster.summarize", "openai.cx.kb_article.compose", "openai.cx.kb_article.deduplicate"],
+    "approval_required": ["oracle.cx.knowledge_article.create_draft", "oracle.cx.knowledge_article.publish", "oracle.oda.knowledge_feed.sync", "confluence.kb.export"]
+  },
+  "guardrails": [
+    "authorization_check_before_retrieval",
+    "sensitive_customer_data_scan",
+    "no_fabricated_resolution_check",
+    "dedup_check_before_publish",
+    "km_team_approval",
+    "legal_review_regulated_content"
+  ]
+}
+

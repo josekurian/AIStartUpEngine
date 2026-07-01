@@ -1,0 +1,24 @@
+{
+  "agent_id": "HG-CX-010",
+  "baseline_type": "pilot_target",
+  "load_profile": {
+    "concurrent_km_analysts": 10,
+    "articles_per_analyst": 1,
+    "data_mode": "synthetic_or_approved_sandbox"
+  },
+  "targets": {
+    "p95_latency_ms": 30000,
+    "max_cost_per_article_usd": 0.20,
+    "schema_validation_pass_rate_pct": 100,
+    "dedup_report_presence_pct": 100,
+    "human_review_gate_pass_rate_pct": 100
+  },
+  "measurement_plan": [
+    "Capture trace ID for each run.",
+    "Measure intake-to-draft latency.",
+    "Measure KB search and dedup latency.",
+    "Record model and tool cost estimates.",
+    "Record KM edit rate and duplicate merge rate during pilot."
+  ]
+}
+

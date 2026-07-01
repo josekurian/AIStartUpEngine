@@ -1,0 +1,9 @@
+{
+  "agent_id": "HG-HCM-009",
+  "phase": 4,
+  "name": "Integration, Security, and Performance QA",
+  "status": "implemented_as_qa_plan",
+  "implemented_on": "2026-06-29",
+  "deliverables": ["PERF_BASELINE.json", "SECURITY_QA_PLAN.json", "TRACE_REVIEW_CHECKLIST.md"]
+}
+

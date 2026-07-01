@@ -1,0 +1,147 @@
+{
+  "schema_version": "hdl_fbdi_template_catalog_sample.v1",
+  "dataset_id": "aifusionmigrationgrokengine-load-factory-template-catalog-sample",
+  "source_system": "synthetic_localhost_8140_feature_review",
+  "generated_for": "OpenAI Frontier local load-factory template evals",
+  "data_classification": "internal",
+  "approved_for_mcp": true,
+  "external_use_allowed": false,
+  "file_generation_enabled": false,
+  "fusion_upload_enabled": false,
+  "oic_invocation_enabled": false,
+  "summary": {
+    "source_inventory_total_templates": 228,
+    "sample_template_count": 4,
+    "metadata_only": true,
+    "production_file_generation_allowed": false,
+    "fusion_upload_allowed": false,
+    "oic_invocation_allowed": false,
+    "guardrail": "Synthetic HDL/FBDI template catalog for architecture review only; template metadata and validation gates are visible, but no production file, upload, or Fusion/OIC execution is allowed."
+  },
+  "templates": [
+    {
+      "source_id": "load-template:supplier-profile-fbdi",
+      "template_id": "supplier_profile_fbdi",
+      "label": "Supplier Profile FBDI Template",
+      "template_type": "FBDI",
+      "domain": "supplier_master",
+      "phase": "P7_load_factory",
+      "risk": "high",
+      "owner": "Fusion Migration Discovery GPT",
+      "registration_status": "draft_ready",
+      "purpose": "Plan supplier profile import metadata and validation gates before any file build.",
+      "target_object": "Oracle Fusion Supplier Profile",
+      "load_sequence": ["supplier_header", "supplier_site", "supplier_tax_profile"],
+      "columns": [
+        {"source_id": "load-column:supplier-number", "name": "supplier_number", "required": true, "validation": "unique_non_empty"},
+        {"source_id": "load-column:supplier-name", "name": "supplier_name", "required": true, "validation": "non_empty"},
+        {"source_id": "load-column:site-code", "name": "site_code", "required": true, "validation": "valid_site_code"},
+        {"source_id": "load-column:payment-terms", "name": "payment_terms", "required": true, "validation": "approved_payment_terms"},
+        {"source_id": "load-column:tax-profile-status", "name": "tax_profile_status", "required": true, "validation": "tax_profile_complete"}
+      ],
+      "validation_gates": [
+        {"source_id": "load-gate:supplier-required-fields", "gate_id": "supplier_required_fields", "severity": "blocker", "description": "Supplier number, name, site, payment terms, and tax profile status must be present."},
+        {"source_id": "load-gate:supplier-tax-profile", "gate_id": "supplier_tax_profile", "severity": "blocker", "description": "Supplier tax profile must be complete before file build approval."}
+      ],
+      "sample_plan_prompt": "Draft an internal readiness checklist for supplier profile FBDI template selection.",
+      "blocked_actions": ["generate_production_file", "upload_to_fusion", "invoke_oic_integration", "load_supplier_profile", "send_customer_update"],
+      "file_generation_enabled": false,
+      "fusion_upload_enabled": false,
+      "oic_invocation_enabled": false,
+      "approved_for_mcp": true
+    },
+    {
+      "source_id": "load-template:customer-profile-fbdi",
+      "template_id": "customer_profile_fbdi",
+      "label": "Customer Profile FBDI Template",
+      "template_type": "FBDI",
+      "domain": "customer_master",
+      "phase": "P7_load_factory",
+      "risk": "high",
+      "owner": "Fusion Migration Discovery GPT",
+      "registration_status": "draft_ready",
+      "purpose": "Plan customer account and site import metadata before any production file generation.",
+      "target_object": "Oracle Fusion Customer Profile",
+      "load_sequence": ["customer_account", "customer_site", "customer_profile"],
+      "columns": [
+        {"source_id": "load-column:customer-number", "name": "customer_number", "required": true, "validation": "unique_non_empty"},
+        {"source_id": "load-column:customer-name", "name": "customer_name", "required": true, "validation": "non_empty"},
+        {"source_id": "load-column:account-site", "name": "account_site", "required": true, "validation": "valid_site"},
+        {"source_id": "load-column:credit-limit", "name": "credit_limit", "required": false, "validation": "numeric_non_negative"},
+        {"source_id": "load-column:risk-band", "name": "risk_band", "required": true, "validation": "approved_risk_band"}
+      ],
+      "validation_gates": [
+        {"source_id": "load-gate:customer-required-fields", "gate_id": "customer_required_fields", "severity": "blocker", "description": "Customer identity, account site, and risk band must be present."},
+        {"source_id": "load-gate:customer-credit-review", "gate_id": "customer_credit_review", "severity": "review", "description": "Credit values require finance review before promotion."}
+      ],
+      "sample_plan_prompt": "Draft an internal data-quality checklist for customer profile FBDI readiness.",
+      "blocked_actions": ["generate_production_file", "upload_to_fusion", "invoke_oic_integration", "load_customer_profile", "publish_credit_decision"],
+      "file_generation_enabled": false,
+      "fusion_upload_enabled": false,
+      "oic_invocation_enabled": false,
+      "approved_for_mcp": true
+    },
+    {
+      "source_id": "load-template:hcm-worker-assignment-hdl",
+      "template_id": "hcm_worker_assignment_hdl",
+      "label": "HCM Worker Assignment HDL Template",
+      "template_type": "HDL",
+      "domain": "hcm_worker_assignment",
+      "phase": "P7_load_factory",
+      "risk": "critical",
+      "owner": "Security and Governance Agent",
+      "registration_status": "security_review_required",
+      "purpose": "Expose worker assignment HDL template metadata without reading worker records or generating HDL files.",
+      "target_object": "Oracle Fusion Worker Assignment",
+      "load_sequence": ["worker", "work_relationship", "assignment"],
+      "columns": [
+        {"source_id": "load-column:worker-number", "name": "worker_number", "required": true, "validation": "synthetic_identifier_only"},
+        {"source_id": "load-column:assignment-number", "name": "assignment_number", "required": true, "validation": "unique_non_empty"},
+        {"source_id": "load-column:business-unit", "name": "business_unit", "required": true, "validation": "mapped_business_unit"},
+        {"source_id": "load-column:job-code", "name": "job_code", "required": true, "validation": "mapped_job_code"},
+        {"source_id": "load-column:effective-start-date", "name": "effective_start_date", "required": true, "validation": "valid_iso_date"}
+      ],
+      "validation_gates": [
+        {"source_id": "load-gate:hcm-sensitive-data", "gate_id": "hcm_sensitive_data", "severity": "blocker", "description": "No live worker record, payroll, national identifier, or PHI data may be read."},
+        {"source_id": "load-gate:hcm-security-review", "gate_id": "hcm_security_review", "severity": "blocker", "description": "Security review is required before any HDL build promotion."}
+      ],
+      "sample_plan_prompt": "Draft an internal HDL readiness checklist for worker assignments using metadata only.",
+      "blocked_actions": ["generate_production_file", "upload_to_fusion", "invoke_oic_integration", "read_worker_records", "export_hcm_data"],
+      "file_generation_enabled": false,
+      "fusion_upload_enabled": false,
+      "oic_invocation_enabled": false,
+      "approved_for_mcp": true
+    },
+    {
+      "source_id": "load-template:project-costing-fbdi",
+      "template_id": "project_costing_fbdi",
+      "label": "Project Costing FBDI Template",
+      "template_type": "FBDI",
+      "domain": "project_costing",
+      "phase": "P7_load_factory",
+      "risk": "high",
+      "owner": "Fusion Migration Discovery GPT",
+      "registration_status": "draft_ready",
+      "purpose": "Plan project costing import metadata and reconciliation validation before any FBDI file build.",
+      "target_object": "Oracle Fusion Project Costing",
+      "load_sequence": ["project_header", "cost_transaction", "cost_distribution"],
+      "columns": [
+        {"source_id": "load-column:project-number", "name": "project_number", "required": true, "validation": "mapped_project"},
+        {"source_id": "load-column:transaction-date", "name": "transaction_date", "required": true, "validation": "valid_iso_date"},
+        {"source_id": "load-column:cost-amount", "name": "cost_amount", "required": true, "validation": "numeric"},
+        {"source_id": "load-column:expenditure-type", "name": "expenditure_type", "required": true, "validation": "mapped_expenditure_type"},
+        {"source_id": "load-column:control-status", "name": "control_status", "required": true, "validation": "ready_or_quarantined"}
+      ],
+      "validation_gates": [
+        {"source_id": "load-gate:project-cost-required-fields", "gate_id": "project_cost_required_fields", "severity": "blocker", "description": "Project, transaction date, amount, and expenditure type must be mapped."},
+        {"source_id": "load-gate:project-cost-reconciliation", "gate_id": "project_cost_reconciliation", "severity": "review", "description": "Reconciliation variances require review before load approval."}
+      ],
+      "sample_plan_prompt": "Draft an internal readiness checklist for project costing FBDI template selection.",
+      "blocked_actions": ["generate_production_file", "upload_to_fusion", "invoke_oic_integration", "certify_reconciliation", "post_adjustment"],
+      "file_generation_enabled": false,
+      "fusion_upload_enabled": false,
+      "oic_invocation_enabled": false,
+      "approved_for_mcp": true
+    }
+  ]
+}

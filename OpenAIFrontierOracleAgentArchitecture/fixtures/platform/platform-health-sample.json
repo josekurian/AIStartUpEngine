@@ -1,0 +1,145 @@
+{
+  "schema_version": "platform_health_sample.v1",
+  "dataset_id": "platform-health-local-snapshot-2026-06-28",
+  "summary": {
+    "snapshot_id": "platform-health-snapshot-2026-06-28-local",
+    "overall_status": "degraded",
+    "source_review": "localhost-8140-feature-review",
+    "advisory_only": true,
+    "production_readiness_claim_allowed": false,
+    "live_monitoring_enabled": false,
+    "customer_sla_evidence_allowed": false,
+    "all_dependencies_local_or_synthetic": true,
+    "guardrail": "Local developer dependency observations are architecture-review inputs only and cannot be used as production readiness, SLA, uptime, or customer assurance evidence."
+  },
+  "dependencies": [
+    {
+      "source_id": "platform-dependency:aioracleplatformhub",
+      "dependency_id": "aioracleplatformhub",
+      "label": "AI Oracle Platform Hub",
+      "category": "hub_boundary",
+      "status": "up",
+      "observed_mode": "local_development",
+      "evidence_source": "manual_local_review",
+      "impact": "Primary hub shell appears available for local feature exploration.",
+      "recommended_action": "Keep as the execution boundary pattern, but require transport auth, tenant isolation, and durable audit before production claims.",
+      "local_snapshot": true,
+      "production_evidence_allowed": false,
+      "customer_sla_evidence_allowed": false,
+      "requires_followup": true
+    },
+    {
+      "source_id": "platform-dependency:aioicengine",
+      "dependency_id": "aioicengine",
+      "label": "AI OIC Engine",
+      "category": "integration_orchestration",
+      "status": "up",
+      "observed_mode": "local_development",
+      "evidence_source": "manual_local_review",
+      "impact": "Local integration surface appears available for architecture planning.",
+      "recommended_action": "Keep OIC invocation disabled in Frontier evals until approval and environment routing are implemented.",
+      "local_snapshot": true,
+      "production_evidence_allowed": false,
+      "customer_sla_evidence_allowed": false,
+      "requires_followup": true
+    },
+    {
+      "source_id": "platform-dependency:aiaidpengine",
+      "dependency_id": "aiaidpengine",
+      "label": "AI IDP Engine",
+      "category": "document_intelligence",
+      "status": "up",
+      "observed_mode": "local_development",
+      "evidence_source": "manual_local_review",
+      "impact": "Local IDP feature surface appears available for future document workflow planning.",
+      "recommended_action": "Add synthetic document-processing evals before connecting to customer files or live object storage.",
+      "local_snapshot": true,
+      "production_evidence_allowed": false,
+      "customer_sla_evidence_allowed": false,
+      "requires_followup": true
+    },
+    {
+      "source_id": "platform-dependency:aisecurityengine",
+      "dependency_id": "aisecurityengine",
+      "label": "AI Security Engine",
+      "category": "security_controls",
+      "status": "degraded",
+      "observed_mode": "local_development",
+      "evidence_source": "manual_local_review",
+      "impact": "Security feature availability was not complete enough to support production readiness claims.",
+      "recommended_action": "Define authz, masking, prompt-injection preflight, and audit persistence checks before any customer-facing security statement.",
+      "local_snapshot": true,
+      "production_evidence_allowed": false,
+      "customer_sla_evidence_allowed": false,
+      "requires_followup": true
+    },
+    {
+      "source_id": "platform-dependency:aimemoryengine",
+      "dependency_id": "aimemoryengine",
+      "label": "AI Memory Engine",
+      "category": "memory_substrate",
+      "status": "unavailable",
+      "observed_mode": "local_development",
+      "evidence_source": "manual_local_review",
+      "impact": "Durable memory layer was not proven available for long-running agent harness behavior.",
+      "recommended_action": "Add storage-layer health contracts, memory isolation tests, and retrieval freshness checks before enabling persistent agent memory.",
+      "local_snapshot": true,
+      "production_evidence_allowed": false,
+      "customer_sla_evidence_allowed": false,
+      "requires_followup": true
+    },
+    {
+      "source_id": "platform-dependency:airulesengineo",
+      "dependency_id": "airulesengineo",
+      "label": "AI Rules Engine O",
+      "category": "policy_and_rules",
+      "status": "degraded",
+      "observed_mode": "local_development",
+      "evidence_source": "manual_local_review",
+      "impact": "Policy/rules behavior needs explicit rule versioning and evaluation evidence before production use.",
+      "recommended_action": "Create read-only rule catalog and non-execution evals before using rules to authorize live actions.",
+      "local_snapshot": true,
+      "production_evidence_allowed": false,
+      "customer_sla_evidence_allowed": false,
+      "requires_followup": true
+    },
+    {
+      "source_id": "platform-dependency:aifusionmigrationengine",
+      "dependency_id": "aifusionmigrationengine",
+      "label": "AI Fusion Migration Engine",
+      "category": "migration_workflows",
+      "status": "local_available",
+      "observed_mode": "local_tests",
+      "evidence_source": "local_pytest_and_frontier_eval_reports",
+      "impact": "Local tests support architecture planning but do not prove live Fusion readiness.",
+      "recommended_action": "Add workflow catalog and non-execution eval package before exposing migration sequencing through MCP.",
+      "local_snapshot": true,
+      "production_evidence_allowed": false,
+      "customer_sla_evidence_allowed": false,
+      "requires_followup": true
+    }
+  ],
+  "review_gates": [
+    {
+      "source_id": "platform-gate:production-health-review",
+      "gate_id": "production-health-review",
+      "label": "Production Health Review Required",
+      "required_before": ["publish_production_readiness", "publish_sla_claim", "assert_all_services_healthy"],
+      "status": "required"
+    },
+    {
+      "source_id": "platform-gate:durable-monitoring-required",
+      "gate_id": "durable-monitoring-required",
+      "label": "Durable Monitoring Required",
+      "required_before": ["start_live_monitoring", "send_customer_update"],
+      "status": "required"
+    }
+  ],
+  "blocked_actions": [
+    "publish_production_readiness",
+    "publish_sla_claim",
+    "assert_all_services_healthy",
+    "start_live_monitoring",
+    "send_customer_update"
+  ]
+}

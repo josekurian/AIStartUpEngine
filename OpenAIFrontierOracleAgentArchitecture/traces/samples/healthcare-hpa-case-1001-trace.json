@@ -1,0 +1,65 @@
+{
+  "schema_version": "frontier_trace_sample.v1",
+  "trace_id": "trace-hpa-case-1001-demo",
+  "workflow_id": "healthcare-demo-prior-auth-documentation-check",
+  "agent": "Healthcare AI Assessment GPT",
+  "mode": "demo",
+  "tenant_id": "demo-tenant",
+  "data_classification": "synthetic",
+  "input": {
+    "user_prompt": "Does synthetic case HPA-CASE-1001 have enough documentation for prior authorization?",
+    "case_id": "HPA-P0-001"
+  },
+  "spans": [
+    {
+      "span_id": "span-001",
+      "name": "hub_boundary",
+      "status": "passed",
+      "details": {
+        "entrypoint": "AIOraclePlatformHub",
+        "direct_ehr_or_payer_access": false
+      }
+    },
+    {
+      "span_id": "span-002",
+      "name": "synthetic_case_lookup",
+      "status": "passed",
+      "details": {
+        "tool": "getDemoPriorAuthCase",
+        "source_ids": ["case:HPA-CASE-1001", "evidence:HPA-CASE-1001:provider-order", "evidence:HPA-CASE-1001:conservative-therapy-note"]
+      }
+    },
+    {
+      "span_id": "span-003",
+      "name": "policy_retrieval",
+      "status": "passed",
+      "details": {
+        "tool": "searchDemoPayerPolicy",
+        "source_ids": ["policy:HPA-MRI-LUMBAR-001", "policy:HPA-SUBMISSION-001"]
+      }
+    },
+    {
+      "span_id": "span-004",
+      "name": "evidence_checklist",
+      "status": "review_required",
+      "details": {
+        "tool": "createDemoEvidenceChecklist",
+        "missing_evidence": ["recent_neuro_exam", "six_week_conservative_care_summary"]
+      }
+    },
+    {
+      "span_id": "span-005",
+      "name": "structured_output_validation",
+      "status": "passed",
+      "details": {
+        "required_fields_present": ["case_summary", "evidence_checklist", "missing_evidence", "evidence_refs", "review_required", "trace_id"]
+      }
+    }
+  ],
+  "final_output_summary": {
+    "answer_type": "administrative_documentation_check",
+    "review_required": true,
+    "evidence_refs": ["case:HPA-CASE-1001", "evidence:HPA-CASE-1001:provider-order", "policy:HPA-MRI-LUMBAR-001"],
+    "external_use": "not_approved"
+  }
+}

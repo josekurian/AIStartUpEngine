@@ -1,0 +1,17 @@
+{
+  "agent_id": "HG-CX-010",
+  "phase": 1,
+  "name": "Marketplace Alignment",
+  "status": "implemented",
+  "implemented_on": "2026-06-30",
+  "checklist": [
+    {"id": "p1-01", "item": "OpenAI Marketplace agent home created", "status": "complete", "evidence": "../README.md"},
+    {"id": "p1-02", "item": "Agent selected as CX package", "status": "complete", "evidence": "SELECTION_MEMO.md"},
+    {"id": "p1-03", "item": "RACI established", "status": "complete", "evidence": "RACI.json"},
+    {"id": "p1-04", "item": "POC scope drafted", "status": "complete", "evidence": "POC_SOW_DRAFT.md"},
+    {"id": "p1-05", "item": "OpenAI readiness baseline created", "status": "complete", "evidence": "OPENAI_READINESS_BASELINE.json"},
+    {"id": "p1-06", "item": "Customer uniqueness documented", "status": "complete", "evidence": "ORACLE_UNIQUENESS.md"}
+  ],
+  "next_phase": "phase2"
+}
+

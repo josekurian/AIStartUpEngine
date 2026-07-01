@@ -1,0 +1,12 @@
+{
+  "agent_id": "HG-CX-010",
+  "roles": [
+    {"role": "Marketplace Lead", "owner": "partnership", "responsible": ["positioning", "marketplace evidence", "partner demo readiness"], "accountable": true},
+    {"role": "OpenAI Architect", "owner": "platform_architecture", "responsible": ["Responses API contract", "Agents SDK orchestration", "traces", "evals"], "accountable": true},
+    {"role": "CX Delivery Lead", "owner": "delivery", "responsible": ["Fusion CX object mapping", "KM workflow", "pilot readiness"], "accountable": false},
+    {"role": "Security and Governance", "owner": "governance", "responsible": ["RBAC", "customer data controls", "approval gates", "audit evidence"], "accountable": true},
+    {"role": "KM Reviewer", "owner": "customer_km_team", "responsible": ["article review", "dedup decision", "publish approval"], "accountable": true},
+    {"role": "Legal Reviewer", "owner": "customer_legal", "responsible": ["regulated content review", "policy-sensitive language approval"], "accountable": true}
+  ]
+}
+

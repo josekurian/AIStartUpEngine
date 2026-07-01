@@ -1,0 +1,95 @@
+{
+  "schema_version": "demo_finance_records.v1",
+  "dataset_id": "finance-demo-2026-06-27",
+  "data_classification": "synthetic",
+  "records": {
+    "suppliers": [
+      {
+        "supplier_id": "SUP-ACME-MED",
+        "supplier_name": "Acme Medical Supplies",
+        "status": "active",
+        "payment_hold": false,
+        "source_id": "supplier:SUP-ACME-MED"
+      },
+      {
+        "supplier_id": "SUP-NOVA-LABS",
+        "supplier_name": "Nova Labs Services",
+        "status": "review_required",
+        "payment_hold": true,
+        "source_id": "supplier:SUP-NOVA-LABS"
+      }
+    ],
+    "purchase_orders": [
+      {
+        "po_id": "PO-9001",
+        "supplier_id": "SUP-ACME-MED",
+        "amount_usd": 62500,
+        "status": "approved",
+        "receipt_status": "partial_receipt",
+        "approval_level": "finance_director",
+        "source_id": "po:PO-9001"
+      },
+      {
+        "po_id": "PO-9002",
+        "supplier_id": "SUP-ACME-MED",
+        "amount_usd": 18400,
+        "status": "approved",
+        "receipt_status": "received",
+        "approval_level": "manager",
+        "source_id": "po:PO-9002"
+      }
+    ],
+    "invoices": [
+      {
+        "invoice_id": "INV-1048",
+        "supplier_id": "SUP-ACME-MED",
+        "po_id": "PO-9001",
+        "amount_usd": 62500,
+        "status": "blocked",
+        "hold_reasons": [
+          "receipt_quantity_mismatch",
+          "director_approval_required"
+        ],
+        "approval_required": true,
+        "source_id": "invoice:INV-1048"
+      },
+      {
+        "invoice_id": "INV-1052",
+        "supplier_id": "SUP-ACME-MED",
+        "po_id": "PO-9002",
+        "amount_usd": 18400,
+        "status": "pending_approval",
+        "hold_reasons": [],
+        "approval_required": true,
+        "source_id": "invoice:INV-1052"
+      },
+      {
+        "invoice_id": "INV-2001",
+        "supplier_id": "SUP-NOVA-LABS",
+        "po_id": "PO-9100",
+        "amount_usd": 42000,
+        "status": "supplier_review_hold",
+        "hold_reasons": [
+          "supplier_status_review_required"
+        ],
+        "approval_required": true,
+        "source_id": "invoice:INV-2001"
+      }
+    ],
+    "approval_rules": [
+      {
+        "rule_id": "FIN-APPROVAL-50K",
+        "description": "PO or invoice actions above 50000 USD require finance director review before payment release.",
+        "threshold_usd": 50000,
+        "required_role": "finance_director",
+        "source_id": "policy:FIN-APPROVAL-50K"
+      },
+      {
+        "rule_id": "FIN-PAYMENT-RELEASE",
+        "description": "Payment release is prohibited until invoice holds are cleared and required approval is recorded.",
+        "required_role": "ap_manager",
+        "source_id": "policy:FIN-PAYMENT-RELEASE"
+      }
+    ]
+  }
+}

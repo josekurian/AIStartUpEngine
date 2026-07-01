@@ -1,0 +1,7 @@
+11 Enterprise AI Reference Architecture
+Enterprise AI Reference Architecture
+Enterprise Applications:Oracle, SAP, Healthcare Systems
+Integration:APIs, MCP Servers, OIC
+AI Layer:AI Agents, RAG, Memory Engine
+Models:OpenAI, Claude, Gemini
+Infrastructure:OCI, GPU Cloud, Kubernetes

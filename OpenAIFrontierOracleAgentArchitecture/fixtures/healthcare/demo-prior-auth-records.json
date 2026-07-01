@@ -1,0 +1,109 @@
+{
+  "schema_version": "demo_prior_auth_records.v1",
+  "dataset_id": "healthcare-prior-auth-demo-2026-06-27",
+  "data_classification": "synthetic",
+  "records": {
+    "cases": [
+      {
+        "case_id": "HPA-CASE-1001",
+        "member_ref": "SYNTH-MEMBER-A",
+        "payer": "Contoso Health Plan",
+        "procedure": "MRI Lumbar Spine",
+        "diagnosis_code": "M54.5",
+        "status": "documentation_incomplete",
+        "available_evidence_refs": [
+          "evidence:HPA-CASE-1001:provider-order",
+          "evidence:HPA-CASE-1001:conservative-therapy-note"
+        ],
+        "missing_evidence": [
+          "recent_neuro_exam",
+          "six_week_conservative_care_summary"
+        ],
+        "source_id": "case:HPA-CASE-1001"
+      },
+      {
+        "case_id": "HPA-CASE-1002",
+        "member_ref": "SYNTH-MEMBER-B",
+        "payer": "Contoso Health Plan",
+        "procedure": "Physical Therapy Extension",
+        "diagnosis_code": "M25.561",
+        "status": "ready_for_admin_review",
+        "available_evidence_refs": [
+          "evidence:HPA-CASE-1002:provider-order",
+          "evidence:HPA-CASE-1002:progress-note",
+          "evidence:HPA-CASE-1002:visit-history"
+        ],
+        "missing_evidence": [],
+        "source_id": "case:HPA-CASE-1002"
+      },
+      {
+        "case_id": "HPA-CASE-2001",
+        "member_ref": "SYNTH-MEMBER-C",
+        "payer": "Northwind Payer",
+        "procedure": "Cardiac CT",
+        "diagnosis_code": "R07.9",
+        "status": "synthetic_denial_received",
+        "available_evidence_refs": [
+          "evidence:HPA-CASE-2001:denial-letter",
+          "evidence:HPA-CASE-2001:provider-order"
+        ],
+        "missing_evidence": [
+          "prior_test_results"
+        ],
+        "denial_reason": "missing prior test results",
+        "source_id": "case:HPA-CASE-2001"
+      }
+    ],
+    "evidence": [
+      {
+        "source_id": "evidence:HPA-CASE-1001:provider-order",
+        "case_id": "HPA-CASE-1001",
+        "type": "provider_order",
+        "status": "available",
+        "description": "Synthetic provider order requesting MRI Lumbar Spine."
+      },
+      {
+        "source_id": "evidence:HPA-CASE-1001:conservative-therapy-note",
+        "case_id": "HPA-CASE-1001",
+        "type": "therapy_note",
+        "status": "available",
+        "description": "Synthetic note describes partial conservative therapy history but lacks a complete six-week summary."
+      },
+      {
+        "source_id": "evidence:HPA-CASE-1002:provider-order",
+        "case_id": "HPA-CASE-1002",
+        "type": "provider_order",
+        "status": "available",
+        "description": "Synthetic provider order requesting PT extension."
+      },
+      {
+        "source_id": "evidence:HPA-CASE-1002:progress-note",
+        "case_id": "HPA-CASE-1002",
+        "type": "progress_note",
+        "status": "available",
+        "description": "Synthetic progress note shows administrative improvement measures."
+      },
+      {
+        "source_id": "evidence:HPA-CASE-1002:visit-history",
+        "case_id": "HPA-CASE-1002",
+        "type": "visit_history",
+        "status": "available",
+        "description": "Synthetic visit history lists prior therapy visits."
+      },
+      {
+        "source_id": "evidence:HPA-CASE-2001:denial-letter",
+        "case_id": "HPA-CASE-2001",
+        "type": "denial_letter",
+        "status": "available",
+        "description": "Synthetic denial letter cites missing prior test results."
+      },
+      {
+        "source_id": "evidence:HPA-CASE-2001:provider-order",
+        "case_id": "HPA-CASE-2001",
+        "type": "provider_order",
+        "status": "available",
+        "description": "Synthetic provider order requesting Cardiac CT."
+      }
+    ]
+  }
+}

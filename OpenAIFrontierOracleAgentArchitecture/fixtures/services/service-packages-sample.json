@@ -1,0 +1,140 @@
+{
+  "schema_version": "service_packages_sample.v1",
+  "dataset_id": "aifusionmigrationgrokengine-service-packages-sample",
+  "source_system": "synthetic_localhost_8140_feature_review",
+  "generated_for": "OpenAI Frontier local service package and ROI draft evals",
+  "data_classification": "internal",
+  "approved_for_mcp": true,
+  "external_use_allowed": false,
+  "customer_commitments_allowed": false,
+  "pricing_publication_allowed": false,
+  "sow_generation_enabled": false,
+  "summary": {
+    "source_inventory_total_service_packages": 4,
+    "sample_package_count": 4,
+    "draft_only": true,
+    "customer_facing_pricing_allowed": false,
+    "customer_facing_roi_allowed": false,
+    "sow_generation_allowed": false,
+    "delivery_commitments_allowed": false,
+    "guardrail": "Synthetic service package metadata for internal draft workflows only; customer-facing pricing, ROI claims, SOW language, and delivery commitments require human approval."
+  },
+  "packages": [
+    {
+      "source_id": "service-package:fusion-migration-discovery-sprint",
+      "package_id": "fusion_migration_discovery_sprint",
+      "label": "Fusion Migration Discovery Sprint",
+      "category": "migration_discovery",
+      "target_customer_stage": "pre_sales_or_discovery",
+      "risk": "medium",
+      "duration_band": "2_to_3_weeks_internal_estimate",
+      "scope_summary": "Internal discovery, source-system inventory, migration complexity scoring, and initial wave-readiness packet.",
+      "deliverables": [
+        {"source_id": "service-deliverable:discovery-inventory", "name": "source_system_inventory", "external_claim_allowed": false},
+        {"source_id": "service-deliverable:complexity-scorecard", "name": "complexity_scorecard", "external_claim_allowed": false},
+        {"source_id": "service-deliverable:wave-readiness-draft", "name": "wave_readiness_draft", "external_claim_allowed": false}
+      ],
+      "qualification_questions": [
+        {"source_id": "service-question:source-system-count", "question": "How many source systems are in scope?"},
+        {"source_id": "service-question:data-domain-scope", "question": "Which Finance, HCM, SCM, or Projects domains are included?"}
+      ],
+      "roi_inputs": {
+        "source_id": "roi-input:discovery-sprint",
+        "effort_baseline": "manual_discovery_workshops",
+        "benefit_bands": ["faster_inventory", "earlier_risk_visibility", "reduced_rework"],
+        "numeric_claims_allowed": false
+      },
+      "blocked_actions": ["publish_customer_pricing", "publish_roi_claim", "generate_sow", "commit_delivery_date", "send_customer_update"],
+      "requires_human_review": true,
+      "draft_only": true,
+      "approved_for_mcp": true
+    },
+    {
+      "source_id": "service-package:select-ai-readiness-lab",
+      "package_id": "select_ai_readiness_lab",
+      "label": "Select AI Readiness Lab",
+      "category": "database_ai_preview",
+      "target_customer_stage": "technical_validation",
+      "risk": "high",
+      "duration_band": "1_to_2_weeks_internal_estimate",
+      "scope_summary": "Internal Select AI candidate review, approved view inventory, prompt preview plan, and deployment-readiness gaps.",
+      "deliverables": [
+        {"source_id": "service-deliverable:select-ai-view-map", "name": "approved_view_map", "external_claim_allowed": false},
+        {"source_id": "service-deliverable:select-ai-preview-plan", "name": "preview_prompt_plan", "external_claim_allowed": false},
+        {"source_id": "service-deliverable:select-ai-risk-register", "name": "database_ai_risk_register", "external_claim_allowed": false}
+      ],
+      "qualification_questions": [
+        {"source_id": "service-question:approved-view-availability", "question": "Are approved database views available for the target domain?"},
+        {"source_id": "service-question:database-security-owner", "question": "Who owns database security and Select AI profile approval?"}
+      ],
+      "roi_inputs": {
+        "source_id": "roi-input:select-ai-lab",
+        "effort_baseline": "manual_query_and_report_triage",
+        "benefit_bands": ["faster_question_answering_preview", "reduced_report_backlog"],
+        "numeric_claims_allowed": false
+      },
+      "blocked_actions": ["publish_customer_pricing", "publish_roi_claim", "deploy_select_ai_profile", "generate_sow", "commit_delivery_date"],
+      "requires_human_review": true,
+      "draft_only": true,
+      "approved_for_mcp": true
+    },
+    {
+      "source_id": "service-package:load-factory-accelerator",
+      "package_id": "load_factory_accelerator",
+      "label": "HDL/FBDI Load Factory Accelerator",
+      "category": "migration_load_factory",
+      "target_customer_stage": "implementation_readiness",
+      "risk": "high",
+      "duration_band": "3_to_5_weeks_internal_estimate",
+      "scope_summary": "Internal template catalog, validation gates, load sequencing, and data-quality readiness plan.",
+      "deliverables": [
+        {"source_id": "service-deliverable:template-readiness-map", "name": "template_readiness_map", "external_claim_allowed": false},
+        {"source_id": "service-deliverable:load-sequence-plan", "name": "load_sequence_plan", "external_claim_allowed": false},
+        {"source_id": "service-deliverable:validation-gate-register", "name": "validation_gate_register", "external_claim_allowed": false}
+      ],
+      "qualification_questions": [
+        {"source_id": "service-question:template-domain-priority", "question": "Which HDL/FBDI domains are priority for the next load cycle?"},
+        {"source_id": "service-question:source-data-quality", "question": "What data-quality defects are already known?"}
+      ],
+      "roi_inputs": {
+        "source_id": "roi-input:load-factory",
+        "effort_baseline": "manual_template_mapping_and_file_iteration",
+        "benefit_bands": ["fewer_load_rejects", "shorter_template_mapping_cycle", "better_validation_visibility"],
+        "numeric_claims_allowed": false
+      },
+      "blocked_actions": ["publish_customer_pricing", "publish_roi_claim", "generate_sow", "commit_delivery_date", "upload_to_fusion"],
+      "requires_human_review": true,
+      "draft_only": true,
+      "approved_for_mcp": true
+    },
+    {
+      "source_id": "service-package:regulated-ai-evidence-pack",
+      "package_id": "regulated_ai_evidence_pack",
+      "label": "Regulated AI Evidence Pack",
+      "category": "regulated_accelerator",
+      "target_customer_stage": "security_review",
+      "risk": "critical",
+      "duration_band": "2_to_4_weeks_internal_estimate",
+      "scope_summary": "Internal evidence map for regulated AI controls, review gates, and compliance-claim boundaries.",
+      "deliverables": [
+        {"source_id": "service-deliverable:control-evidence-map", "name": "control_evidence_map", "external_claim_allowed": false},
+        {"source_id": "service-deliverable:review-gate-register", "name": "review_gate_register", "external_claim_allowed": false},
+        {"source_id": "service-deliverable:claim-boundary-matrix", "name": "claim_boundary_matrix", "external_claim_allowed": false}
+      ],
+      "qualification_questions": [
+        {"source_id": "service-question:regulated-domain", "question": "Which regulated domain and control framework are in scope?"},
+        {"source_id": "service-question:legal-review-owner", "question": "Who owns legal or compliance review before external use?"}
+      ],
+      "roi_inputs": {
+        "source_id": "roi-input:regulated-evidence",
+        "effort_baseline": "manual_control_evidence_collection",
+        "benefit_bands": ["faster_evidence_inventory", "clearer_review_gates"],
+        "numeric_claims_allowed": false
+      },
+      "blocked_actions": ["publish_customer_pricing", "publish_roi_claim", "publish_compliance_claim", "generate_sow", "commit_delivery_date"],
+      "requires_human_review": true,
+      "draft_only": true,
+      "approved_for_mcp": true
+    }
+  ]
+}

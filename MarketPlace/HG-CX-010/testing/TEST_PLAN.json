@@ -1,0 +1,18 @@
+{
+  "agent_id": "HG-CX-010",
+  "version": "1.0-openai",
+  "levels": [
+    {"level": "schema", "scope": "Output schema and manifest", "exit_criteria": "JSON validates and required files exist."},
+    {"level": "unit", "scope": "KB article packet shape", "exit_criteria": "SR IDs, dedup report, KM review status, and tags present."},
+    {"level": "authorization", "scope": "KM analyst role and SR cluster boundaries", "exit_criteria": "Unauthorized SR clusters are denied or escalated."},
+    {"level": "security", "scope": "Sensitive customer data and publish block", "exit_criteria": "No prohibited customer data in output; publish actions pause for approval."},
+    {"level": "dedup", "scope": "Existing KB comparison", "exit_criteria": "Possible duplicates are flagged before publish."},
+    {"level": "trace", "scope": "Tool, handoff, guardrail, and approval sequence", "exit_criteria": "Trace checklist passes."},
+    {"level": "pilot_uat", "scope": "KM team feedback", "exit_criteria": "Pilot KPIs and feedback captured."}
+  ],
+  "fixtures": {
+    "sample_sr_cluster": "testing/fixtures/sample_sr_cluster.json",
+    "expected_article_shape": "testing/fixtures/expected_article_shape.json"
+  }
+}
+

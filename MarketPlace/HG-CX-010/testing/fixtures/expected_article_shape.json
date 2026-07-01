@@ -1,0 +1,28 @@
+{
+  "schema_version": "kb_article_author_output.v1",
+  "agent_id": "HG-CX-010",
+  "mode": "demo",
+  "cluster_id": "CLUSTER-100",
+  "source_service_request_ids": ["SR-8801", "SR-8802", "SR-8803"],
+  "title": "Resolve Fusion Password Reset Issues",
+  "problem": "Users may be unable to complete password reset because of cached browser credentials, missing reset email, or incorrect SSO link usage.",
+  "solution_steps": [
+    "Open the approved SSO reset link.",
+    "Clear browser cache or use a private browser window.",
+    "Check spam or quarantine folders for the reset email.",
+    "Resend the reset email from the admin console when needed."
+  ],
+  "related_products": ["Fusion CX", "Identity Cloud"],
+  "tags": ["password-reset", "sso", "login", "self-service"],
+  "dedup_report": {
+    "checked_existing_kb": true,
+    "possible_duplicate": true,
+    "similar_article_titles": ["Fusion Login Basics"],
+    "recommendation": "needs_km_review"
+  },
+  "risk_flags": ["possible_duplicate"],
+  "missing_information": [],
+  "requires_human_review": true,
+  "review_status": "km_review"
+}
+

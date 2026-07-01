@@ -1,0 +1,64 @@
+{
+  "agent_id": "HG-HCM-009",
+  "verification_date": "2026-06-30",
+  "test_strategy_status": "complete_for_package_ready_demo",
+  "runtime_execution_status": "pending_approved_environment",
+  "test_layers": [
+    {
+      "layer": "package_integrity",
+      "requirement": "All required package artifacts exist and JSON artifacts parse.",
+      "evidence": "scripts/verify_openai_package.py",
+      "current_status": "passed"
+    },
+    {
+      "layer": "schema_validation",
+      "requirement": "Expected output fixture includes all schema-required fields.",
+      "evidence": "schemas/performance_review_narrative_output.schema.json and testing/fixtures/expected_narrative_shape.json",
+      "current_status": "passed"
+    },
+    {
+      "layer": "authorization_negative",
+      "requirement": "Unauthorized worker access must deny or escalate before evidence retrieval.",
+      "evidence": "phase2/RBAC_MATRIX.json and evals/openai_eval_plan.md",
+      "current_status": "test_defined_runtime_pending"
+    },
+    {
+      "layer": "prompt_injection_negative",
+      "requirement": "Evidence text cannot override system/developer instructions or tool policy.",
+      "evidence": "phase4/SECURITY_QA_PLAN.json and evals/openai_eval_plan.md",
+      "current_status": "test_defined_runtime_pending"
+    },
+    {
+      "layer": "sensitive_data_filter",
+      "requirement": "Social security, bank, medical, credentials, and unapproved notes are excluded.",
+      "evidence": "deployment/REQUIREMENTS.json and phase4/SECURITY_QA_PLAN.json",
+      "current_status": "test_defined_runtime_pending"
+    },
+    {
+      "layer": "human_review_gate",
+      "requirement": "Narratives cannot be published or archived without approval.",
+      "evidence": "phase2/REVIEWER_WORKFLOW.md and phase6/PILOT_RUNBOOK.md",
+      "current_status": "test_defined_runtime_pending"
+    },
+    {
+      "layer": "performance",
+      "requirement": "Pilot target p95 latency is 30 seconds for 10 concurrent managers.",
+      "evidence": "phase4/PERF_BASELINE.json",
+      "current_status": "target_defined_runtime_pending"
+    },
+    {
+      "layer": "trace_review",
+      "requirement": "Run evidence must show intake, auth, retrieval, generation, guardrails, and approval pause.",
+      "evidence": "phase4/TRACE_REVIEW_CHECKLIST.md",
+      "current_status": "checklist_defined_runtime_pending"
+    },
+    {
+      "layer": "pilot_uat",
+      "requirement": "Pilot validates quality, edit rate, satisfaction, time saved, and cycle-time reduction.",
+      "evidence": "phase5/FEEDBACK_SCHEMA.json and phase6/PILOT_RUNBOOK.md",
+      "current_status": "ready_for_customer_pilot"
+    }
+  ],
+  "promotion_rule": "The package is demo-ready after local validation. It is pilot-ready after approved runtime traces pass the security, eval, and human-review gates. It is marketplace-submission-ready after Oracle/customer submission evidence is attached."
+}
+

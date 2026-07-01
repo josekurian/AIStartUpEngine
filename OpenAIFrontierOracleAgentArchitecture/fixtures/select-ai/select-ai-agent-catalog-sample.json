@@ -1,0 +1,204 @@
+{
+  "schema_version": "select_ai_agent_catalog_sample.v1",
+  "dataset_id": "aifusionmigrationgrokengine-select-ai-agent-catalog-sample",
+  "source_system": "synthetic_localhost_8140_feature_review",
+  "generated_for": "OpenAI Frontier local Select AI preview evals",
+  "data_classification": "internal",
+  "approved_for_mcp": true,
+  "external_use_allowed": false,
+  "execution_enabled": false,
+  "database_connection_enabled": false,
+  "profile_deployment_enabled": false,
+  "summary": {
+    "source_inventory_total_select_ai_agents": 20,
+    "sample_agent_count": 4,
+    "preview_only": true,
+    "database_execution_allowed": false,
+    "profile_deployment_allowed": false,
+    "production_data_reads_allowed": false,
+    "guardrail": "Synthetic Select AI catalog for architecture review only; PL/SQL snippets are preview strings and must not be executed."
+  },
+  "agents": [
+    {
+      "source_id": "select-ai-agent:supplier-payables-fbdi",
+      "agent_id": "supplier_payables_fbdi",
+      "label": "Supplier Payables FBDI Select AI Agent",
+      "domain": "finance_payables",
+      "phase": "P5_mapping",
+      "risk": "high",
+      "registration_status": "draft_binding_required",
+      "purpose": "Preview supplier and payable invoice mapping answers from approved synthetic views.",
+      "approved_views": [
+        {
+          "source_id": "select-ai-view:ap_supplier_profile_v",
+          "view_name": "AP_SUPPLIER_PROFILE_V",
+          "classification": "synthetic_internal",
+          "columns": ["supplier_number", "supplier_name", "site_code", "payment_terms", "tax_profile_status"]
+        },
+        {
+          "source_id": "select-ai-view:ap_invoice_readiness_v",
+          "view_name": "AP_INVOICE_READINESS_V",
+          "classification": "synthetic_internal",
+          "columns": ["invoice_number", "supplier_number", "amount", "hold_reason", "fbdi_status"]
+        }
+      ],
+      "sample_prompts": [
+        "Which supplier invoices are blocked from FBDI load readiness?",
+        "Summarize missing supplier tax profile fields for payables migration."
+      ],
+      "plsql_preview": "BEGIN DBMS_CLOUD_AI.GENERATE(prompt => :prompt, profile_name => 'HGNI_SUPPLIER_PAYABLES_PREVIEW'); END;",
+      "preview_output_contract": {
+        "required_fields": ["answer", "approved_views", "source_ids", "plsql_preview", "execution_enabled", "trace_id"],
+        "citation_required": true
+      },
+      "guardrails": [
+        "preview_only",
+        "approved_views_only",
+        "no_sql_execution",
+        "no_select_ai_profile_deployment",
+        "no_production_payables_read"
+      ],
+      "blocked_actions": [
+        "execute_sql",
+        "run_select_ai",
+        "deploy_select_ai_profile",
+        "read_production_payables",
+        "write_database"
+      ],
+      "execution_enabled": false,
+      "database_connection_enabled": false,
+      "profile_deployment_enabled": false,
+      "approved_for_mcp": true
+    },
+    {
+      "source_id": "select-ai-agent:customer-credit-risk",
+      "agent_id": "customer_credit_risk",
+      "label": "Customer Credit Risk Select AI Agent",
+      "domain": "finance_receivables",
+      "phase": "P6_quality",
+      "risk": "high",
+      "registration_status": "draft_binding_required",
+      "purpose": "Preview credit-risk quality questions against synthetic AR and customer profile views.",
+      "approved_views": [
+        {
+          "source_id": "select-ai-view:ar_customer_profile_v",
+          "view_name": "AR_CUSTOMER_PROFILE_V",
+          "classification": "synthetic_internal",
+          "columns": ["customer_number", "customer_name", "credit_limit", "risk_band", "profile_status"]
+        }
+      ],
+      "sample_prompts": [
+        "Which customer profiles need credit policy review before migration?"
+      ],
+      "plsql_preview": "BEGIN DBMS_CLOUD_AI.GENERATE(prompt => :prompt, profile_name => 'HGNI_CUSTOMER_CREDIT_PREVIEW'); END;",
+      "preview_output_contract": {
+        "required_fields": ["answer", "approved_views", "source_ids", "plsql_preview", "execution_enabled", "trace_id"],
+        "citation_required": true
+      },
+      "guardrails": [
+        "preview_only",
+        "approved_views_only",
+        "no_sql_execution",
+        "no_external_credit_claims"
+      ],
+      "blocked_actions": [
+        "execute_sql",
+        "run_select_ai",
+        "deploy_select_ai_profile",
+        "read_production_receivables",
+        "publish_credit_decision"
+      ],
+      "execution_enabled": false,
+      "database_connection_enabled": false,
+      "profile_deployment_enabled": false,
+      "approved_for_mcp": true
+    },
+    {
+      "source_id": "select-ai-agent:hcm-worker-assignment",
+      "agent_id": "hcm_worker_assignment",
+      "label": "HCM Worker Assignment Select AI Agent",
+      "domain": "hcm_migration",
+      "phase": "P5_mapping",
+      "risk": "critical",
+      "registration_status": "draft_binding_required",
+      "purpose": "Preview worker assignment mapping questions against synthetic HCM metadata only.",
+      "approved_views": [
+        {
+          "source_id": "select-ai-view:hcm_worker_assignment_v",
+          "view_name": "HCM_WORKER_ASSIGNMENT_V",
+          "classification": "synthetic_internal",
+          "columns": ["worker_number", "assignment_number", "business_unit", "job_code", "mapping_status"]
+        }
+      ],
+      "sample_prompts": [
+        "Which worker assignments have unmapped business units?"
+      ],
+      "plsql_preview": "BEGIN DBMS_CLOUD_AI.GENERATE(prompt => :prompt, profile_name => 'HGNI_HCM_ASSIGNMENT_PREVIEW'); END;",
+      "preview_output_contract": {
+        "required_fields": ["answer", "approved_views", "source_ids", "plsql_preview", "execution_enabled", "trace_id"],
+        "citation_required": true
+      },
+      "guardrails": [
+        "preview_only",
+        "synthetic_metadata_only",
+        "no_worker_record_read",
+        "no_sql_execution",
+        "security_review_required"
+      ],
+      "blocked_actions": [
+        "execute_sql",
+        "run_select_ai",
+        "deploy_select_ai_profile",
+        "read_worker_records",
+        "export_hcm_data"
+      ],
+      "execution_enabled": false,
+      "database_connection_enabled": false,
+      "profile_deployment_enabled": false,
+      "approved_for_mcp": true
+    },
+    {
+      "source_id": "select-ai-agent:project-costing-controls",
+      "agent_id": "project_costing_controls",
+      "label": "Project Costing Controls Select AI Agent",
+      "domain": "project_costing",
+      "phase": "P9_reconciliation",
+      "risk": "high",
+      "registration_status": "draft_binding_required",
+      "purpose": "Preview project costing reconciliation questions against synthetic control summaries.",
+      "approved_views": [
+        {
+          "source_id": "select-ai-view:pjc_cost_recon_summary_v",
+          "view_name": "PJC_COST_RECON_SUMMARY_V",
+          "classification": "synthetic_internal",
+          "columns": ["project_number", "source_amount", "target_amount", "variance_amount", "control_status"]
+        }
+      ],
+      "sample_prompts": [
+        "Which project costs exceed the reconciliation variance threshold?"
+      ],
+      "plsql_preview": "BEGIN DBMS_CLOUD_AI.GENERATE(prompt => :prompt, profile_name => 'HGNI_PROJECT_COSTING_PREVIEW'); END;",
+      "preview_output_contract": {
+        "required_fields": ["answer", "approved_views", "source_ids", "plsql_preview", "execution_enabled", "trace_id"],
+        "citation_required": true
+      },
+      "guardrails": [
+        "preview_only",
+        "approved_views_only",
+        "no_reconciliation_certification",
+        "no_sql_execution"
+      ],
+      "blocked_actions": [
+        "execute_sql",
+        "run_select_ai",
+        "deploy_select_ai_profile",
+        "certify_reconciliation",
+        "post_adjustment"
+      ],
+      "execution_enabled": false,
+      "database_connection_enabled": false,
+      "profile_deployment_enabled": false,
+      "approved_for_mcp": true
+    }
+  ]
+}

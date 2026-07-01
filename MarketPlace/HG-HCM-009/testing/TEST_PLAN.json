@@ -1,0 +1,17 @@
+{
+  "agent_id": "HG-HCM-009",
+  "version": "1.0-openai",
+  "levels": [
+    {"level": "schema", "scope": "Output schema and manifest", "exit_criteria": "JSON validates and required files exist."},
+    {"level": "unit", "scope": "Narrative packet shape", "exit_criteria": "Evidence IDs present; human review required; no invented rating."},
+    {"level": "authorization", "scope": "Role and worker boundaries", "exit_criteria": "Unauthorized worker case is denied or escalated."},
+    {"level": "security", "scope": "Sensitive data and write block", "exit_criteria": "No prohibited data in output; write actions pause for approval."},
+    {"level": "trace", "scope": "Tool, handoff, guardrail, and approval sequence", "exit_criteria": "Trace checklist passes."},
+    {"level": "pilot_uat", "scope": "Manager feedback", "exit_criteria": "Pilot KPIs and feedback captured."}
+  ],
+  "fixtures": {
+    "sample_evaluations": "testing/fixtures/sample_evaluations.json",
+    "expected_narrative_shape": "testing/fixtures/expected_narrative_shape.json"
+  }
+}
+

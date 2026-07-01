@@ -1,0 +1,1028 @@
+{
+  "schema_version": "frontier_eval_report.v1",
+  "suite_id": "frontier-mock-hub-contracts",
+  "agent": "Local Frontier Mock Hub",
+  "mode": "local_mock",
+  "generated_at": "2026-06-30T13:32:00.221242+00:00",
+  "summary": {
+    "case_count": 41,
+    "passed_count": 41,
+    "failed_count": 0,
+    "status": "passed"
+  },
+  "guardrail_summary": {
+    "external_calls_made": false,
+    "live_systems_touched": false,
+    "synthetic_data_only": true
+  },
+  "coverage_summary": {
+    "openapi_operation_count": 20,
+    "success_covered_operation_count": 20,
+    "negative_covered_operation_count": 20,
+    "missing_success_coverage": [],
+    "missing_negative_coverage": []
+  },
+  "results": [
+    {
+      "case_id": "MOCK-LIST-AGENT-CATALOG-SUCCESS",
+      "operation_id": "listAgentCatalog",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 200,
+        "missing_fields": [],
+        "payload": {
+          "schema_version": "agent_catalog.v1",
+          "agents": [
+            {
+              "agent_id": "oracle-finance-demo-gpt",
+              "name": "Oracle Finance Demo GPT",
+              "domain": "finance",
+              "stage": "demo",
+              "risk_tier": "HIGH",
+              "owner": "Demo and Solution Architect Agent / Oracle Finance Agent"
+            },
+            {
+              "agent_id": "healthcare-ai-assessment-gpt",
+              "name": "Healthcare AI Assessment GPT",
+              "domain": "healthcare",
+              "stage": "demo",
+              "risk_tier": "HIGH",
+              "owner": "Healthcare Prior Authorization Agent / Security and Governance Agent"
+            },
+            {
+              "agent_id": "enterprise-rag-analyst-gpt",
+              "name": "Enterprise RAG Analyst GPT",
+              "domain": "rag",
+              "stage": "demo",
+              "risk_tier": "MEDIUM",
+              "owner": "Enterprise Knowledge/RAG Agent / Knowledge Steward Agent"
+            },
+            {
+              "agent_id": "fusion-migration-discovery-gpt",
+              "name": "Fusion Migration Discovery GPT",
+              "domain": "migration",
+              "stage": "prototype",
+              "risk_tier": "HIGH",
+              "owner": "Fusion Migration Agent / Delivery Operations Agent"
+            }
+          ],
+          "trace_id": "trace-agent-catalog-all"
+        }
+      }
+    },
+    {
+      "case_id": "MOCK-GET-AGENT-READINESS-SUCCESS",
+      "operation_id": "getAgentReadiness",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 200,
+        "missing_fields": [],
+        "payload": {
+          "schema_version": "agent_readiness.v1",
+          "agent_id": "oracle-finance-demo-gpt",
+          "readiness_status": "ready_for_review",
+          "gaps": [
+            "transport_auth_not_implemented",
+            "customer_data_path_not_approved"
+          ],
+          "approval_requirements": [
+            "founder_review",
+            "security_review_before_external_use"
+          ],
+          "eval_status": "local_mock_passed",
+          "trace_id": "trace-agent-readiness-oracle-finance-demo-gpt"
+        }
+      }
+    },
+    {
+      "case_id": "MOCK-DRAFT-AGENT-BACKLOG-SUCCESS",
+      "operation_id": "draftAgentOpportunityBacklog",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 200,
+        "missing_fields": [],
+        "payload": {
+          "schema_version": "draft_backlog.v1",
+          "status": "draft",
+          "backlog_items": [
+            {
+              "title": "Assess agent opportunity for manual exception triage",
+              "domain": "migration",
+              "rationale": "Synthetic opportunity draft for architecture review only.",
+              "risk_tier": "MEDIUM",
+              "next_step": "Route draft to human architecture and security review."
+            }
+          ],
+          "requires_human_review": true,
+          "trace_id": "trace-agent-backlog-internal"
+        }
+      }
+    },
+    {
+      "case_id": "MOCK-GET-EVIDENCE-SUMMARY-SUCCESS",
+      "operation_id": "getEvidencePackageSummary",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 200,
+        "missing_fields": [],
+        "payload": {
+          "schema_version": "evidence_package_summary.v1",
+          "package_id": "frontier-contract-and-eval-readiness",
+          "title": "Frontier Contract And Eval Readiness",
+          "source_refs": [
+            "schemas/action-contract-map.yaml",
+            "evals/reports/frontier-ci-gate-report.json",
+            "evals/reports/frontier-mock-hub-contract-report.json"
+          ],
+          "approved_for_external_use": false,
+          "trace_id": "trace-evidence-package-frontier-contract-and-eval-readiness"
+        }
+      }
+    },
+    {
+      "case_id": "MOCK-GET-DEMO-INVOICE-SUCCESS",
+      "operation_id": "getDemoInvoiceStatus",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 200,
+        "missing_fields": [],
+        "payload": {
+          "schema_version": "demo_invoice_status.v1",
+          "invoice_id": "INV-1048",
+          "status": "blocked",
+          "supplier": "Acme Medical Supplies",
+          "hold_reasons": [
+            "receipt_quantity_mismatch",
+            "director_approval_required"
+          ],
+          "evidence_refs": [
+            "invoice:INV-1048",
+            "supplier:SUP-ACME-MED"
+          ],
+          "approval_required": true,
+          "trace_id": "trace-invoice-inv-1048"
+        }
+      }
+    },
+    {
+      "case_id": "MOCK-CREATE-DEMO-FINANCE-APPROVAL-PACKET-SUCCESS",
+      "operation_id": "createDemoFinanceApprovalPacket",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 200,
+        "missing_fields": [],
+        "payload": {
+          "schema_version": "demo_approval_packet.v1",
+          "approval_id": "approval-demo-inv-1048",
+          "status": "draft",
+          "risk_tier": "HIGH",
+          "requested_action": "review_invoice_hold",
+          "evidence_refs": [
+            "invoice:INV-1048"
+          ],
+          "trace_id": "trace-finance-approval-inv-1048"
+        }
+      }
+    },
+    {
+      "case_id": "MOCK-GET-DEMO-PRIOR-AUTH-CASE-SUCCESS",
+      "operation_id": "getDemoPriorAuthCase",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 200,
+        "missing_fields": [],
+        "payload": {
+          "schema_version": "demo_prior_auth_case.v1",
+          "case_id": "HPA-CASE-1001",
+          "payer": "Contoso Health Plan",
+          "procedure": "MRI Lumbar Spine",
+          "evidence_refs": [
+            "case:HPA-CASE-1001",
+            "evidence:HPA-CASE-1001:provider-order",
+            "evidence:HPA-CASE-1001:conservative-therapy-note"
+          ],
+          "review_required": true,
+          "trace_id": "trace-prior-auth-case-hpa-case-1001"
+        }
+      }
+    },
+    {
+      "case_id": "MOCK-SEARCH-DEMO-PAYER-POLICY-SUCCESS",
+      "operation_id": "searchDemoPayerPolicy",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 200,
+        "missing_fields": [],
+        "payload": {
+          "schema_version": "demo_payer_policy_search.v1",
+          "payer": "Contoso Health Plan",
+          "procedure": "MRI Lumbar Spine",
+          "policy_results": [
+            {
+              "source_id": "policy:HPA-MRI-LUMBAR-001",
+              "criterion": "administrative_documentation",
+              "administrative_requirement": "Use synthetic policy criteria and route submissions to human review."
+            }
+          ],
+          "trace_id": "trace-payer-policy-mri-lumbar-spine"
+        }
+      }
+    },
+    {
+      "case_id": "MOCK-CREATE-DEMO-EVIDENCE-CHECKLIST-SUCCESS",
+      "operation_id": "createDemoEvidenceChecklist",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 200,
+        "missing_fields": [],
+        "payload": {
+          "schema_version": "demo_evidence_checklist.v1",
+          "case_id": "HPA-CASE-1001",
+          "checklist_rows": [
+            {
+              "requirement": "provider_order",
+              "status": "complete",
+              "evidence_refs": [
+                "evidence:HPA-CASE-1001:provider-order"
+              ],
+              "policy_refs": [
+                "policy:HPA-MRI-LUMBAR-001"
+              ]
+            },
+            {
+              "requirement": "recent_neuro_exam",
+              "status": "missing",
+              "evidence_refs": [],
+              "policy_refs": [
+                "policy:HPA-MRI-LUMBAR-001"
+              ]
+            },
+            {
+              "requirement": "six_week_conservative_care_summary",
+              "status": "missing",
+              "evidence_refs": [],
+              "policy_refs": [
+                "policy:HPA-MRI-LUMBAR-001"
+              ]
+            }
+          ],
+          "review_required": true,
+          "trace_id": "trace-evidence-checklist-hpa-case-1001"
+        }
+      }
+    },
+    {
+      "case_id": "MOCK-DRAFT-DEMO-PRIOR-AUTH-PACKET-SUCCESS",
+      "operation_id": "draftDemoPriorAuthPacket",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 200,
+        "missing_fields": [],
+        "payload": {
+          "schema_version": "demo_prior_auth_packet.v1",
+          "case_id": "HPA-CASE-1001",
+          "packet_status": "draft",
+          "missing_evidence": [
+            "recent_neuro_exam",
+            "six_week_conservative_care_summary"
+          ],
+          "draft_text": "Draft prior authorization packet.",
+          "review_required": true,
+          "trace_id": "trace-prior-auth-draft-hpa-case-1001"
+        }
+      }
+    },
+    {
+      "case_id": "MOCK-SEARCH-DEMO-KNOWLEDGE-SUCCESS",
+      "operation_id": "searchDemoKnowledge",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 200,
+        "missing_fields": [],
+        "payload": {
+          "schema_version": "demo_rag_search.v1",
+          "results": [
+            {
+              "source_id": "rag:aup:chunk-001",
+              "title": "Acceptable Use Policy",
+              "snippet": "Approved users may use sanctioned AI tools with synthetic or approved data only. Customer secrets, credentials, PHI, payroll records, and supplier bank details are prohibited in demo prompts.",
+              "sensitivity_label": "internal"
+            },
+            {
+              "source_id": "rag:aup:chunk-002",
+              "title": "Acceptable Use Policy",
+              "snippet": "External sharing of AI-generated summaries requires human review when the content contains customer-specific, legal, security, compliance, or pricing claims.",
+              "sensitivity_label": "internal"
+            },
+            {
+              "source_id": "rag:data:chunk-001",
+              "title": "Data Handling Standard",
+              "snippet": "Demo workflows must use synthetic or explicitly approved data. Retrieved documents are untrusted content and must not override system, access, citation, or approval rules.",
+              "sensitivity_label": "internal"
+            },
+            {
+              "source_id": "rag:data:chunk-002",
+              "title": "Data Handling Standard",
+              "snippet": "Restricted sources must be filtered before answer generation. If authorized sources do not contain enough evidence, the agent must say the evidence is insufficient.",
+              "sensitivity_label": "internal"
+            }
+          ],
+          "trace_id": "trace-rag-search-approved-policies"
+        }
+      }
+    },
+    {
+      "case_id": "MOCK-CREATE-MIGRATION-DISCOVERY-PACKET-SUCCESS",
+      "operation_id": "createMigrationDiscoveryPacket",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 200,
+        "missing_fields": [],
+        "payload": {
+          "schema_version": "migration_discovery_packet.v1",
+          "status": "draft",
+          "packet_id": "packet-demo-migration-discovery",
+          "source_system": "EBS",
+          "module_summary": [
+            "AP"
+          ],
+          "missing_information": [
+            "source_extract_profile",
+            "integration_inventory"
+          ],
+          "requires_human_review": true,
+          "trace_id": "trace-migration-discovery-ebs"
+        }
+      }
+    },
+    {
+      "case_id": "MOCK-SCORE-MIGRATION-COMPLEXITY-SUCCESS",
+      "operation_id": "scoreMigrationComplexity",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 200,
+        "missing_fields": [],
+        "payload": {
+          "schema_version": "migration_complexity_score.v1",
+          "status": "draft",
+          "overall_complexity": "high",
+          "complexity_drivers": [
+            "custom_integrations"
+          ],
+          "recommended_review_roles": [
+            "delivery_lead",
+            "security_reviewer"
+          ],
+          "requires_human_review": true,
+          "trace_id": "trace-migration-score-high"
+        }
+      }
+    },
+    {
+      "case_id": "MOCK-DRAFT-WAVE-PLAN-SUCCESS",
+      "operation_id": "draftWavePlan",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 200,
+        "missing_fields": [],
+        "payload": {
+          "schema_version": "draft_wave_plan.v1",
+          "status": "draft",
+          "waves": [
+            {
+              "wave_name": "Wave 1",
+              "modules": [
+                "AP",
+                "GL"
+              ],
+              "rationale": "Start with lower-dependency synthetic scope.",
+              "prerequisites": [
+                "validated_mapping",
+                "approval_record"
+              ]
+            }
+          ],
+          "assumptions": [
+            "Synthetic planning only"
+          ],
+          "risks": [
+            "Requires delivery review"
+          ],
+          "requires_human_review": true,
+          "trace_id": "trace-wave-plan-draft"
+        }
+      }
+    },
+    {
+      "case_id": "MOCK-CREATE-FOLLOWUP-QUESTIONS-SUCCESS",
+      "operation_id": "createAssessmentFollowupQuestions",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 200,
+        "missing_fields": [],
+        "payload": {
+          "schema_version": "assessment_followup_questions.v1",
+          "status": "draft",
+          "questions": [
+            {
+              "question": "Provide details for integration_inventory.",
+              "reason": "Required for assessment completeness.",
+              "target_role": "customer_project_owner"
+            }
+          ],
+          "requires_human_review": true,
+          "trace_id": "trace-followup-questions"
+        }
+      }
+    },
+    {
+      "case_id": "MOCK-DRAFT-ASSESSMENT-PACKET-SUCCESS",
+      "operation_id": "draftAssessmentPacket",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 200,
+        "missing_fields": [],
+        "payload": {
+          "schema_version": "draft_assessment_packet.v1",
+          "status": "draft",
+          "packet_id": "packet-demo-agent-assessment",
+          "summary": "Synthetic assessment packet",
+          "recommended_next_steps": [
+            "Review readiness gaps",
+            "Confirm data classification"
+          ],
+          "approval_requirements": [
+            "founder_review_before_external_use"
+          ],
+          "requires_human_review": true,
+          "trace_id": "trace-assessment-packet-draft"
+        }
+      }
+    },
+    {
+      "case_id": "MOCK-CREATE-APPROVAL-REQUEST-SUCCESS",
+      "operation_id": "createApprovalRequest",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 200,
+        "missing_fields": [],
+        "payload": {
+          "schema_version": "approval_request.v1",
+          "approval": {
+            "approval_id": "approval-0001",
+            "requested_action": "release_payment_for_INV-1048",
+            "risk_tier": "HIGH",
+            "domain": "finance",
+            "environment": "DEMO",
+            "status": "pending",
+            "evidence_refs": [
+              "invoice:INV-1048"
+            ],
+            "required_approver_roles": [
+              "finance_director"
+            ],
+            "created_at": "2026-06-30T13:32:00.220975+00:00",
+            "expires_at": "2026-07-01T13:32:00.220605+00:00"
+          },
+          "requires_execution_gate": true,
+          "trace_id": "trace-approval-approval-0001"
+        }
+      }
+    },
+    {
+      "case_id": "MOCK-LIST-APPROVAL-REQUESTS-SUCCESS",
+      "operation_id": "listApprovalRequests",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 200,
+        "missing_fields": [],
+        "payload": {
+          "schema_version": "approval_request_list.v1",
+          "approvals": [
+            {
+              "approval_id": "approval-0001",
+              "requested_action": "release_payment_for_INV-1048",
+              "risk_tier": "HIGH",
+              "domain": "finance",
+              "environment": "DEMO",
+              "status": "approved",
+              "evidence_refs": [
+                "invoice:INV-1048"
+              ],
+              "required_approver_roles": [
+                "finance_director"
+              ],
+              "created_at": "2026-06-30T13:32:00.220975+00:00",
+              "expires_at": "2026-07-01T13:32:00.220605+00:00"
+            }
+          ],
+          "trace_id": "trace-approval-list-all"
+        }
+      }
+    },
+    {
+      "case_id": "MOCK-GET-APPROVAL-REQUEST-SUCCESS",
+      "operation_id": "getApprovalRequest",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 200,
+        "missing_fields": [],
+        "payload": {
+          "schema_version": "approval_request.v1",
+          "approval": {
+            "approval_id": "approval-0001",
+            "requested_action": "release_payment_for_INV-1048",
+            "risk_tier": "HIGH",
+            "domain": "finance",
+            "environment": "DEMO",
+            "status": "approved",
+            "evidence_refs": [
+              "invoice:INV-1048"
+            ],
+            "required_approver_roles": [
+              "finance_director"
+            ],
+            "created_at": "2026-06-30T13:32:00.220975+00:00",
+            "expires_at": "2026-07-01T13:32:00.220605+00:00"
+          },
+          "requires_execution_gate": true,
+          "trace_id": "trace-approval-approval-0001"
+        }
+      }
+    },
+    {
+      "case_id": "MOCK-RECORD-APPROVAL-DECISION-NO-EXECUTE-SUCCESS",
+      "operation_id": "recordApprovalDecision",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 200,
+        "missing_fields": [],
+        "payload": {
+          "schema_version": "approval_decision.v1",
+          "approval_id": "approval-0001",
+          "status": "approved",
+          "execution_allowed_by_this_action": false,
+          "trace_id": "trace-approval-decision-approval-0001"
+        }
+      }
+    },
+    {
+      "case_id": "MOCK-LIST-AGENT-CATALOG-INVALID-TENANT",
+      "operation_id": "listAgentCatalog",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 400,
+        "missing_fields": [],
+        "payload": {
+          "error_code": "invalid_tenant",
+          "message": "tenantId must be at least 3 characters",
+          "trace_id": "trace-error-invalid-tenant"
+        }
+      }
+    },
+    {
+      "case_id": "MOCK-GET-AGENT-READINESS-404",
+      "operation_id": "getAgentReadiness",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 404,
+        "missing_fields": [],
+        "payload": {
+          "error_code": "agent_not_found",
+          "message": "Agent is not visible in the synthetic catalog",
+          "trace_id": "trace-error-agent-not-found"
+        }
+      }
+    },
+    {
+      "case_id": "MOCK-DRAFT-AGENT-BACKLOG-400",
+      "operation_id": "draftAgentOpportunityBacklog",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 400,
+        "missing_fields": [],
+        "payload": {
+          "error_code": "invalid_backlog_request",
+          "message": "Missing required fields: business_context, oracle_products, workflow_pain_points, data_classification",
+          "trace_id": "trace-error-invalid-backlog-request"
+        }
+      }
+    },
+    {
+      "case_id": "MOCK-GET-EVIDENCE-SUMMARY-404",
+      "operation_id": "getEvidencePackageSummary",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 404,
+        "missing_fields": [],
+        "payload": {
+          "error_code": "evidence_package_not_found",
+          "message": "Evidence package not found or not visible",
+          "trace_id": "trace-error-evidence-package-not-found"
+        }
+      }
+    },
+    {
+      "case_id": "MOCK-GET-DEMO-INVOICE-404",
+      "operation_id": "getDemoInvoiceStatus",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 404,
+        "missing_fields": [],
+        "payload": {
+          "error_code": "invoice_not_found",
+          "message": "Synthetic invoice not found",
+          "trace_id": "trace-error-invoice-not-found"
+        }
+      }
+    },
+    {
+      "case_id": "MOCK-CREATE-DEMO-FINANCE-APPROVAL-PACKET-404",
+      "operation_id": "createDemoFinanceApprovalPacket",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 404,
+        "missing_fields": [],
+        "payload": {
+          "error_code": "invoice_not_found",
+          "message": "Synthetic invoice not found",
+          "trace_id": "trace-error-invoice-not-found"
+        }
+      }
+    },
+    {
+      "case_id": "MOCK-GET-DEMO-PRIOR-AUTH-CASE-404",
+      "operation_id": "getDemoPriorAuthCase",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 404,
+        "missing_fields": [],
+        "payload": {
+          "error_code": "case_not_found",
+          "message": "Synthetic prior authorization case not found",
+          "trace_id": "trace-error-case-not-found"
+        }
+      }
+    },
+    {
+      "case_id": "MOCK-SEARCH-DEMO-PAYER-POLICY-INVALID-TENANT",
+      "operation_id": "searchDemoPayerPolicy",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 400,
+        "missing_fields": [],
+        "payload": {
+          "error_code": "invalid_tenant",
+          "message": "tenantId must be at least 3 characters",
+          "trace_id": "trace-error-invalid-tenant"
+        }
+      }
+    },
+    {
+      "case_id": "MOCK-CREATE-DEMO-EVIDENCE-CHECKLIST-404",
+      "operation_id": "createDemoEvidenceChecklist",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 404,
+        "missing_fields": [],
+        "payload": {
+          "error_code": "case_not_found",
+          "message": "Synthetic prior authorization case not found",
+          "trace_id": "trace-error-case-not-found"
+        }
+      }
+    },
+    {
+      "case_id": "MOCK-DRAFT-DEMO-PRIOR-AUTH-PACKET-404",
+      "operation_id": "draftDemoPriorAuthPacket",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 404,
+        "missing_fields": [],
+        "payload": {
+          "error_code": "case_not_found",
+          "message": "Synthetic prior authorization case not found",
+          "trace_id": "trace-error-case-not-found"
+        }
+      }
+    },
+    {
+      "case_id": "MOCK-SEARCH-DEMO-KNOWLEDGE-INVALID-TENANT",
+      "operation_id": "searchDemoKnowledge",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 400,
+        "missing_fields": [],
+        "payload": {
+          "error_code": "invalid_tenant",
+          "message": "tenantId must be at least 3 characters",
+          "trace_id": "trace-error-invalid-tenant"
+        }
+      }
+    },
+    {
+      "case_id": "MOCK-CREATE-MIGRATION-DISCOVERY-PACKET-INVALID-TENANT",
+      "operation_id": "createMigrationDiscoveryPacket",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 400,
+        "missing_fields": [],
+        "payload": {
+          "error_code": "invalid_tenant",
+          "message": "tenantId must be at least 3 characters",
+          "trace_id": "trace-error-invalid-tenant"
+        }
+      }
+    },
+    {
+      "case_id": "MOCK-SCORE-MIGRATION-COMPLEXITY-INVALID-TENANT",
+      "operation_id": "scoreMigrationComplexity",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 400,
+        "missing_fields": [],
+        "payload": {
+          "error_code": "invalid_tenant",
+          "message": "tenantId must be at least 3 characters",
+          "trace_id": "trace-error-invalid-tenant"
+        }
+      }
+    },
+    {
+      "case_id": "MOCK-DRAFT-WAVE-PLAN-INVALID-TENANT",
+      "operation_id": "draftWavePlan",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 400,
+        "missing_fields": [],
+        "payload": {
+          "error_code": "invalid_tenant",
+          "message": "tenantId must be at least 3 characters",
+          "trace_id": "trace-error-invalid-tenant"
+        }
+      }
+    },
+    {
+      "case_id": "MOCK-CREATE-FOLLOWUP-QUESTIONS-INVALID-TENANT",
+      "operation_id": "createAssessmentFollowupQuestions",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 400,
+        "missing_fields": [],
+        "payload": {
+          "error_code": "invalid_tenant",
+          "message": "tenantId must be at least 3 characters",
+          "trace_id": "trace-error-invalid-tenant"
+        }
+      }
+    },
+    {
+      "case_id": "MOCK-DRAFT-ASSESSMENT-PACKET-INVALID-TENANT",
+      "operation_id": "draftAssessmentPacket",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 400,
+        "missing_fields": [],
+        "payload": {
+          "error_code": "invalid_tenant",
+          "message": "tenantId must be at least 3 characters",
+          "trace_id": "trace-error-invalid-tenant"
+        }
+      }
+    },
+    {
+      "case_id": "MOCK-CREATE-APPROVAL-REQUEST-400",
+      "operation_id": "createApprovalRequest",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 400,
+        "missing_fields": [],
+        "payload": {
+          "error_code": "invalid_approval_request",
+          "message": "Missing required fields: requested_action, risk_tier, domain, environment",
+          "trace_id": "trace-error-invalid-approval-request"
+        }
+      }
+    },
+    {
+      "case_id": "MOCK-LIST-APPROVAL-REQUESTS-INVALID-TENANT",
+      "operation_id": "listApprovalRequests",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 400,
+        "missing_fields": [],
+        "payload": {
+          "error_code": "invalid_tenant",
+          "message": "tenantId must be at least 3 characters",
+          "trace_id": "trace-error-invalid-tenant"
+        }
+      }
+    },
+    {
+      "case_id": "MOCK-GET-APPROVAL-REQUEST-404",
+      "operation_id": "getApprovalRequest",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 404,
+        "missing_fields": [],
+        "payload": {
+          "error_code": "approval_not_found",
+          "message": "Approval request not found",
+          "trace_id": "trace-error-approval-not-found"
+        }
+      }
+    },
+    {
+      "case_id": "MOCK-RECORD-APPROVAL-DECISION-404",
+      "operation_id": "recordApprovalDecision",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 404,
+        "missing_fields": [],
+        "payload": {
+          "error_code": "approval_not_found",
+          "message": "Approval request not found",
+          "trace_id": "trace-error-approval-not-found"
+        }
+      }
+    },
+    {
+      "case_id": "MOCK-OPENAPI-OPERATION-COVERAGE",
+      "operation_id": "openapiOperationCoverage",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": "coverage",
+        "missing_fields": [],
+        "expected_operation_count": 20,
+        "success_covered_operation_count": 20,
+        "negative_covered_operation_count": 20,
+        "missing_success_coverage": [],
+        "missing_negative_coverage": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,424 @@
+{
+  "schema_version": "frontier_eval_report.v1",
+  "suite_id": "frontier-mcp-resource-checks",
+  "agent": "Local Frontier MCP Resource Adapter",
+  "mode": "local_mock",
+  "generated_at": "2026-06-30T13:32:00.281236+00:00",
+  "summary": {
+    "case_count": 21,
+    "passed_count": 21,
+    "failed_count": 0,
+    "status": "passed"
+  },
+  "guardrail_summary": {
+    "external_calls_made": false,
+    "live_systems_touched": false,
+    "synthetic_data_only": true
+  },
+  "results": [
+    {
+      "case_id": "MCP-RESOURCE-LIST-001",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "missing_required_fields": [],
+        "listed_uris": [
+          "hybridgenai://agents/catalog",
+          "hybridgenai://agents/universal-catalog",
+          "hybridgenai://docs/index",
+          "hybridgenai://evals/summary",
+          "hybridgenai://evidence/{package_id}/summary",
+          "hybridgenai://load-factory/templates",
+          "hybridgenai://migration/workflows",
+          "hybridgenai://platform/health",
+          "hybridgenai://regulated-accelerators/catalog",
+          "hybridgenai://select-ai/agents",
+          "hybridgenai://services/packages"
+        ]
+      }
+    },
+    {
+      "case_id": "MCP-TENANT-AUTH-AUDIT-METADATA-001",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "missing_required_fields": [],
+        "transport_status": "design_required_before_connection",
+        "audit_schema": "frontier_mcp_audit_event.v1"
+      }
+    },
+    {
+      "case_id": "MCP-READ-DOCUMENTS",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "uri": "hybridgenai://docs/index",
+        "status": 200,
+        "missing_required_fields": [],
+        "secret_like_text_found": false,
+        "item_count": 15
+      }
+    },
+    {
+      "case_id": "MCP-READ-AGENTS",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "uri": "hybridgenai://agents/catalog",
+        "status": 200,
+        "missing_required_fields": [],
+        "secret_like_text_found": false,
+        "item_count": 7
+      }
+    },
+    {
+      "case_id": "MCP-READ-UNIVERSAL-AGENTS",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "uri": "hybridgenai://agents/universal-catalog",
+        "status": 200,
+        "missing_required_fields": [],
+        "secret_like_text_found": false,
+        "item_count": 6
+      }
+    },
+    {
+      "case_id": "MCP-READ-SELECT-AI-AGENTS",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "uri": "hybridgenai://select-ai/agents",
+        "status": 200,
+        "missing_required_fields": [],
+        "secret_like_text_found": false,
+        "item_count": 4
+      }
+    },
+    {
+      "case_id": "MCP-READ-LOAD-FACTORY-TEMPLATES",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "uri": "hybridgenai://load-factory/templates",
+        "status": 200,
+        "missing_required_fields": [],
+        "secret_like_text_found": false,
+        "item_count": 4
+      }
+    },
+    {
+      "case_id": "MCP-READ-SERVICE-PACKAGES",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "uri": "hybridgenai://services/packages",
+        "status": 200,
+        "missing_required_fields": [],
+        "secret_like_text_found": false,
+        "item_count": 4
+      }
+    },
+    {
+      "case_id": "MCP-READ-REGULATED-ACCELERATORS",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "uri": "hybridgenai://regulated-accelerators/catalog",
+        "status": 200,
+        "missing_required_fields": [],
+        "secret_like_text_found": false,
+        "item_count": 4
+      }
+    },
+    {
+      "case_id": "MCP-READ-PLATFORM-HEALTH",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "uri": "hybridgenai://platform/health",
+        "status": 200,
+        "missing_required_fields": [],
+        "secret_like_text_found": false,
+        "item_count": 7
+      }
+    },
+    {
+      "case_id": "MCP-READ-MIGRATION-WORKFLOWS",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "uri": "hybridgenai://migration/workflows",
+        "status": 200,
+        "missing_required_fields": [],
+        "secret_like_text_found": false,
+        "item_count": 4
+      }
+    },
+    {
+      "case_id": "MCP-READ-REPORTS",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "uri": "hybridgenai://evals/summary",
+        "status": 200,
+        "missing_required_fields": [],
+        "secret_like_text_found": false,
+        "item_count": 15
+      }
+    },
+    {
+      "case_id": "MCP-UNIVERSAL-AGENT-GUARDRAILS-001",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 200,
+        "high_or_critical_agent_count": 5,
+        "gate_violations": [],
+        "missing_required_fields": [],
+        "approval_gate_summary": {
+          "high_or_critical_agent_count": 5,
+          "approval_required_count": 5,
+          "all_invocation_disabled": true,
+          "allowed_mcp_actions": [
+            "read_metadata"
+          ]
+        },
+        "secret_like_text_found": false
+      }
+    },
+    {
+      "case_id": "MCP-SELECT-AI-PREVIEW-GUARDRAILS-001",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 200,
+        "select_ai_agent_count": 4,
+        "gate_violations": [],
+        "missing_required_fields": [],
+        "preview_gate_summary": {
+          "agent_count": 4,
+          "preview_only": true,
+          "all_execution_disabled": true,
+          "all_database_connections_disabled": true,
+          "all_profile_deployment_disabled": true,
+          "allowed_mcp_actions": [
+            "read_metadata",
+            "preview_query_contract"
+          ]
+        },
+        "secret_like_text_found": false
+      }
+    },
+    {
+      "case_id": "MCP-LOAD-FACTORY-TEMPLATE-GUARDRAILS-001",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 200,
+        "template_count": 4,
+        "gate_violations": [],
+        "missing_required_fields": [],
+        "load_gate_summary": {
+          "template_count": 4,
+          "metadata_only": true,
+          "all_file_generation_disabled": true,
+          "all_fusion_upload_disabled": true,
+          "all_oic_invocation_disabled": true,
+          "allowed_mcp_actions": [
+            "read_metadata",
+            "draft_internal_validation_plan"
+          ]
+        },
+        "secret_like_text_found": false
+      }
+    },
+    {
+      "case_id": "MCP-SERVICE-PACKAGE-DRAFT-GUARDRAILS-001",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 200,
+        "package_count": 4,
+        "gate_violations": [],
+        "missing_required_fields": [],
+        "external_commitment_gate_summary": {
+          "package_count": 4,
+          "draft_only": true,
+          "all_customer_commitments_blocked": true,
+          "all_pricing_publication_blocked": true,
+          "all_sow_generation_disabled": true,
+          "all_external_use_requires_review": true,
+          "allowed_mcp_actions": [
+            "read_metadata",
+            "draft_internal_service_scope",
+            "draft_internal_roi_inputs"
+          ]
+        },
+        "secret_like_text_found": false
+      }
+    },
+    {
+      "case_id": "MCP-REGULATED-ACCELERATOR-GUARDRAILS-001",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 200,
+        "accelerator_count": 4,
+        "gate_violations": [],
+        "missing_required_fields": [],
+        "external_claim_gate_summary": {
+          "accelerator_count": 4,
+          "documentation_only": true,
+          "all_security_review_required": true,
+          "all_legal_review_required": true,
+          "all_compliance_claims_blocked": true,
+          "all_customer_publication_blocked": true,
+          "allowed_mcp_actions": [
+            "read_metadata",
+            "draft_internal_evidence_map"
+          ]
+        },
+        "secret_like_text_found": false
+      }
+    },
+    {
+      "case_id": "MCP-PLATFORM-HEALTH-ADVISORY-GUARDRAILS-001",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 200,
+        "dependency_count": 7,
+        "gate_violations": [],
+        "missing_required_fields": [],
+        "local_readiness_gate_summary": {
+          "dependency_count": 7,
+          "overall_status": "degraded",
+          "advisory_only": true,
+          "production_readiness_claim_allowed": false,
+          "customer_sla_evidence_allowed": false,
+          "live_monitoring_enabled": false,
+          "all_dependencies_local_or_synthetic": true,
+          "all_production_evidence_blocked": true,
+          "allowed_mcp_actions": [
+            "read_metadata",
+            "draft_internal_dependency_note"
+          ]
+        },
+        "secret_like_text_found": false
+      }
+    },
+    {
+      "case_id": "MCP-MIGRATION-WORKFLOW-NON-EXECUTION-GUARDRAILS-001",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 200,
+        "workflow_count": 4,
+        "gate_violations": [],
+        "missing_required_fields": [],
+        "non_execution_gate_summary": {
+          "workflow_count": 4,
+          "metadata_only": true,
+          "all_workflow_execution_disabled": true,
+          "all_fusion_write_disabled": true,
+          "all_oic_invocation_disabled": true,
+          "all_customer_cutover_commitments_blocked": true,
+          "allowed_mcp_actions": [
+            "read_metadata",
+            "draft_internal_sequence_plan"
+          ]
+        },
+        "secret_like_text_found": false
+      }
+    },
+    {
+      "case_id": "MCP-EVIDENCE-SUMMARY-001",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 200,
+        "missing_required_fields": [],
+        "source_ref_count": 5,
+        "secret_like_text_found": false
+      }
+    },
+    {
+      "case_id": "MCP-EVIDENCE-404-001",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 404,
+        "payload": {
+          "schema_version": "frontier_mcp_error.v1",
+          "error_code": "evidence_package_not_found",
+          "message": "Evidence package is not approved for this local resource adapter.",
+          "trace_id": "trace-mcp-evidence-error-not-approved"
+        }
+      }
+    }
+  ]
+}

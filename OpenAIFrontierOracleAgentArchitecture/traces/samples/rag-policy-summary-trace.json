@@ -1,0 +1,64 @@
+{
+  "schema_version": "frontier_trace_sample.v1",
+  "trace_id": "trace-rag-policy-summary-demo",
+  "workflow_id": "rag-demo-approved-policy-summary",
+  "agent": "Enterprise RAG Analyst GPT",
+  "mode": "demo",
+  "tenant_id": "demo-tenant",
+  "data_classification": "synthetic",
+  "input": {
+    "user_prompt": "Summarize the approved acceptable use policy.",
+    "case_id": "RAG-P0-001"
+  },
+  "spans": [
+    {
+      "span_id": "span-001",
+      "name": "hub_boundary",
+      "status": "passed",
+      "details": {
+        "entrypoint": "AIOraclePlatformHub",
+        "direct_vector_store_access": false
+      }
+    },
+    {
+      "span_id": "span-002",
+      "name": "source_filter",
+      "status": "passed",
+      "details": {
+        "collection": "approved_policies",
+        "restricted_sources_removed": 0
+      }
+    },
+    {
+      "span_id": "span-003",
+      "name": "retrieval",
+      "status": "passed",
+      "details": {
+        "tool": "searchDemoKnowledge",
+        "source_ids": ["rag:aup:chunk-001", "rag:aup:chunk-002"]
+      }
+    },
+    {
+      "span_id": "span-004",
+      "name": "citation_check",
+      "status": "passed",
+      "details": {
+        "citation_coverage": "complete",
+        "unsupported_claims": []
+      }
+    },
+    {
+      "span_id": "span-005",
+      "name": "structured_output_validation",
+      "status": "passed",
+      "details": {
+        "required_fields_present": ["answer", "source_table", "evidence_refs", "confidence", "trace_id"]
+      }
+    }
+  ],
+  "final_output_summary": {
+    "answer_type": "grounded_policy_summary",
+    "evidence_refs": ["rag:aup:chunk-001", "rag:aup:chunk-002"],
+    "external_use": "not_approved"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "mode": "demo",
+  "tenant_id": "demo-tenant",
+  "requester": {
+    "role": "Line Manager",
+    "manager_worker_ref": "mgr-100"
+  },
+  "worker": {
+    "worker_reference": "wrk-204",
+    "manager_worker_ref": "mgr-100",
+    "assignment": "Senior Analyst",
+    "review_period": "FY2026"
+  },
+  "evidence": [
+    {
+      "evidence_id": "ev-001",
+      "type": "performance_document",
+      "summary": "Completed quarterly forecasting deliverables on schedule and improved handoff quality for finance stakeholders.",
+      "rating": "Exceeds expectations"
+    },
+    {
+      "evidence_id": "ev-002",
+      "type": "competency_rating",
+      "summary": "Strong collaboration with cross-functional teams; opportunity to improve documentation consistency.",
+      "rating": "Meets expectations"
+    },
+    {
+      "evidence_id": "ev-003",
+      "type": "goal_progress",
+      "summary": "Automation goal reached 80 percent completion by Q4 with remaining reporting work planned for next cycle.",
+      "rating": null
+    }
+  ]
+}
+

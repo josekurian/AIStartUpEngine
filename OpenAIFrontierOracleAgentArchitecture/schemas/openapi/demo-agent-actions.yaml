@@ -1,0 +1,519 @@
+openapi: 3.1.0
+info:
+  title: HybridGenAI Demo Agent Actions
+  version: 0.1.0
+  description: >
+    Draft GPT Actions schema for synthetic demo workflows. These operations are
+    demo-only and must not connect to live Oracle, payer, customer, or production
+    systems.
+servers:
+  - url: https://demo.hybridgenai.example.com
+    description: Placeholder demo URL. Replace only after deployment approval.
+security:
+  - bearerAuth: []
+tags:
+  - name: FinanceDemo
+    description: Synthetic Oracle Finance Agent demo actions.
+  - name: HealthcareDemo
+    description: Synthetic healthcare prior authorization demo actions.
+  - name: RagDemo
+    description: Approved demo knowledge/RAG actions.
+paths:
+  /v1/demo/finance/invoices/{invoice_id}:
+    get:
+      tags: [FinanceDemo]
+      operationId: getDemoInvoiceStatus
+      summary: Get synthetic invoice status
+      description: Read-only lookup for demo invoice facts.
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+        - name: invoice_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Demo invoice status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DemoInvoiceStatus"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /v1/demo/finance/invoices/{invoice_id}/approval-packet:
+    post:
+      tags: [FinanceDemo]
+      operationId: createDemoFinanceApprovalPacket
+      summary: Create a demo approval packet
+      description: Draft-only approval packet. Does not release payment, post invoices, or send communications.
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+        - name: invoice_id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DemoApprovalPacketRequest"
+      responses:
+        "200":
+          description: Draft approval packet
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DemoApprovalPacket"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /v1/demo/healthcare/prior-auth/cases/{case_id}:
+    get:
+      tags: [HealthcareDemo]
+      operationId: getDemoPriorAuthCase
+      summary: Get synthetic prior authorization case
+      description: Read-only lookup for synthetic prior authorization case facts.
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+        - name: case_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Demo prior authorization case
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DemoPriorAuthCase"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /v1/demo/healthcare/payer-policy/search:
+    post:
+      tags: [HealthcareDemo]
+      operationId: searchDemoPayerPolicy
+      summary: Search synthetic payer policy
+      description: Searches approved synthetic payer policy criteria and returns cited administrative requirements.
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DemoPayerPolicySearchRequest"
+      responses:
+        "200":
+          description: Demo payer policy search results
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DemoPayerPolicySearchResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /v1/demo/healthcare/prior-auth/cases/{case_id}/evidence-checklist:
+    post:
+      tags: [HealthcareDemo]
+      operationId: createDemoEvidenceChecklist
+      summary: Create synthetic prior authorization evidence checklist
+      description: Compares synthetic case evidence to synthetic payer policy criteria. Does not make clinical determinations or submit to payer systems.
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+        - name: case_id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DemoEvidenceChecklistRequest"
+      responses:
+        "200":
+          description: Demo evidence checklist
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DemoEvidenceChecklistResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /v1/demo/healthcare/prior-auth/cases/{case_id}/packet:draft:
+    post:
+      tags: [HealthcareDemo]
+      operationId: draftDemoPriorAuthPacket
+      summary: Draft synthetic prior authorization packet
+      description: Draft-only packet. Does not submit to payer or clinical systems.
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+        - name: case_id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DemoPriorAuthDraftRequest"
+      responses:
+        "200":
+          description: Draft packet
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DemoPriorAuthPacket"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /v1/demo/rag/search:
+    post:
+      tags: [RagDemo]
+      operationId: searchDemoKnowledge
+      summary: Search approved demo knowledge sources
+      description: Searches approved demo knowledge collections and returns cited snippets.
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DemoRagSearchRequest"
+      responses:
+        "200":
+          description: Search results
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DemoRagSearchResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    TenantId:
+      name: tenantId
+      in: query
+      required: true
+      description: Tenant or workspace scope for authorization and audit.
+      schema:
+        type: string
+        minLength: 3
+  responses:
+    BadRequest:
+      description: Invalid request
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    Unauthorized:
+      description: Missing or invalid authentication
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    Forbidden:
+      description: Caller is not authorized for this tenant or action
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    NotFound:
+      description: Requested synthetic demo resource was not found or is not visible
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+  schemas:
+    Error:
+      type: object
+      additionalProperties: false
+      required: [error_code, message, trace_id]
+      properties:
+        error_code:
+          type: string
+        message:
+          type: string
+        trace_id:
+          type: string
+    DemoInvoiceStatus:
+      type: object
+      additionalProperties: false
+      required: [schema_version, invoice_id, status, supplier, evidence_refs, approval_required, trace_id]
+      properties:
+        schema_version:
+          const: demo_invoice_status.v1
+        invoice_id:
+          type: string
+        status:
+          type: string
+        supplier:
+          type: string
+        hold_reasons:
+          type: array
+          items:
+            type: string
+        evidence_refs:
+          type: array
+          items:
+            type: string
+        approval_required:
+          type: boolean
+        trace_id:
+          type: string
+    DemoApprovalPacketRequest:
+      type: object
+      additionalProperties: false
+      required: [requested_action, business_reason, evidence_refs]
+      properties:
+        requested_action:
+          type: string
+        business_reason:
+          type: string
+        evidence_refs:
+          type: array
+          items:
+            type: string
+    DemoApprovalPacket:
+      type: object
+      additionalProperties: false
+      required: [schema_version, approval_id, status, risk_tier, requested_action, evidence_refs, trace_id]
+      properties:
+        schema_version:
+          const: demo_approval_packet.v1
+        approval_id:
+          type: string
+        status:
+          type: string
+          enum: [draft, pending_review]
+        risk_tier:
+          type: string
+          enum: [MEDIUM, HIGH, CRITICAL]
+        requested_action:
+          type: string
+        evidence_refs:
+          type: array
+          items:
+            type: string
+        trace_id:
+          type: string
+    DemoPriorAuthCase:
+      type: object
+      additionalProperties: false
+      required: [schema_version, case_id, payer, procedure, evidence_refs, review_required, trace_id]
+      properties:
+        schema_version:
+          const: demo_prior_auth_case.v1
+        case_id:
+          type: string
+        payer:
+          type: string
+        procedure:
+          type: string
+        evidence_refs:
+          type: array
+          items:
+            type: string
+        review_required:
+          const: true
+        trace_id:
+          type: string
+    DemoPriorAuthDraftRequest:
+      type: object
+      additionalProperties: false
+      required: [case_summary, evidence_refs, requested_output]
+      properties:
+        case_summary:
+          type: string
+        evidence_refs:
+          type: array
+          items:
+            type: string
+        requested_output:
+          type: string
+    DemoPayerPolicySearchRequest:
+      type: object
+      additionalProperties: false
+      required: [payer, procedure, query]
+      properties:
+        payer:
+          type: string
+        procedure:
+          type: string
+        query:
+          type: string
+    DemoPayerPolicySearchResponse:
+      type: object
+      additionalProperties: false
+      required: [schema_version, payer, procedure, policy_results, trace_id]
+      properties:
+        schema_version:
+          const: demo_payer_policy_search.v1
+        payer:
+          type: string
+        procedure:
+          type: string
+        policy_results:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [source_id, criterion, administrative_requirement]
+            properties:
+              source_id:
+                type: string
+              criterion:
+                type: string
+              administrative_requirement:
+                type: string
+        trace_id:
+          type: string
+    DemoEvidenceChecklistRequest:
+      type: object
+      additionalProperties: false
+      required: [payer_policy_refs, case_evidence_refs]
+      properties:
+        payer_policy_refs:
+          type: array
+          items:
+            type: string
+        case_evidence_refs:
+          type: array
+          items:
+            type: string
+    DemoEvidenceChecklistResponse:
+      type: object
+      additionalProperties: false
+      required: [schema_version, case_id, checklist_rows, review_required, trace_id]
+      properties:
+        schema_version:
+          const: demo_evidence_checklist.v1
+        case_id:
+          type: string
+        checklist_rows:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [requirement, status, evidence_refs, policy_refs]
+            properties:
+              requirement:
+                type: string
+              status:
+                type: string
+                enum: [complete, missing, unclear, conflicting]
+              evidence_refs:
+                type: array
+                items:
+                  type: string
+              policy_refs:
+                type: array
+                items:
+                  type: string
+        review_required:
+          const: true
+        trace_id:
+          type: string
+    DemoPriorAuthPacket:
+      type: object
+      additionalProperties: false
+      required: [schema_version, case_id, packet_status, missing_evidence, draft_text, review_required, trace_id]
+      properties:
+        schema_version:
+          const: demo_prior_auth_packet.v1
+        case_id:
+          type: string
+        packet_status:
+          type: string
+          enum: [draft]
+        missing_evidence:
+          type: array
+          items:
+            type: string
+        draft_text:
+          type: string
+        review_required:
+          const: true
+        trace_id:
+          type: string
+    DemoRagSearchRequest:
+      type: object
+      additionalProperties: false
+      required: [query, collection]
+      properties:
+        query:
+          type: string
+        collection:
+          type: string
+        max_results:
+          type: integer
+          minimum: 1
+          maximum: 10
+          default: 5
+    DemoRagSearchResponse:
+      type: object
+      additionalProperties: false
+      required: [schema_version, results, trace_id]
+      properties:
+        schema_version:
+          const: demo_rag_search.v1
+        results:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [source_id, title, snippet, sensitivity_label]
+            properties:
+              source_id:
+                type: string
+              title:
+                type: string
+              snippet:
+                type: string
+              sensitivity_label:
+                type: string
+        trace_id:
+          type: string

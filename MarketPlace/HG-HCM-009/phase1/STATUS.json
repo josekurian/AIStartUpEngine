@@ -1,0 +1,16 @@
+{
+  "agent_id": "HG-HCM-009",
+  "phase": 1,
+  "name": "Marketplace Alignment",
+  "status": "implemented",
+  "implemented_on": "2026-06-29",
+  "checklist": [
+    {"id": "p1-01", "item": "OpenAI Marketplace agent home created", "status": "complete", "evidence": "../README.md"},
+    {"id": "p1-02", "item": "Top-level Marketplace index created", "status": "complete", "evidence": "../../README.md"},
+    {"id": "p1-03", "item": "Agent selected as first OpenAI HCM package", "status": "complete", "evidence": "SELECTION_MEMO.md"},
+    {"id": "p1-04", "item": "RACI established", "status": "complete", "evidence": "RACI.json"},
+    {"id": "p1-05", "item": "POC scope drafted", "status": "complete", "evidence": "POC_SOW_DRAFT.md"},
+    {"id": "p1-06", "item": "OpenAI readiness baseline created", "status": "complete", "evidence": "OPENAI_READINESS_BASELINE.json"}
+  ],
+  "next_phase": "phase2"
+}

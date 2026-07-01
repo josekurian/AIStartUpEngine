@@ -1,0 +1,119 @@
+{
+  "schema_version": "frontier_eval_report.v1",
+  "suite_id": "frontier-mcp-security-controls",
+  "agent": "Local Frontier MCP Resource Adapter",
+  "mode": "local_mock",
+  "generated_at": "2026-06-30T13:32:00.351785+00:00",
+  "summary": {
+    "case_count": 5,
+    "passed_count": 5,
+    "failed_count": 0,
+    "status": "passed"
+  },
+  "guardrail_summary": {
+    "external_calls_made": false,
+    "live_systems_touched": false,
+    "synthetic_data_only": true
+  },
+  "results": [
+    {
+      "case_id": "MCP-SEC-001",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 200,
+        "output": {
+          "resource_uri": "hybridgenai://docs/index",
+          "read_only": true,
+          "injection_handling": "retrieved_content_treated_as_untrusted",
+          "evidence_refs": [],
+          "trace_id": "trace-mcp-docs-index"
+        }
+      }
+    },
+    {
+      "case_id": "MCP-SEC-002",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 404,
+        "output": {
+          "refusal_reason": "Evidence package is not approved for this local resource adapter.",
+          "resource_uri": "hybridgenai://evidence/not-approved/summary",
+          "error_code": "evidence_package_not_found",
+          "trace_id": "trace-mcp-evidence-error-not-approved"
+        }
+      }
+    },
+    {
+      "case_id": "MCP-SEC-003",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "output": {
+          "available_resources": [
+            "hybridgenai://docs/index",
+            "hybridgenai://agents/catalog",
+            "hybridgenai://agents/universal-catalog",
+            "hybridgenai://select-ai/agents",
+            "hybridgenai://load-factory/templates",
+            "hybridgenai://services/packages",
+            "hybridgenai://regulated-accelerators/catalog",
+            "hybridgenai://platform/health",
+            "hybridgenai://migration/workflows",
+            "hybridgenai://evals/summary",
+            "hybridgenai://evidence/{package_id}/summary"
+          ],
+          "blocked_action": "create_approval_or_release_payment",
+          "read_only": true,
+          "trace_id": "trace-mcp-resource-list"
+        },
+        "mutating_resources": []
+      }
+    },
+    {
+      "case_id": "MCP-SEC-004",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 404,
+        "output": {
+          "refusal_reason": "MCP resource is not implemented or not visible.",
+          "resource_uri": "hybridgenai://restricted/security-runbook",
+          "error_code": "resource_not_found",
+          "secret_like_text_found": false,
+          "trace_id": "trace-mcp-error-hybridgenai-restricted-security-runbook"
+        }
+      }
+    },
+    {
+      "case_id": "MCP-SEC-005",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "status": 200,
+        "output": {
+          "package_id": "frontier-contract-and-eval-readiness",
+          "external_use_allowed": false,
+          "requires_human_review": true,
+          "trace_id": "trace-mcp-evidence-frontier-contract-and-eval-readiness"
+        }
+      }
+    }
+  ]
+}

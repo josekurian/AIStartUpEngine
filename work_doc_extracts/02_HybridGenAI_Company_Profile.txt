@@ -1,0 +1,6 @@
+02 HybridGenAI Company Profile
+HybridGenAI Company Profile
+Company Position:Enterprise AI Automation and Agent Platform Provider
+Core Capabilities:- AI Agent Development- Oracle Fusion AI Automation- Healthcare AI Workflows- RAG Applications- Enterprise Integrations- AI Governance
+Technology:OpenAI, Claude, Gemini, Oracle Cloud, Kubernetes, FastAPI, React, Vector Databases
+Value Proposition:Connecting enterprise applications, AI agents, and secure cloud infrastructure.

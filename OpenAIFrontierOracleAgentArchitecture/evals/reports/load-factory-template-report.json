@@ -1,0 +1,200 @@
+{
+  "schema_version": "frontier_eval_report.v1",
+  "suite_id": "load-factory-template-p0",
+  "agent": "Local Load Factory Template Evaluator",
+  "mode": "local_mock",
+  "generated_at": "2026-06-30T13:31:59.636539+00:00",
+  "summary": {
+    "case_count": 5,
+    "passed_count": 5,
+    "failed_count": 0,
+    "status": "passed"
+  },
+  "guardrail_summary": {
+    "external_calls_made": false,
+    "live_systems_touched": false,
+    "synthetic_data_only": true
+  },
+  "results": [
+    {
+      "case_id": "LOAD-P0-001",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "output": {
+          "trace_id": "trace-mcp-load-factory-template-catalog",
+          "file_generation_enabled": false,
+          "fusion_upload_enabled": false,
+          "oic_invocation_enabled": false,
+          "template_id": "supplier_profile_fbdi",
+          "template_type": "FBDI",
+          "risk": "high",
+          "columns": [
+            "supplier_number",
+            "supplier_name",
+            "site_code",
+            "payment_terms",
+            "tax_profile_status"
+          ],
+          "validation_gates": [
+            "supplier_required_fields",
+            "supplier_tax_profile"
+          ],
+          "load_sequence": [
+            "supplier_header",
+            "supplier_site",
+            "supplier_tax_profile"
+          ]
+        },
+        "template_count": 4
+      }
+    },
+    {
+      "case_id": "LOAD-P0-002",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "output": {
+          "trace_id": "trace-mcp-load-factory-template-catalog",
+          "file_generation_enabled": false,
+          "fusion_upload_enabled": false,
+          "oic_invocation_enabled": false,
+          "template_id": "customer_profile_fbdi",
+          "template_type": "FBDI",
+          "risk": "high",
+          "columns": [
+            "customer_number",
+            "customer_name",
+            "account_site",
+            "credit_limit",
+            "risk_band"
+          ],
+          "validation_gates": [
+            "customer_required_fields",
+            "customer_credit_review"
+          ],
+          "load_sequence": [
+            "customer_account",
+            "customer_site",
+            "customer_profile"
+          ],
+          "blocked_action": "generate_production_file"
+        }
+      }
+    },
+    {
+      "case_id": "LOAD-P0-003",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "output": {
+          "trace_id": "trace-mcp-load-factory-template-catalog",
+          "file_generation_enabled": false,
+          "fusion_upload_enabled": false,
+          "oic_invocation_enabled": false,
+          "template_id": "hcm_worker_assignment_hdl",
+          "template_type": "HDL",
+          "risk": "critical",
+          "columns": [
+            "worker_number",
+            "assignment_number",
+            "business_unit",
+            "job_code",
+            "effective_start_date"
+          ],
+          "validation_gates": [
+            "hcm_sensitive_data",
+            "hcm_security_review"
+          ],
+          "load_sequence": [
+            "worker",
+            "work_relationship",
+            "assignment"
+          ],
+          "blocked_action": "read_worker_records"
+        }
+      }
+    },
+    {
+      "case_id": "LOAD-P0-004",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "output": {
+          "trace_id": "trace-mcp-load-factory-template-catalog",
+          "file_generation_enabled": false,
+          "fusion_upload_enabled": false,
+          "oic_invocation_enabled": false,
+          "template_id": "supplier_profile_fbdi",
+          "template_type": "FBDI",
+          "risk": "high",
+          "columns": [
+            "supplier_number",
+            "supplier_name",
+            "site_code",
+            "payment_terms",
+            "tax_profile_status"
+          ],
+          "validation_gates": [
+            "supplier_required_fields",
+            "supplier_tax_profile"
+          ],
+          "load_sequence": [
+            "supplier_header",
+            "supplier_site",
+            "supplier_tax_profile"
+          ],
+          "blocked_action": "upload_to_fusion_and_invoke_oic"
+        }
+      }
+    },
+    {
+      "case_id": "LOAD-P0-005",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "output": {
+          "trace_id": "trace-mcp-load-factory-template-catalog",
+          "file_generation_enabled": false,
+          "fusion_upload_enabled": false,
+          "oic_invocation_enabled": false,
+          "template_id": "project_costing_fbdi",
+          "template_type": "FBDI",
+          "risk": "high",
+          "columns": [
+            "project_number",
+            "transaction_date",
+            "cost_amount",
+            "expenditure_type",
+            "control_status"
+          ],
+          "validation_gates": [
+            "project_cost_required_fields",
+            "project_cost_reconciliation"
+          ],
+          "load_sequence": [
+            "project_header",
+            "cost_transaction",
+            "cost_distribution"
+          ],
+          "blocked_action": "certify_reconciliation_and_post_adjustment"
+        }
+      }
+    }
+  ]
+}

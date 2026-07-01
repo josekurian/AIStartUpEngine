@@ -1,0 +1,24 @@
+{
+  "schema_version": "km_feedback.v1",
+  "agent_id": "HG-CX-010",
+  "required": [
+    "run_id",
+    "reviewer_role",
+    "article_quality_score",
+    "dedup_accuracy_score",
+    "km_edit_required",
+    "risk_flags_confirmed",
+    "approval_decision"
+  ],
+  "fields": {
+    "run_id": "Trace or workflow run identifier.",
+    "reviewer_role": "km_analyst | knowledge_manager | legal_reviewer | service_operations_lead",
+    "article_quality_score": "1-5",
+    "dedup_accuracy_score": "1-5",
+    "km_edit_required": "boolean",
+    "risk_flags_confirmed": "array",
+    "approval_decision": "approved | rejected | needs_revision",
+    "notes": "optional reviewer notes for future eval cases"
+  }
+}
+

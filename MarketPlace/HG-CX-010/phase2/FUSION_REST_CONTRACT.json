@@ -1,0 +1,18 @@
+{
+  "agent_id": "HG-CX-010",
+  "fusion_objects": ["KnowledgeArticle", "ServiceRequest", "FAQ", "Product"],
+  "read_paths": [
+    {"name": "resolved_sr_cluster", "method": "GET", "path": "/crmRestApi/resources/11.13.18.05/serviceRequests", "mode": "Hub-mediated read"},
+    {"name": "existing_knowledge_articles", "method": "GET", "path": "/crmRestApi/resources/11.13.18.05/knowledgeArticles", "mode": "Hub-mediated read"}
+  ],
+  "write_paths": [
+    {"name": "create_knowledge_article_draft", "method": "POST", "path": "/crmRestApi/resources/11.13.18.05/knowledgeArticles", "mode": "approval-required draft"},
+    {"name": "publish_knowledge_article", "method": "PATCH", "path": "/crmRestApi/resources/11.13.18.05/knowledgeArticles/{articleId}", "mode": "approval-required publish"}
+  ],
+  "constraints": [
+    "No direct Fusion credentials in OpenAI prompts or traces.",
+    "All write paths are disabled in demo mode.",
+    "Legal review is required before publish for regulated content."
+  ]
+}
+

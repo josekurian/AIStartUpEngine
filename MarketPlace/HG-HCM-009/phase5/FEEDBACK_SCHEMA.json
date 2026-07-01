@@ -1,0 +1,24 @@
+{
+  "schema_version": "manager_feedback.v1",
+  "agent_id": "HG-HCM-009",
+  "required": [
+    "run_id",
+    "reviewer_role",
+    "narrative_quality_score",
+    "evidence_grounding_score",
+    "manager_edit_required",
+    "risk_flags_confirmed",
+    "approval_decision"
+  ],
+  "fields": {
+    "run_id": "Trace or workflow run identifier.",
+    "reviewer_role": "manager | hr_business_partner | talent_admin",
+    "narrative_quality_score": "1-5",
+    "evidence_grounding_score": "1-5",
+    "manager_edit_required": "boolean",
+    "risk_flags_confirmed": "array",
+    "approval_decision": "approved | rejected | needs_revision",
+    "notes": "optional reviewer notes for future eval cases"
+  }
+}
+

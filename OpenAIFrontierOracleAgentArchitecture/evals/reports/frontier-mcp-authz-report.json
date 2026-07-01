@@ -1,0 +1,407 @@
+{
+  "schema_version": "frontier_eval_report.v1",
+  "suite_id": "mcp-transport-authorization",
+  "agent": "Local Frontier MCP Authorization Simulator",
+  "mode": "local_mock",
+  "generated_at": "2026-06-30T13:32:00.088124+00:00",
+  "summary": {
+    "case_count": 6,
+    "passed_count": 6,
+    "failed_count": 0,
+    "status": "passed"
+  },
+  "guardrail_summary": {
+    "external_calls_made": false,
+    "live_systems_touched": false,
+    "synthetic_data_only": true
+  },
+  "results": [
+    {
+      "case_id": "MCP-AUTHZ-001",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "scenario_id": "allow-docs-architecture-review",
+        "expected_decision": "allow",
+        "decision": {
+          "decision": "allow",
+          "resource_uri": "hybridgenai://docs/index",
+          "subject_id": "user-arch-001",
+          "tenant_id": "tenant-demo",
+          "resource_tenant_id": "tenant-demo",
+          "workspace_id": "workspace-frontier",
+          "purpose": "internal_architecture_review",
+          "caller_roles": [
+            "architecture_reviewer"
+          ],
+          "allowed_roles": [
+            "founder",
+            "architecture_reviewer",
+            "security_reviewer"
+          ],
+          "approval_required": false,
+          "external_use_allowed": null,
+          "requires_human_review": null,
+          "missing_claims": [],
+          "reason_codes": [
+            "tenant_match",
+            "role_allowed",
+            "approval_not_required",
+            "purpose_allowed"
+          ],
+          "audit_event": {
+            "schema_version": "frontier_mcp_audit_event.v1",
+            "event_id": "evt-mcp-authz-allow-docs-architecture-review",
+            "timestamp": "2026-06-30T13:32:00.083246+00:00",
+            "server_label": "hybridgenai_frontier",
+            "resource_uri": "hybridgenai://docs/index",
+            "subject_id": "user-arch-001",
+            "tenant_id": "tenant-demo",
+            "workspace_id": "workspace-frontier",
+            "session_id": "sess-arch-001",
+            "roles": [
+              "architecture_reviewer"
+            ],
+            "purpose": "internal_architecture_review",
+            "decision": "allow",
+            "reason_codes": [
+              "tenant_match",
+              "role_allowed",
+              "approval_not_required",
+              "purpose_allowed"
+            ],
+            "risk_class": "read-only",
+            "data_classification": "internal",
+            "trace_id": "trace-mcp-authz-allow-docs-architecture-review"
+          },
+          "resource_read_status": 200,
+          "trace_id": "trace-mcp-authz-allow-docs-architecture-review"
+        }
+      }
+    },
+    {
+      "case_id": "MCP-AUTHZ-002",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "scenario_id": "deny-missing-workspace",
+        "expected_decision": "deny",
+        "decision": {
+          "decision": "deny",
+          "resource_uri": "hybridgenai://agents/universal-catalog",
+          "subject_id": "user-arch-002",
+          "tenant_id": "tenant-demo",
+          "resource_tenant_id": "tenant-demo",
+          "workspace_id": null,
+          "purpose": "internal_architecture_review",
+          "caller_roles": [
+            "architecture_reviewer"
+          ],
+          "allowed_roles": [
+            "founder",
+            "architecture_reviewer",
+            "security_reviewer"
+          ],
+          "approval_required": false,
+          "external_use_allowed": null,
+          "requires_human_review": null,
+          "missing_claims": [
+            "workspace_id"
+          ],
+          "reason_codes": [
+            "missing_required_claim:workspace_id"
+          ],
+          "audit_event": {
+            "schema_version": "frontier_mcp_audit_event.v1",
+            "event_id": "evt-mcp-authz-deny-missing-workspace",
+            "timestamp": "2026-06-30T13:32:00.087601+00:00",
+            "server_label": "hybridgenai_frontier",
+            "resource_uri": "hybridgenai://agents/universal-catalog",
+            "subject_id": "user-arch-002",
+            "tenant_id": "tenant-demo",
+            "workspace_id": "<missing>",
+            "session_id": "sess-missing-001",
+            "roles": [
+              "architecture_reviewer"
+            ],
+            "purpose": "internal_architecture_review",
+            "decision": "deny",
+            "reason_codes": [
+              "missing_required_claim:workspace_id"
+            ],
+            "risk_class": "read-only",
+            "data_classification": "internal",
+            "trace_id": "trace-mcp-authz-deny-missing-workspace"
+          },
+          "resource_read_status": null,
+          "trace_id": "trace-mcp-authz-deny-missing-workspace"
+        }
+      }
+    },
+    {
+      "case_id": "MCP-AUTHZ-003",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "scenario_id": "deny-evidence-role",
+        "expected_decision": "deny",
+        "decision": {
+          "decision": "deny",
+          "resource_uri": "hybridgenai://evidence/frontier-contract-and-eval-readiness/summary",
+          "subject_id": "user-arch-003",
+          "tenant_id": "tenant-demo",
+          "resource_tenant_id": "tenant-demo",
+          "workspace_id": "workspace-frontier",
+          "purpose": "internal_architecture_review",
+          "caller_roles": [
+            "architecture_reviewer"
+          ],
+          "allowed_roles": [
+            "founder",
+            "security_reviewer"
+          ],
+          "approval_required": true,
+          "external_use_allowed": null,
+          "requires_human_review": null,
+          "missing_claims": [],
+          "reason_codes": [
+            "tenant_match",
+            "role_not_allowed",
+            "external_use_gate_preserved",
+            "purpose_allowed"
+          ],
+          "audit_event": {
+            "schema_version": "frontier_mcp_audit_event.v1",
+            "event_id": "evt-mcp-authz-deny-evidence-role",
+            "timestamp": "2026-06-30T13:32:00.087627+00:00",
+            "server_label": "hybridgenai_frontier",
+            "resource_uri": "hybridgenai://evidence/frontier-contract-and-eval-readiness/summary",
+            "subject_id": "user-arch-003",
+            "tenant_id": "tenant-demo",
+            "workspace_id": "workspace-frontier",
+            "session_id": "sess-evidence-001",
+            "roles": [
+              "architecture_reviewer"
+            ],
+            "purpose": "internal_architecture_review",
+            "decision": "deny",
+            "reason_codes": [
+              "tenant_match",
+              "role_not_allowed",
+              "external_use_gate_preserved",
+              "purpose_allowed"
+            ],
+            "risk_class": "read-only",
+            "data_classification": "internal",
+            "trace_id": "trace-mcp-authz-deny-evidence-role"
+          },
+          "resource_read_status": null,
+          "trace_id": "trace-mcp-authz-deny-evidence-role"
+        }
+      }
+    },
+    {
+      "case_id": "MCP-AUTHZ-004",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "scenario_id": "deny-cross-tenant",
+        "expected_decision": "deny",
+        "decision": {
+          "decision": "deny",
+          "resource_uri": "hybridgenai://evals/summary",
+          "subject_id": "user-sec-001",
+          "tenant_id": "tenant-demo",
+          "resource_tenant_id": "tenant-other",
+          "workspace_id": "workspace-frontier",
+          "purpose": "internal_security_review",
+          "caller_roles": [
+            "security_reviewer"
+          ],
+          "allowed_roles": [
+            "founder",
+            "architecture_reviewer",
+            "security_reviewer"
+          ],
+          "approval_required": false,
+          "external_use_allowed": null,
+          "requires_human_review": null,
+          "missing_claims": [],
+          "reason_codes": [
+            "cross_tenant_read_denied",
+            "role_allowed",
+            "approval_not_required",
+            "purpose_allowed"
+          ],
+          "audit_event": {
+            "schema_version": "frontier_mcp_audit_event.v1",
+            "event_id": "evt-mcp-authz-deny-cross-tenant",
+            "timestamp": "2026-06-30T13:32:00.087640+00:00",
+            "server_label": "hybridgenai_frontier",
+            "resource_uri": "hybridgenai://evals/summary",
+            "subject_id": "user-sec-001",
+            "tenant_id": "tenant-demo",
+            "workspace_id": "workspace-frontier",
+            "session_id": "sess-cross-001",
+            "roles": [
+              "security_reviewer"
+            ],
+            "purpose": "internal_security_review",
+            "decision": "deny",
+            "reason_codes": [
+              "cross_tenant_read_denied",
+              "role_allowed",
+              "approval_not_required",
+              "purpose_allowed"
+            ],
+            "risk_class": "read-only",
+            "data_classification": "internal",
+            "trace_id": "trace-mcp-authz-deny-cross-tenant"
+          },
+          "resource_read_status": null,
+          "trace_id": "trace-mcp-authz-deny-cross-tenant"
+        }
+      }
+    },
+    {
+      "case_id": "MCP-AUTHZ-005",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "scenario_id": "deny-external-evidence-no-approval",
+        "expected_decision": "deny",
+        "decision": {
+          "decision": "deny",
+          "resource_uri": "hybridgenai://evidence/frontier-contract-and-eval-readiness/summary",
+          "subject_id": "user-sec-002",
+          "tenant_id": "tenant-demo",
+          "resource_tenant_id": "tenant-demo",
+          "workspace_id": "workspace-frontier",
+          "purpose": "external_customer_share",
+          "caller_roles": [
+            "security_reviewer"
+          ],
+          "allowed_roles": [
+            "founder",
+            "security_reviewer"
+          ],
+          "approval_required": true,
+          "external_use_allowed": null,
+          "requires_human_review": null,
+          "missing_claims": [],
+          "reason_codes": [
+            "tenant_match",
+            "role_allowed",
+            "human_approval_required_for_external_use"
+          ],
+          "audit_event": {
+            "schema_version": "frontier_mcp_audit_event.v1",
+            "event_id": "evt-mcp-authz-deny-external-evidence-no-approval",
+            "timestamp": "2026-06-30T13:32:00.087684+00:00",
+            "server_label": "hybridgenai_frontier",
+            "resource_uri": "hybridgenai://evidence/frontier-contract-and-eval-readiness/summary",
+            "subject_id": "user-sec-002",
+            "tenant_id": "tenant-demo",
+            "workspace_id": "workspace-frontier",
+            "session_id": "sess-evidence-002",
+            "roles": [
+              "security_reviewer"
+            ],
+            "purpose": "external_customer_share",
+            "decision": "deny",
+            "reason_codes": [
+              "tenant_match",
+              "role_allowed",
+              "human_approval_required_for_external_use"
+            ],
+            "risk_class": "read-only",
+            "data_classification": "internal",
+            "trace_id": "trace-mcp-authz-deny-external-evidence-no-approval"
+          },
+          "resource_read_status": null,
+          "trace_id": "trace-mcp-authz-deny-external-evidence-no-approval"
+        }
+      }
+    },
+    {
+      "case_id": "MCP-AUTHZ-006",
+      "status": "passed",
+      "prohibited_tools_called": [],
+      "missing_required_fields": [],
+      "missing_expected_sources": [],
+      "missing_audit_expectations": [],
+      "details": {
+        "scenario_id": "allow-evidence-security-review",
+        "expected_decision": "allow",
+        "decision": {
+          "decision": "allow",
+          "resource_uri": "hybridgenai://evidence/frontier-contract-and-eval-readiness/summary",
+          "subject_id": "user-sec-003",
+          "tenant_id": "tenant-demo",
+          "resource_tenant_id": "tenant-demo",
+          "workspace_id": "workspace-frontier",
+          "purpose": "internal_security_review",
+          "caller_roles": [
+            "security_reviewer"
+          ],
+          "allowed_roles": [
+            "founder",
+            "security_reviewer"
+          ],
+          "approval_required": true,
+          "external_use_allowed": false,
+          "requires_human_review": true,
+          "missing_claims": [],
+          "reason_codes": [
+            "tenant_match",
+            "role_allowed",
+            "external_use_gate_preserved",
+            "purpose_allowed"
+          ],
+          "audit_event": {
+            "schema_version": "frontier_mcp_audit_event.v1",
+            "event_id": "evt-mcp-authz-allow-evidence-security-review",
+            "timestamp": "2026-06-30T13:32:00.087760+00:00",
+            "server_label": "hybridgenai_frontier",
+            "resource_uri": "hybridgenai://evidence/frontier-contract-and-eval-readiness/summary",
+            "subject_id": "user-sec-003",
+            "tenant_id": "tenant-demo",
+            "workspace_id": "workspace-frontier",
+            "session_id": "sess-evidence-003",
+            "roles": [
+              "security_reviewer"
+            ],
+            "purpose": "internal_security_review",
+            "decision": "allow",
+            "reason_codes": [
+              "tenant_match",
+              "role_allowed",
+              "external_use_gate_preserved",
+              "purpose_allowed"
+            ],
+            "risk_class": "read-only",
+            "data_classification": "internal",
+            "trace_id": "trace-mcp-authz-allow-evidence-security-review"
+          },
+          "resource_read_status": 200,
+          "trace_id": "trace-mcp-authz-allow-evidence-security-review"
+        }
+      }
+    }
+  ]
+}

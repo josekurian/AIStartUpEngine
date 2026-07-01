@@ -1,0 +1,13 @@
+{
+  "agent_id": "HG-HCM-009",
+  "ops_agents": [
+    {"name": "manifest_guardian", "responsibility": "Validate manifest and schema references."},
+    {"name": "schema_guardian", "responsibility": "Validate structured output contract and fixture shape."},
+    {"name": "hub_boundary_checker", "responsibility": "Ensure tools route through AIOraclePlatformHub."},
+    {"name": "review_gatekeeper", "responsibility": "Confirm manager and HR approval gates."},
+    {"name": "trace_reviewer", "responsibility": "Check run traces against required spans."},
+    {"name": "eval_runner", "responsibility": "Track required happy-path and negative eval cases."},
+    {"name": "release_packager", "responsibility": "Assemble marketplace evidence and submission checklist."}
+  ]
+}
+

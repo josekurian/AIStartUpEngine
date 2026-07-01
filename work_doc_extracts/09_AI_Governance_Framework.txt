@@ -1,0 +1,4 @@
+09 AI Governance Framework
+AI Governance Framework
+Purpose:Ensure responsible enterprise AI adoption.
+Controls:- Approved AI models- AI risk assessment- Human oversight- Model monitoring- Auditability

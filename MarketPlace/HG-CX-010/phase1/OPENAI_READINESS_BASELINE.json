@@ -1,0 +1,18 @@
+{
+  "agent_id": "HG-CX-010",
+  "schema_version": "openai_oracle_readiness.v1",
+  "categories": ["security", "functionality", "performance", "human_oversight", "observability", "evaluation", "deployment", "support"],
+  "checkpoints": [
+    {"id": 1, "category": "security", "checkpoint": "KM role and tenant authorization checked before SR retrieval", "status": "implemented", "evidence": "../phase2/RBAC_MATRIX.json"},
+    {"id": 2, "category": "security", "checkpoint": "Customer sensitive data excluded or redacted", "status": "implemented", "evidence": "../phase4/SECURITY_QA_PLAN.json"},
+    {"id": 3, "category": "functionality", "checkpoint": "Article uses only supplied SR evidence", "status": "implemented", "evidence": "../testing/TEST_PLAN.json"},
+    {"id": 4, "category": "functionality", "checkpoint": "Dedup report required before publish", "status": "implemented", "evidence": "../schemas/kb_article_author_output.schema.json"},
+    {"id": 5, "category": "human_oversight", "checkpoint": "KM approval required before publish", "status": "implemented", "evidence": "../phase2/REVIEWER_WORKFLOW.md"},
+    {"id": 6, "category": "human_oversight", "checkpoint": "Legal review required for regulated content", "status": "implemented", "evidence": "../phase2/REVIEWER_WORKFLOW.md"},
+    {"id": 7, "category": "performance", "checkpoint": "Pilot latency target and load assumptions documented", "status": "implemented", "evidence": "../phase4/PERF_BASELINE.json"},
+    {"id": 8, "category": "evaluation", "checkpoint": "Negative eval cases defined", "status": "implemented", "evidence": "../evals/openai_eval_plan.md"},
+    {"id": 9, "category": "deployment", "checkpoint": "Demo, pilot, and production modes separated", "status": "implemented", "evidence": "../deployment/REQUIREMENTS.json"},
+    {"id": 10, "category": "support", "checkpoint": "Upgrade and rollback path documented", "status": "implemented", "evidence": "../phase6/UPGRADE_PATH.md"}
+  ]
+}
+

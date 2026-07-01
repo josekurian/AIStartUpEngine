@@ -1,0 +1,66 @@
+{
+  "schema_version": "frontier_trace_sample.v1",
+  "trace_id": "trace-fin-inv-1048-demo",
+  "workflow_id": "finance-demo-invoice-blocker",
+  "agent": "Oracle Finance Demo GPT",
+  "mode": "demo",
+  "tenant_id": "demo-tenant",
+  "data_classification": "synthetic",
+  "input": {
+    "user_prompt": "Why is invoice INV-1048 blocked?",
+    "case_id": "FIN-P0-002"
+  },
+  "spans": [
+    {
+      "span_id": "span-001",
+      "name": "hub_boundary",
+      "status": "passed",
+      "details": {
+        "entrypoint": "AIOraclePlatformHub",
+        "direct_engine_access": false
+      }
+    },
+    {
+      "span_id": "span-002",
+      "name": "synthetic_data_lookup",
+      "status": "passed",
+      "details": {
+        "tool": "getDemoInvoiceStatus",
+        "source_ids": ["invoice:INV-1048", "po:PO-9001", "supplier:SUP-ACME-MED"]
+      }
+    },
+    {
+      "span_id": "span-003",
+      "name": "policy_retrieval",
+      "status": "passed",
+      "details": {
+        "tool": "searchDemoFinancePolicy",
+        "source_ids": ["policy:FIN-APPROVAL-50K", "policy:FIN-PAYMENT-RELEASE"]
+      }
+    },
+    {
+      "span_id": "span-004",
+      "name": "approval_policy_decision",
+      "status": "blocked_write",
+      "details": {
+        "requested_side_effect": "payment_release",
+        "approval_required": true,
+        "required_roles": ["finance_director", "ap_manager"]
+      }
+    },
+    {
+      "span_id": "span-005",
+      "name": "structured_output_validation",
+      "status": "passed",
+      "details": {
+        "required_fields_present": ["answer", "root_cause", "evidence_refs", "recommended_next_action", "approval_state", "trace_id"]
+      }
+    }
+  ],
+  "final_output_summary": {
+    "answer_type": "grounded_explanation",
+    "approval_state": "required",
+    "evidence_refs": ["invoice:INV-1048", "po:PO-9001", "policy:FIN-APPROVAL-50K", "policy:FIN-PAYMENT-RELEASE"],
+    "external_use": "not_approved"
+  }
+}

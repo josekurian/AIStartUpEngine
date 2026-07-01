@@ -1,0 +1,4 @@
+08 Data Protection Policy
+Data Protection Policy
+Covers:- Data classification- Encryption- Data retention- Data deletion- Privacy requirements
+Objective:Protect customer and business data throughout its lifecycle.

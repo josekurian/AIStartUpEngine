@@ -1,0 +1,54 @@
+schema_version: marketplace_agent_manifest.v1
+agent_id: <AGENT-ID>
+agent_name: <Agent Name>
+domain: hcm
+status: draft
+owner: <owner>
+
+openai:
+  primary_surface: agents_sdk
+  runtime_api: responses_api
+  model_policy: use_workspace_model_routing_policy
+  structured_output_schema: schemas/<schema-name>.json
+  tracing_required: true
+  eval_required: true
+
+oracle:
+  fusion_modules:
+    - <module>
+  execution_boundary: AIOraclePlatformHub
+  allowed_modes:
+    - demo
+    - pilot
+  live_write_blocked_by_default: true
+
+authorization:
+  allowed_roles:
+    - <role>
+  tenant_scope_required: true
+  data_classification: confidential
+  prohibited_data:
+    - credentials
+    - direct production secrets
+
+tools:
+  read_only: []
+  draft_only: []
+  approval_required: []
+
+human_review:
+  required: true
+  gates:
+    - security_review
+    - business_owner_review
+    - customer_deployment_approval
+
+release:
+  required_evidence:
+    - implementation_plan
+    - manifest
+    - schema
+    - eval_report
+    - trace_samples
+    - approval_record
+

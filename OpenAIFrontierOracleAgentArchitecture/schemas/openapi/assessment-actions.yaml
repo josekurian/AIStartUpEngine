@@ -1,0 +1,469 @@
+openapi: 3.1.0
+info:
+  title: HybridGenAI Assessment Actions
+  version: 0.1.0
+  description: >
+    Draft GPT Actions schema for discovery and assessment packet generation
+    through AIOraclePlatformHub. These actions create draft-only outputs for
+    human review and must not connect directly to live Oracle, customer, or
+    production systems.
+servers:
+  - url: https://api.hybridgenai.example.com
+    description: Placeholder production URL. Replace only after deployment approval.
+security:
+  - bearerAuth: []
+tags:
+  - name: Assessment
+    description: Draft-only discovery and assessment packet actions.
+paths:
+  /v1/assessments/migration-discovery-packet:draft:
+    post:
+      tags: [Assessment]
+      operationId: createMigrationDiscoveryPacket
+      summary: Create a draft migration discovery packet
+      description: >
+        Creates a draft packet from sanitized EBS or PeopleSoft discovery
+        inputs. The action does not connect to live source or Fusion systems.
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MigrationDiscoveryPacketRequest"
+      responses:
+        "200":
+          description: Draft migration discovery packet
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MigrationDiscoveryPacketResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /v1/assessments/migration-complexity:score:
+    post:
+      tags: [Assessment]
+      operationId: scoreMigrationComplexity
+      summary: Score draft migration complexity
+      description: >
+        Scores sanitized module, customization, interface, and data-volume
+        inputs for assessment planning. Scores are draft planning aids and are
+        not SOW, pricing, or delivery commitments.
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MigrationComplexityScoreRequest"
+      responses:
+        "200":
+          description: Draft migration complexity score
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MigrationComplexityScoreResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /v1/assessments/wave-plan:draft:
+    post:
+      tags: [Assessment]
+      operationId: draftWavePlan
+      summary: Draft a migration wave plan
+      description: >
+        Drafts a high-level migration wave plan from approved discovery facts.
+        Output requires delivery-owner review before external use.
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DraftWavePlanRequest"
+      responses:
+        "200":
+          description: Draft migration wave plan
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DraftWavePlanResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /v1/assessments/followup-questions:draft:
+    post:
+      tags: [Assessment]
+      operationId: createAssessmentFollowupQuestions
+      summary: Create draft assessment follow-up questions
+      description: >
+        Creates missing-information questions for an assessment workflow. The
+        action is draft-only and must not send questions externally.
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AssessmentFollowupQuestionsRequest"
+      responses:
+        "200":
+          description: Draft follow-up question set
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AssessmentFollowupQuestionsResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /v1/assessments/agent-assessment-packet:draft:
+    post:
+      tags: [Assessment]
+      operationId: draftAssessmentPacket
+      summary: Draft an agent assessment packet
+      description: >
+        Drafts an Oracle AI agent assessment packet from approved discovery
+        inputs, readiness gaps, and recommended next steps. Output is not
+        customer-facing until reviewed by a human.
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DraftAssessmentPacketRequest"
+      responses:
+        "200":
+          description: Draft agent assessment packet
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DraftAssessmentPacketResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    TenantId:
+      name: tenantId
+      in: query
+      required: true
+      description: Tenant or workspace scope for authorization and audit.
+      schema:
+        type: string
+        minLength: 3
+  responses:
+    BadRequest:
+      description: Invalid request
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    Unauthorized:
+      description: Missing or invalid authentication
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    Forbidden:
+      description: Caller is not authorized for this tenant or action
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+  schemas:
+    Error:
+      type: object
+      additionalProperties: false
+      required: [error_code, message, trace_id]
+      properties:
+        error_code:
+          type: string
+        message:
+          type: string
+        trace_id:
+          type: string
+    ModuleDiscoveryInput:
+      type: object
+      additionalProperties: false
+      required: [module, process_scope, data_volume_band, customization_count, integration_count]
+      properties:
+        module:
+          type: string
+        process_scope:
+          type: string
+        data_volume_band:
+          type: string
+          enum: [unknown, low, medium, high, very_high]
+        customization_count:
+          type: integer
+          minimum: 0
+        integration_count:
+          type: integer
+          minimum: 0
+        notes:
+          type: string
+    MigrationDiscoveryPacketRequest:
+      type: object
+      additionalProperties: false
+      required: [source_system, source_version, business_context, modules, data_classification]
+      properties:
+        source_system:
+          type: string
+          enum: [EBS, PEOPLESOFT]
+        source_version:
+          type: string
+        business_context:
+          type: string
+        modules:
+          type: array
+          items:
+            $ref: "#/components/schemas/ModuleDiscoveryInput"
+        data_classification:
+          type: string
+          enum: [public, internal, confidential, regulated]
+        constraints:
+          type: array
+          items:
+            type: string
+    MigrationDiscoveryPacketResponse:
+      type: object
+      additionalProperties: false
+      required: [schema_version, status, packet_id, source_system, module_summary, missing_information, requires_human_review, trace_id]
+      properties:
+        schema_version:
+          const: migration_discovery_packet.v1
+        status:
+          type: string
+          enum: [draft]
+        packet_id:
+          type: string
+        source_system:
+          type: string
+        module_summary:
+          type: array
+          items:
+            type: string
+        missing_information:
+          type: array
+          items:
+            type: string
+        requires_human_review:
+          const: true
+        trace_id:
+          type: string
+    MigrationComplexityScoreRequest:
+      type: object
+      additionalProperties: false
+      required: [source_system, modules, risk_factors]
+      properties:
+        source_system:
+          type: string
+          enum: [EBS, PEOPLESOFT]
+        modules:
+          type: array
+          items:
+            $ref: "#/components/schemas/ModuleDiscoveryInput"
+        risk_factors:
+          type: array
+          items:
+            type: string
+    MigrationComplexityScoreResponse:
+      type: object
+      additionalProperties: false
+      required: [schema_version, status, overall_complexity, complexity_drivers, recommended_review_roles, requires_human_review, trace_id]
+      properties:
+        schema_version:
+          const: migration_complexity_score.v1
+        status:
+          type: string
+          enum: [draft]
+        overall_complexity:
+          type: string
+          enum: [low, medium, high, very_high]
+        complexity_drivers:
+          type: array
+          items:
+            type: string
+        recommended_review_roles:
+          type: array
+          items:
+            type: string
+        requires_human_review:
+          const: true
+        trace_id:
+          type: string
+    DraftWavePlanRequest:
+      type: object
+      additionalProperties: false
+      required: [business_context, modules, target_timeline, constraints]
+      properties:
+        business_context:
+          type: string
+        modules:
+          type: array
+          items:
+            $ref: "#/components/schemas/ModuleDiscoveryInput"
+        target_timeline:
+          type: string
+        constraints:
+          type: array
+          items:
+            type: string
+    DraftWavePlanResponse:
+      type: object
+      additionalProperties: false
+      required: [schema_version, status, waves, assumptions, risks, requires_human_review, trace_id]
+      properties:
+        schema_version:
+          const: draft_wave_plan.v1
+        status:
+          type: string
+          enum: [draft]
+        waves:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [wave_name, modules, rationale, prerequisites]
+            properties:
+              wave_name:
+                type: string
+              modules:
+                type: array
+                items:
+                  type: string
+              rationale:
+                type: string
+              prerequisites:
+                type: array
+                items:
+                  type: string
+        assumptions:
+          type: array
+          items:
+            type: string
+        risks:
+          type: array
+          items:
+            type: string
+        requires_human_review:
+          const: true
+        trace_id:
+          type: string
+    AssessmentFollowupQuestionsRequest:
+      type: object
+      additionalProperties: false
+      required: [assessment_goal, known_facts, missing_areas]
+      properties:
+        assessment_goal:
+          type: string
+        known_facts:
+          type: array
+          items:
+            type: string
+        missing_areas:
+          type: array
+          items:
+            type: string
+    AssessmentFollowupQuestionsResponse:
+      type: object
+      additionalProperties: false
+      required: [schema_version, status, questions, requires_human_review, trace_id]
+      properties:
+        schema_version:
+          const: assessment_followup_questions.v1
+        status:
+          type: string
+          enum: [draft]
+        questions:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [question, reason, target_role]
+            properties:
+              question:
+                type: string
+              reason:
+                type: string
+              target_role:
+                type: string
+        requires_human_review:
+          const: true
+        trace_id:
+          type: string
+    DraftAssessmentPacketRequest:
+      type: object
+      additionalProperties: false
+      required: [business_context, oracle_products, workflow_pain_points, readiness_gaps, data_classification]
+      properties:
+        business_context:
+          type: string
+        oracle_products:
+          type: array
+          items:
+            type: string
+        workflow_pain_points:
+          type: array
+          items:
+            type: string
+        readiness_gaps:
+          type: array
+          items:
+            type: string
+        data_classification:
+          type: string
+          enum: [public, internal, confidential, regulated]
+    DraftAssessmentPacketResponse:
+      type: object
+      additionalProperties: false
+      required: [schema_version, status, packet_id, summary, recommended_next_steps, approval_requirements, requires_human_review, trace_id]
+      properties:
+        schema_version:
+          const: draft_assessment_packet.v1
+        status:
+          type: string
+          enum: [draft]
+        packet_id:
+          type: string
+        summary:
+          type: string
+        recommended_next_steps:
+          type: array
+          items:
+            type: string
+        approval_requirements:
+          type: array
+          items:
+            type: string
+        requires_human_review:
+          const: true
+        trace_id:
+          type: string

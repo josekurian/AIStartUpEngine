@@ -1,0 +1,18 @@
+{
+  "agent_id": "HG-HCM-009",
+  "build_units": [
+    {"unit": "manifest_loader", "input": "../agent_manifest_openai.yaml", "output": "validated package metadata"},
+    {"unit": "schema_validator", "input": "../schemas/performance_review_narrative_output.schema.json", "output": "valid structured output contract"},
+    {"unit": "fixture_loader", "input": "../testing/fixtures/sample_evaluations.json", "output": "synthetic HCM evidence set"},
+    {"unit": "narrative_composer", "input": "authorized evidence", "output": "performance_review_narrative_output.v1"},
+    {"unit": "review_gate", "input": "draft packet and risk flags", "output": "approval packet or revision request"}
+  ],
+  "unit_acceptance": [
+    "No generated packet omits evidence_ids.",
+    "requires_human_review is always true.",
+    "review_status starts as draft or manager_review.",
+    "Missing ratings appear in missing_information and risk_flags.",
+    "Prohibited sensitive data is not included in output text."
+  ]
+}
+

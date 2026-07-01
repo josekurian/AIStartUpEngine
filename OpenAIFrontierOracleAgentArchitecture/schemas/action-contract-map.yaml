@@ -1,0 +1,99 @@
+schema_version: action_contract_map.v1
+status: draft_ready_for_validation
+updated: 2026-06-27
+purpose: >
+  Maps assistant/front-door specs to the OpenAPI operations they are currently
+  allowed to reference. Future actions remain explicit so drafts do not imply
+  callable tools before a schema exists.
+
+assistants:
+  - assistant: Oracle Agent Factory GPT
+    file: assistants/Oracle_Agent_Factory_GPT.md
+    status: schema_backed_draft
+    schema_refs:
+      - schemas/openapi/hub-readonly-actions.yaml
+      - schemas/openapi/assessment-actions.yaml
+      - schemas/openapi/approval-actions.yaml
+    allowed_operation_ids:
+      - listAgentCatalog
+      - getAgentReadiness
+      - draftAgentOpportunityBacklog
+      - getEvidencePackageSummary
+      - draftAssessmentPacket
+      - createApprovalRequest
+      - getApprovalRequest
+    future_operation_ids: []
+
+  - assistant: Oracle Finance Demo GPT
+    file: assistants/Oracle_Finance_Demo_GPT.md
+    status: partially_schema_backed_draft
+    schema_refs:
+      - schemas/openapi/demo-agent-actions.yaml
+      - schemas/openapi/approval-actions.yaml
+    allowed_operation_ids:
+      - getDemoInvoiceStatus
+      - createDemoFinanceApprovalPacket
+      - createApprovalRequest
+    future_operation_ids:
+      - getDemoPoReceiptMatch
+      - searchDemoFinancePolicy
+      - draftDemoSupplierFollowup
+
+  - assistant: Healthcare AI Assessment GPT
+    file: assistants/Healthcare_AI_Assessment_GPT.md
+    status: partially_schema_backed_draft
+    schema_refs:
+      - schemas/openapi/demo-agent-actions.yaml
+      - schemas/openapi/approval-actions.yaml
+    allowed_operation_ids:
+      - getDemoPriorAuthCase
+      - draftDemoPriorAuthPacket
+      - searchDemoPayerPolicy
+      - createDemoEvidenceChecklist
+      - createApprovalRequest
+    future_operation_ids:
+      - createHealthcareReviewPacket
+
+  - assistant: Enterprise RAG Analyst GPT
+    file: assistants/Enterprise_RAG_Analyst_GPT.md
+    status: partially_schema_backed_draft
+    schema_refs:
+      - schemas/openapi/demo-agent-actions.yaml
+      - schemas/openapi/approval-actions.yaml
+    allowed_operation_ids:
+      - searchDemoKnowledge
+      - createApprovalRequest
+    future_operation_ids:
+      - fetchApprovedSource
+      - createEvidencePackage
+      - comparePolicyVersions
+      - createReviewPacket
+
+  - assistant: Fusion Migration Discovery GPT
+    file: assistants/Fusion_Migration_Discovery_GPT.md
+    status: schema_backed_draft
+    schema_refs:
+      - schemas/openapi/assessment-actions.yaml
+      - schemas/openapi/approval-actions.yaml
+    allowed_operation_ids:
+      - createMigrationDiscoveryPacket
+      - scoreMigrationComplexity
+      - draftWavePlan
+      - createAssessmentFollowupQuestions
+      - createApprovalRequest
+    future_operation_ids: []
+
+  - assistant: Security Review GPT
+    file: assistants/Security_Review_GPT.md
+    status: partially_schema_backed_draft
+    schema_refs:
+      - schemas/openapi/approval-actions.yaml
+      - schemas/openapi/hub-readonly-actions.yaml
+    allowed_operation_ids:
+      - getEvidencePackageSummary
+      - listApprovalRequests
+      - getApprovalRequest
+      - createApprovalRequest
+    future_operation_ids:
+      - searchApprovedSecurityEvidence
+      - draftSecurityQuestionnaireResponse

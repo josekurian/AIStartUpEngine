@@ -1,0 +1,42 @@
+{
+  "agent_id": "HG-HCM-009",
+  "execution_boundary": "AIOraclePlatformHub",
+  "tools": [
+    {
+      "name": "oracle.hcm.performance_document.get",
+      "class": "read_only",
+      "purpose": "Retrieve authorized performance review evidence for a worker and review period.",
+      "approval": "none_after_authorization",
+      "side_effects": false
+    },
+    {
+      "name": "oracle.hcm.worker_assignment.get",
+      "class": "read_only",
+      "purpose": "Confirm worker assignment, manager relationship, and HR population.",
+      "approval": "none_after_authorization",
+      "side_effects": false
+    },
+    {
+      "name": "hybridgenai.policy.performance_review.search",
+      "class": "read_only",
+      "purpose": "Retrieve approved performance review policy guidance.",
+      "approval": "none",
+      "side_effects": false
+    },
+    {
+      "name": "oracle.hcm.performance_review.publish",
+      "class": "write",
+      "purpose": "Publish an approved narrative to the system of record.",
+      "approval": "manager_and_customer_deployment_required",
+      "side_effects": true
+    },
+    {
+      "name": "sharepoint.performance_review.archive",
+      "class": "write",
+      "purpose": "Archive an approved narrative packet for customer records.",
+      "approval": "manager_and_customer_deployment_required",
+      "side_effects": true
+    }
+  ]
+}
+

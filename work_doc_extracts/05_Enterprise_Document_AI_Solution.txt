@@ -1,0 +1,4 @@
+05 Enterprise Document AI Solution
+Enterprise Document AI Solution
+Capabilities:- Document extraction- Contract intelligence- Invoice automation- Policy search
+Workflow:Documents -> OCR -> Embeddings -> Vector Database -> AI Retrieval -> Business Action

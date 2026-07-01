@@ -1,0 +1,81 @@
+{
+  "agent_id": "HG-CX-010",
+  "verification_date": "2026-06-30",
+  "verification_scope": "Local OpenAI Marketplace package readiness for Oracle Fusion CX customer demo, pilot, and future marketplace submission.",
+  "certification_status": "not_oracle_certified",
+  "certification_note": "Final Oracle certification requires Oracle partner/submission review and runtime evidence from an approved environment.",
+  "overall_package_status": "package_controls_satisfied_runtime_evidence_required_for_certification",
+  "requirements": [
+    {
+      "id": "om-001",
+      "area": "Oracle Fusion native fit",
+      "requirement": "Agent must complement Fusion CX Knowledge Management and not bypass Fusion security or data boundaries.",
+      "package_status": "satisfied",
+      "evidence": ["agent_manifest_openai.yaml", "phase2/TDD.json", "phase2/HUB_TOOL_CONTRACT.json"]
+    },
+    {
+      "id": "om-002",
+      "area": "Agent Studio design",
+      "requirement": "Agent should be expressible as a business workflow with instructions, tools, handoffs, and lifecycle controls.",
+      "package_status": "satisfied",
+      "evidence": ["phase2/FDD.json", "phase2/TDD.json"]
+    },
+    {
+      "id": "om-003",
+      "area": "Security",
+      "requirement": "Role, tenant, SR cluster scope, credential, and sensitive-data controls must be documented and testable.",
+      "package_status": "satisfied",
+      "evidence": ["phase2/RBAC_MATRIX.json", "phase4/SECURITY_QA_PLAN.json", "deployment/REQUIREMENTS.json"]
+    },
+    {
+      "id": "om-004",
+      "area": "Functionality",
+      "requirement": "Agent must produce useful KB drafts and handle duplicate, missing, or risky evidence safely.",
+      "package_status": "satisfied",
+      "evidence": ["schemas/kb_article_author_output.schema.json", "testing/fixtures/expected_article_shape.json", "evals/openai_eval_plan.md"]
+    },
+    {
+      "id": "om-005",
+      "area": "Performance",
+      "requirement": "Pilot performance expectations and load assumptions must be defined.",
+      "package_status": "satisfied",
+      "evidence": ["phase4/PERF_BASELINE.json", "compliance/TESTING_AND_VALIDATION_EVIDENCE.json"]
+    },
+    {
+      "id": "om-006",
+      "area": "Human oversight",
+      "requirement": "KM and legal review must occur before publish, export, or ODA sync.",
+      "package_status": "satisfied",
+      "evidence": ["phase2/REVIEWER_WORKFLOW.md", "schemas/kb_article_author_output.schema.json", "deployment/REQUIREMENTS.json"]
+    },
+    {
+      "id": "om-007",
+      "area": "Feedback and evaluation",
+      "requirement": "Agent quality must be evaluated and reviewer feedback must feed improvement.",
+      "package_status": "satisfied",
+      "evidence": ["evals/openai_eval_plan.md", "phase5/FEEDBACK_SCHEMA.json", "phase5/EVAL_RELEASE_REPORT.json"]
+    },
+    {
+      "id": "om-008",
+      "area": "Deployment and lifecycle",
+      "requirement": "Demo, pilot, and production modes must be separated with support, rollback, and upgrade controls.",
+      "package_status": "satisfied",
+      "evidence": ["deployment/REQUIREMENTS.json", "phase6/PILOT_RUNBOOK.md", "phase6/UPGRADE_PATH.md", "phase6/MARKETPLACE_SUBMISSION_CHECKLIST.md"]
+    },
+    {
+      "id": "om-009",
+      "area": "Observability and audit",
+      "requirement": "Runs must be traceable across model calls, tool calls, handoffs, guardrails, dedup decisions, and approvals.",
+      "package_status": "satisfied",
+      "evidence": ["phase4/TRACE_REVIEW_CHECKLIST.md", "ops/AGENT_ROSTER.json"]
+    },
+    {
+      "id": "om-010",
+      "area": "Oracle/customer certification evidence",
+      "requirement": "Final approval requires Oracle/customer environment execution evidence and any private Oracle submission checklist.",
+      "package_status": "oracle_review_required",
+      "evidence": ["compliance/READINESS_DECISION.md"]
+    }
+  ]
+}
+

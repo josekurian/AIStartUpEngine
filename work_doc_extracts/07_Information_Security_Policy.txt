@@ -1,0 +1,4 @@
+07 Information Security Policy
+Information Security Policy
+Purpose:Protect company and customer information.
+Controls:- Access management- Password policy- Device security- Security awareness- Incident reporting

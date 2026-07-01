@@ -1,0 +1,13 @@
+{
+  "agent_id": "HG-CX-010",
+  "execution_boundary": "AIOraclePlatformHub",
+  "tools": [
+    {"name": "oracle.cx.service_request.cluster_resolved", "class": "read_only", "purpose": "Retrieve authorized resolved SR cluster evidence.", "approval": "none_after_authorization", "side_effects": false},
+    {"name": "oracle.cx.knowledge_article.search_existing", "class": "read_only", "purpose": "Search existing KB content for deduplication.", "approval": "none_after_authorization", "side_effects": false},
+    {"name": "hybridgenai.policy.km_guidance.search", "class": "read_only", "purpose": "Retrieve approved article style and compliance guidance.", "approval": "none", "side_effects": false},
+    {"name": "oracle.cx.knowledge_article.create_draft", "class": "write", "purpose": "Create a draft article in Fusion CX Knowledge Management.", "approval": "km_team_approval_required", "side_effects": true},
+    {"name": "oracle.cx.knowledge_article.publish", "class": "write", "purpose": "Publish an approved knowledge article.", "approval": "km_team_and_legal_when_required", "side_effects": true},
+    {"name": "oracle.oda.knowledge_feed.sync", "class": "write", "purpose": "Sync approved article to Oracle Digital Assistant feed.", "approval": "km_team_approval_required", "side_effects": true}
+  ]
+}
+

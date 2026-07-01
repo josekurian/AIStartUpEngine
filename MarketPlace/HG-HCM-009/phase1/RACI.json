@@ -1,0 +1,42 @@
+{
+  "agent_id": "HG-HCM-009",
+  "roles": [
+    {
+      "role": "Marketplace Lead",
+      "owner": "partnership",
+      "responsible": ["package positioning", "marketplace evidence", "partner demo readiness"],
+      "accountable": true
+    },
+    {
+      "role": "OpenAI Architect",
+      "owner": "platform_architecture",
+      "responsible": ["Responses API contract", "Agents SDK orchestration", "traces", "evals"],
+      "accountable": true
+    },
+    {
+      "role": "HCM Delivery Lead",
+      "owner": "delivery",
+      "responsible": ["Fusion HCM object mapping", "manager review workflow", "pilot readiness"],
+      "accountable": false
+    },
+    {
+      "role": "Security and Governance",
+      "owner": "governance",
+      "responsible": ["RBAC", "sensitive data handling", "approval gates", "audit evidence"],
+      "accountable": true
+    },
+    {
+      "role": "Demo and QA",
+      "owner": "demo_lab",
+      "responsible": ["synthetic fixtures", "demo script", "validation report", "performance baseline"],
+      "accountable": false
+    },
+    {
+      "role": "Customer Success",
+      "owner": "customer_success",
+      "responsible": ["pilot feedback", "support model", "upgrade path"],
+      "accountable": false
+    }
+  ]
+}
+

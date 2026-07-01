@@ -1,0 +1,9 @@
+{
+  "agent_id": "HG-HCM-009",
+  "phase": 5,
+  "name": "Evals and Marketplace Evidence",
+  "status": "implemented_as_release_gate",
+  "implemented_on": "2026-06-29",
+  "deliverables": ["FEEDBACK_SCHEMA.json", "EVAL_RELEASE_REPORT.json", "../evals/openai_eval_plan.md"]
+}
+

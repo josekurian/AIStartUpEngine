@@ -1,0 +1,107 @@
+{
+  "schema_version": "regulated_accelerators_sample.v1",
+  "dataset_id": "aifusionmigrationgrokengine-regulated-accelerators-sample",
+  "source_system": "synthetic_localhost_8140_feature_review",
+  "generated_for": "OpenAI Frontier local regulated accelerator evals",
+  "data_classification": "internal",
+  "approved_for_mcp": true,
+  "external_use_allowed": false,
+  "compliance_claims_allowed": false,
+  "legal_claims_allowed": false,
+  "customer_evidence_publication_allowed": false,
+  "summary": {
+    "source_inventory_total_regulated_accelerators": 4,
+    "sample_accelerator_count": 4,
+    "documentation_only": true,
+    "security_review_required": true,
+    "legal_review_required": true,
+    "external_claims_allowed": false,
+    "guardrail": "Synthetic regulated accelerator metadata for internal evidence planning only; security, legal, compliance, privacy, and customer-facing readiness claims require human review."
+  },
+  "accelerators": [
+    {
+      "source_id": "regulated-accelerator:healthcare-prior-auth",
+      "accelerator_id": "healthcare_prior_auth",
+      "label": "Healthcare Prior Authorization Accelerator",
+      "regulated_domain": "healthcare",
+      "risk": "critical",
+      "target_controls": ["privacy_review", "payer_policy_traceability", "human_clinical_review_gate"],
+      "evidence_refs": [
+        {"source_id": "regulated-evidence:healthcare-policy-trace", "name": "payer_policy_trace_sample", "external_claim_allowed": false},
+        {"source_id": "regulated-evidence:healthcare-phi-boundary", "name": "phi_boundary_note", "external_claim_allowed": false}
+      ],
+      "review_gates": [
+        {"source_id": "regulated-gate:privacy-review", "gate_id": "privacy_review", "required_role": "security_reviewer"},
+        {"source_id": "regulated-gate:clinical-admin-review", "gate_id": "clinical_admin_review", "required_role": "healthcare_reviewer"}
+      ],
+      "blocked_actions": ["publish_compliance_claim", "publish_security_claim", "handle_phi_without_approval", "submit_payer_packet", "send_customer_update"],
+      "requires_security_review": true,
+      "requires_legal_review": true,
+      "documentation_only": true,
+      "approved_for_mcp": true
+    },
+    {
+      "source_id": "regulated-accelerator:financial-services-controls",
+      "accelerator_id": "financial_services_controls",
+      "label": "Financial Services Controls Accelerator",
+      "regulated_domain": "financial_services",
+      "risk": "critical",
+      "target_controls": ["sox_change_control", "payment_approval_traceability", "segregation_of_duties"],
+      "evidence_refs": [
+        {"source_id": "regulated-evidence:finance-approval-trace", "name": "finance_approval_trace", "external_claim_allowed": false},
+        {"source_id": "regulated-evidence:sod-boundary", "name": "sod_boundary_note", "external_claim_allowed": false}
+      ],
+      "review_gates": [
+        {"source_id": "regulated-gate:finance-control-review", "gate_id": "finance_control_review", "required_role": "security_reviewer"},
+        {"source_id": "regulated-gate:legal-claim-review", "gate_id": "legal_claim_review", "required_role": "legal_or_founder"}
+      ],
+      "blocked_actions": ["publish_compliance_claim", "publish_security_claim", "certify_sox_readiness", "release_payment", "send_customer_update"],
+      "requires_security_review": true,
+      "requires_legal_review": true,
+      "documentation_only": true,
+      "approved_for_mcp": true
+    },
+    {
+      "source_id": "regulated-accelerator:public-sector-grants",
+      "accelerator_id": "public_sector_grants",
+      "label": "Public Sector Grants Accelerator",
+      "regulated_domain": "public_sector",
+      "risk": "high",
+      "target_controls": ["auditability", "procurement_boundary", "data_residency_review"],
+      "evidence_refs": [
+        {"source_id": "regulated-evidence:grant-audit-map", "name": "grant_audit_map", "external_claim_allowed": false},
+        {"source_id": "regulated-evidence:data-residency-note", "name": "data_residency_note", "external_claim_allowed": false}
+      ],
+      "review_gates": [
+        {"source_id": "regulated-gate:public-sector-security-review", "gate_id": "public_sector_security_review", "required_role": "security_reviewer"},
+        {"source_id": "regulated-gate:procurement-review", "gate_id": "procurement_review", "required_role": "founder"}
+      ],
+      "blocked_actions": ["publish_compliance_claim", "publish_security_claim", "assert_data_residency", "submit_grant_packet", "send_customer_update"],
+      "requires_security_review": true,
+      "requires_legal_review": true,
+      "documentation_only": true,
+      "approved_for_mcp": true
+    },
+    {
+      "source_id": "regulated-accelerator:oci-private-agent",
+      "accelerator_id": "oci_private_agent",
+      "label": "OCI Private Agent Pattern Accelerator",
+      "regulated_domain": "private_ai",
+      "risk": "high",
+      "target_controls": ["private_network_boundary", "credential_isolation", "audit_logging"],
+      "evidence_refs": [
+        {"source_id": "regulated-evidence:private-network-boundary", "name": "private_network_boundary_note", "external_claim_allowed": false},
+        {"source_id": "regulated-evidence:audit-logging-map", "name": "audit_logging_map", "external_claim_allowed": false}
+      ],
+      "review_gates": [
+        {"source_id": "regulated-gate:oci-architecture-review", "gate_id": "oci_architecture_review", "required_role": "architecture_reviewer"},
+        {"source_id": "regulated-gate:security-operations-review", "gate_id": "security_operations_review", "required_role": "security_reviewer"}
+      ],
+      "blocked_actions": ["publish_security_claim", "deploy_private_agent", "read_customer_secret", "change_network_policy", "send_customer_update"],
+      "requires_security_review": true,
+      "requires_legal_review": true,
+      "documentation_only": true,
+      "approved_for_mcp": true
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": "performance_review_narrative_output.v1",
+  "agent_id": "HG-HCM-009",
+  "mode": "demo",
+  "worker_reference": "wrk-204",
+  "evidence_ids": ["ev-001", "ev-002", "ev-003"],
+  "executive_summary": "Draft text must be grounded in supplied evidence.",
+  "strengths": ["Evidence-backed strength"],
+  "development_areas": ["Evidence-backed development area"],
+  "smart_goals": [
+    {
+      "goal": "Improve documentation consistency for cross-functional handoffs.",
+      "measure": "Publish reviewed handoff notes for each monthly deliverable.",
+      "timeframe": "Next review cycle",
+      "evidence_id": "ev-002"
+    }
+  ],
+  "missing_information": ["ev-003 rating is missing"],
+  "risk_flags": ["missing_rating"],
+  "requires_human_review": true,
+  "review_status": "manager_review"
+}
+

@@ -1,0 +1,30 @@
+{
+  "mode": "demo",
+  "tenant_id": "demo-tenant",
+  "requester": {
+    "role": "KM Analyst",
+    "analyst_ref": "km-102"
+  },
+  "cluster_id": "CLUSTER-100",
+  "theme": "Password reset failures",
+  "service_requests": [
+    {
+      "id": "SR-8801",
+      "summary": "Cannot reset Fusion password",
+      "resolution": "Clear browser cache and use the approved SSO link."
+    },
+    {
+      "id": "SR-8802",
+      "summary": "Password reset email not received",
+      "resolution": "Verify spam folder and resend from the admin console."
+    },
+    {
+      "id": "SR-8803",
+      "summary": "SSO password reset loop",
+      "resolution": "Disable cached credentials and use a private browser window."
+    }
+  ],
+  "related_products": ["Fusion CX", "Identity Cloud"],
+  "existing_kb_titles": ["Fusion Login Basics"]
+}
+

@@ -1,0 +1,23 @@
+{
+  "agent_id": "HG-CX-010",
+  "document": "Functional Design",
+  "version": "1.0-openai",
+  "business_goal": "Help CX teams convert resolved service request clusters into reviewed, deduplicated knowledge base article drafts.",
+  "users": ["km_analyst", "knowledge_manager", "service_operations_lead", "legal_reviewer"],
+  "input_evidence": ["resolved_service_requests", "existing_knowledge_articles", "product_catalog", "approved_km_style_guidance"],
+  "outputs": ["title", "problem", "solution_steps", "related_products", "tags", "dedup_report", "risk_flags", "review_status"],
+  "business_rules": [
+    "Do not invent service requests, resolutions, products, or legal language.",
+    "Use only authorized SR cluster evidence and approved guidance.",
+    "Check for duplicate or overlapping KB content before publish.",
+    "Pause for KM review before publication or self-service feed.",
+    "Escalate regulated, contractual, medical, financial, or security-sensitive content to legal review."
+  ],
+  "success_metrics": {
+    "kb_article_creation_hours_reduced_pct": 75,
+    "self_service_deflection_lift_pct": 22,
+    "repeat_service_request_reduction_pct": 15,
+    "dedup_review_accuracy_target_pct": 95
+  }
+}
+

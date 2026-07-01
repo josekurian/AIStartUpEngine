@@ -1,0 +1,43 @@
+{
+  "agent_id": "HG-HCM-009",
+  "document": "Technical Design",
+  "version": "1.0-openai",
+  "openai_runtime": {
+    "primary_surface": "Agents SDK",
+    "generation_api": "Responses API",
+    "state_policy": "Use previous_response_id only for approved demo or pilot session continuity; set store=false for sensitive HR data unless retention is approved.",
+    "structured_output": "../schemas/performance_review_narrative_output.schema.json",
+    "tracing": "Required for demo and pilot runs"
+  },
+  "agent_components": [
+    {"name": "IntakeAgent", "responsibility": "Validate request, mode, role, and worker scope."},
+    {"name": "EvidenceAgent", "responsibility": "Call Hub read tools for authorized HCM evidence."},
+    {"name": "NarrativeAgent", "responsibility": "Draft structured narrative packet from evidence only."},
+    {"name": "GoalAgent", "responsibility": "Suggest SMART goals tied to evidence identifiers."},
+    {"name": "ReviewGate", "responsibility": "Pause for manager and HR review before any downstream action."}
+  ],
+  "tools": {
+    "read_only": [
+      "oracle.hcm.performance_document.get",
+      "oracle.hcm.worker_assignment.get",
+      "oracle.hcm.goal_plan.get",
+      "hybridgenai.policy.performance_review.search"
+    ],
+    "draft_only": [
+      "openai.hcm.performance_narrative.compose",
+      "openai.hcm.smart_goals.propose"
+    ],
+    "approval_required": [
+      "oracle.hcm.performance_review.publish",
+      "sharepoint.performance_review.archive"
+    ]
+  },
+  "guardrails": [
+    "authorization_check_before_retrieval",
+    "pii_and_sensitive_data_scan",
+    "no_invented_rating_check",
+    "manager_review_before_publish",
+    "hr_review_when_policy_risk"
+  ]
+}
+

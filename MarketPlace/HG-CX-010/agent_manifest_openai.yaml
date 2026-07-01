@@ -1,0 +1,81 @@
+schema_version: marketplace_agent_manifest.v1
+agent_id: HG-CX-010
+agent_name: OpenAI Knowledge Base Author Agent
+domain: cx
+suite: Oracle Fusion CX
+status: openai_version_created
+owner: marketplace_delivery
+
+openai:
+  primary_surface: agents_sdk
+  runtime_api: responses_api
+  orchestration_pattern: sr_cluster_to_kb_article_with_human_review
+  structured_output_schema: schemas/kb_article_author_output.schema.json
+  tracing_required: true
+  eval_required: true
+  store_sensitive_data: false
+
+oracle:
+  fusion_modules:
+    - Service Requests
+    - Knowledge Management
+    - Digital Assistant
+  execution_boundary: AIOraclePlatformHub
+  allowed_modes:
+    - demo
+    - pilot
+  production_write_enabled: false
+
+authorization:
+  allowed_roles:
+    - Knowledge Manager
+    - KM Analyst
+    - Service Operations Lead
+    - Legal Reviewer
+  tenant_scope_required: true
+  data_classification: confidential_customer_support
+  prohibited_data:
+    - customer_credentials
+    - payment_card_data
+    - health_information
+    - unredacted_personal_data
+    - attorney_client_privileged_content
+
+workflow:
+  gather:
+    - oracle.cx.service_request.cluster_resolved
+    - oracle.cx.knowledge_article.search_existing
+    - hybridgenai.policy.km_guidance.search
+  reason:
+    - openai.cx.sr_cluster.summarize
+    - openai.cx.kb_article.compose
+    - openai.cx.kb_article.deduplicate
+  review:
+    - human.km_team_approval
+    - human.legal_review_regulated_content
+  output:
+    - structured_kb_article_packet
+
+human_review:
+  required: true
+  gates:
+    - km_team_approval
+    - legal_review_regulated_content
+    - duplicate_review_before_publish
+
+quality_targets:
+  kb_article_creation_hours_reduced_pct: 75
+  self_service_deflection_lift_pct: 22
+  repeat_service_request_reduction_pct: 15
+  p95_latency_seconds: 30
+
+release:
+  required_evidence:
+    - demo_preparation_guide
+    - manifest
+    - structured_output_schema
+    - eval_report
+    - reviewed_traces
+    - approval_record
+    - support_model
+

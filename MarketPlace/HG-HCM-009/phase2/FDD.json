@@ -1,0 +1,37 @@
+{
+  "agent_id": "HG-HCM-009",
+  "document": "Functional Design",
+  "version": "1.0-openai",
+  "business_goal": "Help authorized managers draft consistent, evidence-backed performance review narratives with required human review.",
+  "users": ["line_manager", "hr_business_partner", "talent_administrator"],
+  "input_evidence": [
+    "performance_document",
+    "competency_rating",
+    "goal_progress",
+    "worker_assignment",
+    "approved_policy_guidance"
+  ],
+  "outputs": [
+    "executive_summary",
+    "strengths",
+    "development_areas",
+    "smart_goals",
+    "missing_information",
+    "risk_flags",
+    "review_status"
+  ],
+  "business_rules": [
+    "Do not invent ratings or employee facts.",
+    "Use only evidence returned by approved read tools.",
+    "Mark missing information explicitly.",
+    "Pause for manager review before publication.",
+    "Escalate to HR when risk flags are present."
+  ],
+  "success_metrics": {
+    "hr_admin_hours_saved_pct": 40,
+    "review_cycle_days_reduced": 5,
+    "manager_satisfaction_target": 4.2,
+    "max_manager_edit_rate_pct": 35
+  }
+}
+

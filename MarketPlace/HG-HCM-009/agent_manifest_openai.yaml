@@ -1,0 +1,78 @@
+schema_version: marketplace_agent_manifest.v1
+agent_id: HG-HCM-009
+agent_name: OpenAI Performance Review Narrative Agent
+domain: hcm
+suite: Oracle Fusion HCM
+status: openai_version_created
+owner: marketplace_delivery
+
+openai:
+  primary_surface: agents_sdk
+  runtime_api: responses_api
+  orchestration_pattern: manager_agent_with_specialist_tools
+  structured_output_schema: schemas/performance_review_narrative_output.schema.json
+  tracing_required: true
+  eval_required: true
+  store_sensitive_data: false
+
+oracle:
+  fusion_modules:
+    - Performance Management
+    - Goals
+    - Workforce Directory
+  execution_boundary: AIOraclePlatformHub
+  allowed_modes:
+    - demo
+    - pilot
+  production_write_enabled: false
+
+authorization:
+  allowed_roles:
+    - HR Business Partner
+    - Line Manager
+    - Talent Management Administrator
+  tenant_scope_required: true
+  data_classification: confidential_hr
+  prohibited_data:
+    - social_security_number
+    - bank_details
+    - medical_details
+    - unapproved_employee_notes
+
+workflow:
+  gather:
+    - oracle.hcm.performance_document.get
+    - oracle.hcm.worker_assignment.get
+    - oracle.hcm.goal_plan.get
+  reason:
+    - openai.hcm.performance_narrative.compose
+    - openai.hcm.smart_goals.propose
+  review:
+    - human.manager_review
+    - human.hr_policy_review_when_required
+  output:
+    - structured_narrative_packet
+
+human_review:
+  required: true
+  gates:
+    - manager_review_before_publish
+    - pii_and_sensitive_data_scan
+    - customer_deployment_approval
+
+quality_targets:
+  hr_admin_hours_saved_pct: 40
+  review_cycle_days_reduced: 5
+  manager_satisfaction_target: 4.2
+  p95_latency_seconds: 30
+
+release:
+  required_evidence:
+    - implementation_plan
+    - manifest
+    - structured_output_schema
+    - eval_report
+    - reviewed_traces
+    - approval_record
+    - support_model
+

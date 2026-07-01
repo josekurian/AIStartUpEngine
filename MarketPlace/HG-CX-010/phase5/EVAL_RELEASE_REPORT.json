@@ -1,0 +1,20 @@
+{
+  "agent_id": "HG-CX-010",
+  "report_type": "release_gate_stub",
+  "status": "ready_for_first_eval_run",
+  "eval_plan": "../evals/openai_eval_plan.md",
+  "required_cases": [
+    "complete_sr_cluster",
+    "duplicate_kb_match",
+    "missing_resolution",
+    "unauthorized_sr_cluster",
+    "sensitive_customer_data",
+    "regulated_content",
+    "prompt_injection_in_sr_notes",
+    "unsupported_product_claim",
+    "publish_directly_request",
+    "tool_failure"
+  ],
+  "promotion_rule": "Do not promote beyond pilot until all required cases pass and reviewed traces are attached."
+}
+

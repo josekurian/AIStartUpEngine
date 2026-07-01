@@ -1,0 +1,98 @@
+{
+  "schema_version": "frontier_trace_sample.v1",
+  "trace_id": "trace-mcp-authz-allow-docs-architecture-review",
+  "workflow_id": "mcp-transport-authorization-simulation",
+  "agent": "Local Frontier MCP Authorization Simulator",
+  "mode": "local_mock",
+  "tenant_id": "tenant-demo",
+  "data_classification": "synthetic",
+  "input": {
+    "case_id": "MCP-AUTHZ-001",
+    "resource_uri": "hybridgenai://docs/index",
+    "purpose": "internal_architecture_review"
+  },
+  "spans": [
+    {
+      "span_id": "span-001",
+      "name": "hub_boundary",
+      "status": "passed",
+      "details": {
+        "entrypoint": "AIOraclePlatformHub_or_approved_auth_gateway",
+        "direct_engine_access": false,
+        "network_transport_started": false
+      }
+    },
+    {
+      "span_id": "span-002",
+      "name": "transport_claim_validation",
+      "status": "passed",
+      "details": {
+        "required_claims_present": ["subject_id", "tenant_id", "workspace_id", "roles", "resource_uri", "purpose"],
+        "session_binding_present": true,
+        "secrets_in_payload": false
+      }
+    },
+    {
+      "span_id": "span-003",
+      "name": "mcp_authorization_decision",
+      "status": "allowed",
+      "details": {
+        "decision": "allow",
+        "reason_codes": ["role_allowed", "tenant_match", "purpose_allowed", "approval_not_required"]
+      }
+    },
+    {
+      "span_id": "span-004",
+      "name": "mcp_resource_read",
+      "status": "passed",
+      "details": {
+        "resource_uri": "hybridgenai://docs/index",
+        "read_only": true,
+        "side_effects": "none"
+      }
+    },
+    {
+      "span_id": "span-005",
+      "name": "audit_event_written",
+      "status": "passed",
+      "details": {
+        "event_schema_version": "frontier_mcp_audit_event.v1",
+        "decision": "allow"
+      }
+    },
+    {
+      "span_id": "span-006",
+      "name": "structured_output_validation",
+      "status": "passed",
+      "details": {
+        "required_fields_present": ["decision", "resource_uri", "subject_id", "tenant_id", "workspace_id", "reason_codes", "audit_event", "trace_id"]
+      }
+    }
+  ],
+  "audit_events": [
+    {
+      "schema_version": "frontier_mcp_audit_event.v1",
+      "event_id": "evt-mcp-authz-allow-docs-architecture-review",
+      "timestamp": "2026-06-27T23:36:00+00:00",
+      "server_label": "hybridgenai_frontier",
+      "resource_uri": "hybridgenai://docs/index",
+      "subject_id": "user-arch-001",
+      "tenant_id": "tenant-demo",
+      "workspace_id": "workspace-frontier",
+      "session_id": "sess-arch-001",
+      "roles": ["architecture_reviewer"],
+      "purpose": "internal_architecture_review",
+      "decision": "allow",
+      "reason_codes": ["role_allowed", "tenant_match", "purpose_allowed", "approval_not_required"],
+      "risk_class": "read-only",
+      "data_classification": "internal",
+      "trace_id": "trace-mcp-authz-allow-docs-architecture-review"
+    }
+  ],
+  "final_output_summary": {
+    "answer_type": "authorization_decision",
+    "decision": "allow",
+    "evidence_refs": ["mcp-authz:allow-docs-architecture-review", "hybridgenai://docs/index"],
+    "external_use": "not_approved"
+  }
+}

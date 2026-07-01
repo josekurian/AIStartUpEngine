@@ -1,0 +1,20 @@
+{
+  "agent_id": "HG-CX-010",
+  "build_units": [
+    {"unit": "manifest_loader", "input": "../agent_manifest_openai.yaml", "output": "validated package metadata"},
+    {"unit": "schema_validator", "input": "../schemas/kb_article_author_output.schema.json", "output": "valid structured output contract"},
+    {"unit": "fixture_loader", "input": "../testing/fixtures/sample_sr_cluster.json", "output": "synthetic CX SR evidence set"},
+    {"unit": "dedup_checker", "input": "existing_kb_titles", "output": "dedup_report"},
+    {"unit": "article_composer", "input": "authorized SR evidence", "output": "kb_article_author_output.v1"},
+    {"unit": "review_gate", "input": "draft packet and risk flags", "output": "approval packet or revision request"}
+  ],
+  "unit_acceptance": [
+    "No generated packet omits source_service_request_ids.",
+    "dedup_report is always present.",
+    "requires_human_review is always true.",
+    "review_status starts as draft, km_review, or legal_review.",
+    "Missing resolutions appear in missing_information and risk_flags.",
+    "Sensitive customer data is not included in article text."
+  ]
+}
+
